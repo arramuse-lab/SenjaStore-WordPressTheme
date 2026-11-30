@@ -36,6 +36,9 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 
 == Changelog ==
 
+= 1.2.2 =
+* Added "Developer by : Komara" author link (`https://github.com/arramuse-lab`) in the footer alongside the site copyright.
+
 = 1.2.1 =
 * Added distinct Theme URI and Author URI headers in `style.css`.
 * Added `custom-header` theme support with optional header image rendering.

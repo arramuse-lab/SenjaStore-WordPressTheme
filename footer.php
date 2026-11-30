@@ -36,6 +36,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					esc_html( wp_date( 'Y' ) )
 				);
 				?>
+				<span class="senja-footer-sep" aria-hidden="true"> &middot; </span>
+				<span class="senja-developer-credit">
+					<?php esc_html_e( 'Developer by :', 'senja-store' ); ?>
+					<a href="<?php echo esc_url( 'https://github.com/arramuse-lab' ); ?>"><?php echo esc_html( 'Komara' ); ?></a>
+				</span>
 			</div>
 			<?php if ( has_nav_menu( 'footer' ) ) : ?>
 				<nav class="footer-menu" aria-label="<?php esc_attr_e( 'Footer Menu', 'senja-store' ); ?>">
