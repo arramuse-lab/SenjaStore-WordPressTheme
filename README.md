@@ -14,13 +14,12 @@
 
 ### Compatibility & Standards
 
-- **WordPress:** 6.4 – 7.1+ (tested on WordPress 7.1.5 & 7.2 RC)
+- **WordPress:** 6.4 – 7.1+ (WordPress.org Theme Directory compliant)
 - **PHP:** 7.4 – 8.3+
-- **WooCommerce:** Optional (works standalone or with WooCommerce)
-- **Core Web Vitals & GTmetrix:** Self-hosted variable WOFF2 fonts (`font-display: optional` + preload, 0 CLS, GDPR-ready), LCP `fetchpriority="high"` + preload, WebP `<picture>`, minified CSS/JS with `defer`, `content-visibility: auto`, zero jQuery
-- **SEO & Schema Markup:** Dynamic meta descriptions, canonicals, Open Graph/Twitter Cards, semantic breadcrumbs, and JSON-LD `@graph` (`Organization`/`OnlineStore`, `WebSite` `SearchAction`, `BlogPosting`, `CollectionPage`, `BreadcrumbList`, WooCommerce Merchant Listing enrichment — automatically yields to Yoast/Rank Math/AIOSEO)
-- **Liquid Glass & Starter Setup:** Built-in Liquid Glass colour presets & Customizer controls (surface tint, ambient glow colours, opacity, blur), compact single-row mobile header with search dropdown, and **Appearance → Senja Store** dashboard uploader/importer for `.json` example content
-- **Lighthouse Agentic Browsing:** Dynamic `/llms.txt`, ARD v0.91 `/.well-known/ard.json` + `<link rel="ard">`, Declarative WebMCP forms (`search_store`, `submit_comment`), Imperative WebMCP (`get_page_summary`), WCAG AA contrast & semantic A11y tree
+- **WooCommerce:** Optional (works standalone or with full WooCommerce wrapper & CSS Grid support)
+- **Core Web Vitals & Accessibility:** Self-hosted variable WOFF2 fonts (`font-display: optional` + preload, 0 CLS, GDPR-ready), LCP `fetchpriority="high"` + preload, WebP `<picture>`, minified CSS/JS with `defer`, `content-visibility: auto`, zero jQuery, WCAG AA contrast & skip links
+- **Liquid Glass & Mobile UX:** Built-in Liquid Glass colour presets & Customizer controls (surface tint, ambient glow colours, opacity, blur), compact single-row mobile header with search dropdown, native WordPress `starter-content`, and semantic breadcrumbs
+- **Optional Companion Plugin (`companion-plugin` branch):** Adds Dashboard **Appearance → Senja Store Importer** (upload/import `.json` content examples), Technical SEO & Schema.org JSON-LD `@graph`, Agentic Browsing (`/llms.txt`, `/.well-known/ard.json`, WebMCP), and `wp_head`/emoji cleanup while keeping the theme 100% free of Plugin Territory code
 
 ### Short Description
 

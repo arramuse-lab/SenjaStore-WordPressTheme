@@ -1,10 +1,10 @@
 <?php
 /**
- * Core Web Vitals and PageSpeed optimizations for Senja Store.
+ * Core Web Vitals and PageSpeed presentation optimizations for Senja Store.
  *
- * Implements LCP image preloading and fetchpriority, non-render-blocking font
- * loading with preconnect resource hints, legacy head bloat cleanup, and
- * efficient script/image loading strategies.
+ * Implements self-hosted WOFF2 font preloading, LCP hero/featured image
+ * preloading with fetchpriority, async image decoding, and WebP placeholder
+ * picture rendering.
  *
  * @package Senja_Store
  */
@@ -36,7 +36,7 @@ add_action( 'wp_head', 'senja_store_preload_local_fonts', 1 );
  * Preload the Largest Contentful Paint (LCP) image on the front page and singular views.
  */
 function senja_store_preload_lcp_image() {
-	if ( is_front_page() && senja_store_get_option( 'senja_hero_show', true ) ) {
+	if ( is_front_page() && ! is_paged() && senja_store_get_option( 'senja_hero_show', true ) ) {
 		$webp_path = get_template_directory() . '/assets/images/placeholder.webp';
 		if ( file_exists( $webp_path ) ) {
 			printf(
@@ -78,47 +78,6 @@ function senja_store_preload_lcp_image() {
 	}
 }
 add_action( 'wp_head', 'senja_store_preload_lcp_image', 2 );
-
-/**
- * Remove legacy WordPress head clutter and emoji scripts to lower TBT and payload size.
- */
-function senja_store_cleanup_wp_head() {
-	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
-	remove_action( 'wp_print_styles', 'print_emoji_styles' );
-	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
-	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
-	remove_action( 'admin_print_styles', 'print_emoji_styles' );
-	remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
-	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
-	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
-	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
-	remove_action( 'wp_head', 'rsd_link' );
-	remove_action( 'wp_head', 'wlwmanifest_link' );
-	remove_action( 'wp_head', 'wp_generator' );
-	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
-}
-add_action( 'init', 'senja_store_cleanup_wp_head' );
-
-/**
- * Remove emoji DNS prefetch entry added by core.
- *
- * @param array  $urls          URLs to print for resource hints.
- * @param string $relation_type Relation type.
- * @return array
- */
-function senja_store_disable_emoji_dns_prefetch( $urls, $relation_type ) {
-	if ( 'dns-prefetch' !== $relation_type ) {
-		return $urls;
-	}
-	return array_filter(
-		$urls,
-		function ( $url ) {
-			$href = is_array( $url ) ? ( isset( $url['href'] ) ? (string) $url['href'] : '' ) : (string) $url;
-			return '' === $href || false === strpos( $href, 's.w.org/images/core/emoji' );
-		}
-	);
-}
-add_filter( 'wp_resource_hints', 'senja_store_disable_emoji_dns_prefetch', 10, 2 );
 
 /**
  * Ensure attachment images always declare async decoding for smoother main-thread rendering.

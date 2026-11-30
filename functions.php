@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.1.1' );
+define( 'SENJA_STORE_VERSION', '1.2.0' );
 
 /**
  * Get a theme option with a default value.
@@ -248,6 +248,53 @@ function senja_store_setup() {
 	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/editor-style.css' );
+	add_theme_support(
+		'starter-content',
+		array(
+			'posts'      => array(
+				'about'   => array(
+					'post_type'    => 'page',
+					'post_title'   => _x( 'About', 'Theme starter content', 'senja-store' ),
+					'post_content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Senja Store curates warm, functional objects designed for everyday living.', 'senja-store' ) . '</p><!-- /wp:paragraph -->',
+				),
+				'contact' => array(
+					'post_type'    => 'page',
+					'post_title'   => _x( 'Contact', 'Theme starter content', 'senja-store' ),
+					'post_content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Have a question about an order or product? Reach out and our team will be glad to help.', 'senja-store' ) . '</p><!-- /wp:paragraph -->',
+				),
+				'blog',
+			),
+			'theme_mods' => array(
+				'senja_hero_title'        => __( 'Everyday essentials, beautifully made', 'senja-store' ),
+				'senja_hero_subtitle'     => __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' ),
+				'senja_hero_button_text'  => __( 'Shop Now', 'senja-store' ),
+				'senja_announcement_text' => __( 'Free shipping on orders over $50', 'senja-store' ),
+				'senja_glass_preset'      => 'senja',
+			),
+			'nav_menus'  => array(
+				'primary' => array(
+					'name'  => __( 'Primary Menu', 'senja-store' ),
+					'items' => array(
+						'link_home',
+						'page_about',
+						'page_blog',
+						'page_contact',
+					),
+				),
+				'footer'  => array(
+					'name'  => __( 'Footer Menu', 'senja-store' ),
+					'items' => array(
+						'link_home',
+						'page_about',
+						'page_contact',
+					),
+				),
+			),
+		)
+	);
 	add_theme_support(
 		'woocommerce',
 		array(
@@ -518,6 +565,4 @@ add_filter( 'body_class', 'senja_store_body_classes' );
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/performance.php';
-require_once get_template_directory() . '/inc/seo.php';
-require_once get_template_directory() . '/inc/agentic.php';
-require_once get_template_directory() . '/inc/admin-demo.php';
+require_once get_template_directory() . '/inc/breadcrumbs.php';

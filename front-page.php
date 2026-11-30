@@ -16,13 +16,15 @@ get_header();
 	<div class="senja-container">
 
 		<?php
-		$senja_hero_show     = (bool) senja_store_get_option( 'senja_hero_show', true );
-		$senja_show_products = (bool) senja_store_get_option( 'senja_show_products', true );
-		$senja_shop_url      = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : '';
-		$senja_fallback_shop = $senja_shop_url ? $senja_shop_url : home_url( '/' );
+		$senja_is_posts_front = ( 'posts' === get_option( 'show_on_front' ) );
+		$senja_is_paged       = is_paged();
+		$senja_hero_show      = (bool) senja_store_get_option( 'senja_hero_show', true );
+		$senja_show_products  = (bool) senja_store_get_option( 'senja_show_products', true );
+		$senja_shop_url       = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : '';
+		$senja_fallback_shop  = $senja_shop_url ? $senja_shop_url : home_url( '/' );
 		?>
 
-		<?php if ( $senja_hero_show ) : ?>
+		<?php if ( ! $senja_is_paged && $senja_hero_show ) : ?>
 			<?php
 			$senja_hero_title = senja_store_get_option( 'senja_hero_title', '' );
 			if ( '' === $senja_hero_title ) {
@@ -61,7 +63,7 @@ get_header();
 			</section>
 		<?php endif; ?>
 
-		<?php if ( $senja_show_products ) : ?>
+		<?php if ( ! $senja_is_paged && $senja_show_products ) : ?>
 			<section id="senja-featured-products" class="senja-section" aria-label="<?php esc_attr_e( 'Featured products', 'senja-store' ); ?>">
 				<div class="senja-section-head">
 					<h2><?php esc_html_e( 'Featured Products', 'senja-store' ); ?></h2>
@@ -79,12 +81,12 @@ get_header();
 					?>
 				<?php else : ?>
 					<div class="senja-product-grid">
-						<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
+						<?php for ( $senja_i = 1; $senja_i <= 4; $senja_i++ ) : ?>
 							<?php
 							$senja_sample_title = sprintf(
 								/* translators: %d: sample product number. */
 								__( 'Sample Product %d', 'senja-store' ),
-								absint( $i )
+								absint( $senja_i )
 							);
 							?>
 							<article class="senja-product-card">
@@ -102,7 +104,7 @@ get_header();
 			</section>
 		<?php endif; ?>
 
-		<?php if ( senja_store_get_option( 'senja_show_promos', true ) ) : ?>
+		<?php if ( ! $senja_is_paged && senja_store_get_option( 'senja_show_promos', true ) ) : ?>
 			<section class="senja-section" aria-label="<?php esc_attr_e( 'Promotions', 'senja-store' ); ?>">
 				<h2 class="screen-reader-text"><?php esc_html_e( 'Promotions', 'senja-store' ); ?></h2>
 				<div class="senja-promos">
@@ -120,7 +122,7 @@ get_header();
 			</section>
 		<?php endif; ?>
 
-		<?php if ( senja_store_get_option( 'senja_show_trust', true ) ) : ?>
+		<?php if ( ! $senja_is_paged && senja_store_get_option( 'senja_show_trust', true ) ) : ?>
 			<section class="senja-section" aria-label="<?php esc_attr_e( 'Why shop with us', 'senja-store' ); ?>">
 				<h2 class="screen-reader-text"><?php esc_html_e( 'Why shop with us', 'senja-store' ); ?></h2>
 				<div class="senja-trust">
@@ -148,7 +150,26 @@ get_header();
 			</section>
 		<?php endif; ?>
 
-		<?php if ( senja_store_get_option( 'senja_show_blog', true ) ) : ?>
+		<?php if ( $senja_is_posts_front ) : ?>
+			<section class="senja-section" aria-label="<?php esc_attr_e( 'Latest posts', 'senja-store' ); ?>">
+				<div class="senja-section-head">
+					<h2><?php esc_html_e( 'Latest Posts', 'senja-store' ); ?></h2>
+				</div>
+				<?php if ( have_posts() ) : ?>
+					<div class="senja-post-grid">
+						<?php
+						while ( have_posts() ) :
+							the_post();
+							get_template_part( 'template-parts/content', get_post_type(), array( 'is_card' => true ) );
+						endwhile;
+						?>
+					</div>
+					<?php the_posts_navigation(); ?>
+				<?php else : ?>
+					<p><?php esc_html_e( 'No posts yet. Publish your first post to see it here.', 'senja-store' ); ?></p>
+				<?php endif; ?>
+			</section>
+		<?php elseif ( senja_store_get_option( 'senja_show_blog', true ) ) : ?>
 			<section class="senja-section" aria-label="<?php esc_attr_e( 'Latest posts', 'senja-store' ); ?>">
 				<div class="senja-section-head">
 					<h2><?php esc_html_e( 'Latest Posts', 'senja-store' ); ?></h2>
@@ -192,7 +213,7 @@ get_header();
 		<?php endif; ?>
 
 		<?php
-		if ( 'page' === get_option( 'show_on_front' ) && have_posts() ) :
+		if ( ! $senja_is_posts_front && have_posts() ) :
 			while ( have_posts() ) :
 				the_post();
 				if ( '' !== trim( get_the_content() ) ) {

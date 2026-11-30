@@ -22,13 +22,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 <a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'senja-store' ); ?></a>
 
 <?php
-$announcement = senja_store_get_option( 'senja_announcement_text', '' );
-if ( '' === $announcement ) {
-	$announcement = __( 'Free shipping on orders over $50', 'senja-store' );
+$senja_store_announcement = senja_store_get_option( 'senja_announcement_text', '' );
+if ( '' === $senja_store_announcement ) {
+	$senja_store_announcement = __( 'Free shipping on orders over $50', 'senja-store' );
 }
 $senja_has_primary_menu  = has_nav_menu( 'primary' );
 $senja_use_site_title_h1 = false;
-if ( is_front_page() && ! senja_store_get_option( 'senja_hero_show', true ) ) {
+if ( is_front_page() && ( is_paged() || ! senja_store_get_option( 'senja_hero_show', true ) ) ) {
 	if ( is_home() ) {
 		$senja_use_site_title_h1 = true;
 	} elseif ( 'page' === get_option( 'show_on_front' ) ) {
@@ -38,7 +38,7 @@ if ( is_front_page() && ! senja_store_get_option( 'senja_hero_show', true ) ) {
 	}
 }
 ?>
-<div class="senja-announcement"><p><?php echo esc_html( $announcement ); ?></p></div>
+<div class="senja-announcement"><p><?php echo esc_html( $senja_store_announcement ); ?></p></div>
 
 <header id="masthead" class="site-header">
 	<div class="senja-header-inner">
@@ -55,9 +55,9 @@ if ( is_front_page() && ! senja_store_get_option( 'senja_hero_show', true ) ) {
 					<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
 				<?php endif; ?>
 				<?php
-				$description = get_bloginfo( 'description', 'display' );
-				if ( $description ) {
-					echo '<p class="site-description">' . esc_html( $description ) . '</p>';
+				$senja_store_description = get_bloginfo( 'description', 'display' );
+				if ( $senja_store_description ) {
+					echo '<p class="site-description">' . esc_html( $senja_store_description ) . '</p>';
 				}
 				?>
 			</div>
@@ -88,8 +88,8 @@ if ( is_front_page() && ! senja_store_get_option( 'senja_hero_show', true ) ) {
 					<a href="<?php echo esc_url( $senja_cart_url ); ?>">
 						<span aria-hidden="true">&#128722;</span>
 						<span class="screen-reader-text"><?php esc_html_e( 'View cart, items:', 'senja-store' ); ?> </span>
-						<?php $count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
-						<span class="senja-cart-count"><?php echo esc_html( $count ); ?></span>
+						<?php $senja_store_cart_count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
+						<span class="senja-cart-count"><?php echo esc_html( $senja_store_cart_count ); ?></span>
 					</a>
 				<?php endif; ?>
 			<?php endif; ?>
