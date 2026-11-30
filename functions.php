@@ -234,6 +234,16 @@ function senja_store_setup() {
 	);
 	add_theme_support( 'custom-background' );
 	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1600,
+			'height'      => 420,
+			'flex-width'  => true,
+			'flex-height' => true,
+			'header-text' => false,
+		)
+	);
+	add_theme_support(
 		'html5',
 		array(
 			'search-form',
@@ -337,6 +347,30 @@ function senja_store_register_pattern_categories() {
 	}
 }
 add_action( 'init', 'senja_store_register_pattern_categories' );
+
+/**
+ * Register custom Liquid Glass block styles for core blocks.
+ */
+function senja_store_register_block_styles() {
+	if ( ! function_exists( 'register_block_style' ) ) {
+		return;
+	}
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'senja-liquid-glass',
+			'label' => esc_html__( 'Liquid Glass Card', 'senja-store' ),
+		)
+	);
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'senja-glass-outline',
+			'label' => esc_html__( 'Liquid Glass Outline', 'senja-store' ),
+		)
+	);
+}
+add_action( 'init', 'senja_store_register_block_styles' );
 
 /**
  * Set the content width.

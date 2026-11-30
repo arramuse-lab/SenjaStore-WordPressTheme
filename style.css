@@ -1,6 +1,8 @@
 /*
 Theme Name: Senja Store
+Theme URI: https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
 Author: Komara
+Author URI: https://github.com/arramuse-lab
 Description: Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product sliders and a trust bar. It works without WooCommerce too.
 Version: 1.2.0
 Requires at least: 6.4
@@ -9,7 +11,7 @@ Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: senja-store
-Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
+Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
 */
 
 /* Self-hosted variable WOFF2 fonts (SIL OFL 1.1) — zero third-party requests & zero CLS */
@@ -567,6 +569,13 @@ article.post, article.page { margin-bottom: 2.5rem; padding: 1.4rem; }
 .wp-caption img { display: block; margin: 0 auto; }
 .wp-caption-text, .gallery-caption { font-size: 0.875rem; color: var(--senja-muted); margin-top: 0.45rem; text-align: center; }
 .bypostauthor > .comment-body { border-color: var(--senja-primary); }
+
+/* ---------- Optional Custom Header & Block Styles ---------- */
+.senja-custom-header { padding: 1rem 0 0; }
+.senja-custom-header-img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: var(--senja-radius); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: var(--senja-shadow-md); }
+.is-style-senja-liquid-glass { background: rgba(var(--senja-glass-rgb, 255, 255, 255), var(--senja-glass-alpha, 0.74)); backdrop-filter: blur(var(--senja-glass-blur, 14px)); -webkit-backdrop-filter: blur(var(--senja-glass-blur, 14px)); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: var(--senja-radius); padding: 1.5rem; box-shadow: var(--senja-shadow-md); }
+.wp-block-button.is-style-senja-glass-outline .wp-block-button__link { background: rgba(var(--senja-glass-rgb, 255, 255, 255), var(--senja-glass-alpha, 0.74)); backdrop-filter: blur(var(--senja-glass-blur, 14px)); -webkit-backdrop-filter: blur(var(--senja-glass-blur, 14px)); color: var(--senja-primary-dark); border: 1.5px solid var(--senja-primary); border-radius: 999px; font-weight: 700; }
+.wp-block-button.is-style-senja-glass-outline .wp-block-button__link:hover { background: var(--senja-primary); color: #ffffff; }
 
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { transition: none !important; animation: none !important; }

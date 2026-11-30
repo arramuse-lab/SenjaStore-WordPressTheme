@@ -119,6 +119,14 @@ if ( is_front_page() && ( is_paged() || ! senja_store_get_option( 'senja_hero_sh
 	<?php endif; ?>
 </header>
 
+<?php if ( has_header_image() ) : ?>
+	<div class="senja-custom-header">
+		<div class="senja-container">
+			<?php the_header_image_tag( array( 'class' => 'senja-custom-header-img' ) ); ?>
+		</div>
+	</div>
+<?php endif; ?>
+
 <?php
 if ( senja_store_get_option( 'senja_show_categories', true ) ) {
 	get_template_part( 'template-parts/category', 'pills' );
