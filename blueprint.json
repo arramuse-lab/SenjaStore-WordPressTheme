@@ -1,0 +1,33 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "login": true,
+  "siteOptions": {
+    "blogname": "Senja Store",
+    "blogdescription": "Everyday essentials, beautifully made"
+  },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/arramuse-lab/SenjaStore-WordPressTheme",
+        "ref": "main",
+        "refType": "branch"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "senja-store",
+        "humanReadableName": "Senja Store"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; set_theme_mod( 'senja_announcement_text', 'Free shipping on orders over $50 — Live Preview on WordPress Playground' ); set_theme_mod( 'senja_hero_title', 'Everyday essentials, beautifully made' ); set_theme_mod( 'senja_hero_subtitle', 'Warm Liquid Glass storefront crafted for homeware, lifestyle, and artisan goods — fast delivery and easy returns.' ); $about_id = wp_insert_post( array( 'post_title' => 'About Senja', 'post_content' => '<!-- wp:paragraph --><p>Senja Store curates warm, functional objects designed for everyday living.</p><!-- /wp:paragraph -->', 'post_status' => 'publish', 'post_type' => 'page' ) ); $blog_id = wp_insert_post( array( 'post_title' => 'Journal', 'post_content' => '', 'post_status' => 'publish', 'post_type' => 'page' ) ); update_option( 'page_for_posts', $blog_id ); $posts = array( array( 'Designing a Calm Evening Space', 'How warm amber light, tactile ceramics, and soft linen turn your living room into a golden-hour retreat.' ), array( 'Inside Our Artisan Rattan Workshop', 'Meet the craftspeople weaving every table lamp by hand using sustainably harvested natural rattan.' ), array( 'How to Care for Full-Grain Leather Goods', 'Simple daily habits that help your favorite tote bag develop a rich patina over years of use.' ) ); foreach ( $posts as $p ) { wp_insert_post( array( 'post_title' => $p[0], 'post_content' => '<!-- wp:paragraph --><p>' . $p[1] . '</p><!-- /wp:paragraph -->', 'post_status' => 'publish', 'post_type' => 'post' ) ); } $menu_id = wp_create_nav_menu( 'Primary' ); if ( ! is_wp_error( $menu_id ) ) { wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Home', 'menu-item-url' => home_url( '/' ), 'menu-item-status' => 'publish' ) ); wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Journal', 'menu-item-object-id' => $blog_id, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) ); wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'About', 'menu-item-object-id' => $about_id, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) ); set_theme_mod( 'nav_menu_locations', array( 'primary' => $menu_id, 'footer' => $menu_id ) ); } flush_rewrite_rules(); ?>"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Senja Store — Live Demo Tema WordPress &amp; WooCommerce</title>
+	<meta name="description" content="Live demo interaktif Senja Store v1.0.1: tema WordPress &amp; WooCommerce bergaya Liquid Glass yang kompatibel dengan WordPress 7.1+.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+	<link rel="stylesheet" href="style.css?v=1.0.1">
+	<link rel="stylesheet" href="demo.css?v=1.0.1">
+</head>
+<body class="home woocommerce woocommerce-page no-sidebar">
+
+	<a class="skip-link screen-reader-text" href="#primary">Skip to content</a>
+
+	<!-- Live Demo Toolbar -->
+	<div class="demo-toolbar" role="region" aria-label="Kontrol Demo Tema">
+		<div class="demo-toolbar-inner">
+			<div class="demo-toolbar-brand">
+				<span>Senja Store</span>
+				<span class="demo-badge">v1.0.1 &middot; WP 7.1+ Ready</span>
+			</div>
+			<div class="demo-toolbar-actions">
+				<div class="demo-color-picker" aria-label="Uji warna utama tema">
+					<span style="opacity:0.8;">Warna:</span>
+					<button type="button" class="demo-swatch is-active" style="background:#0F766E;" data-primary="#0F766E" data-dark="#115E59" title="Teal Senja (Default)"></button>
+					<button type="button" class="demo-swatch" style="background:#0369A1;" data-primary="#0369A1" data-dark="#075985" title="Ocean Blue"></button>
+					<button type="button" class="demo-swatch" style="background:#9A3412;" data-primary="#9A3412" data-dark="#7C2D12" title="Terracotta Sunset"></button>
+					<button type="button" class="demo-swatch" style="background:#4D7C0F;" data-primary="#4D7C0F" data-dark="#3F6212" title="Olive Moss"></button>
+				</div>
+				<a class="demo-chip demo-chip--primary" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">
+					&#9889; WordPress Live
+				</a>
+				<a class="demo-chip demo-chip--amber" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">
+					&#128722; WP + WooCommerce Live
+				</a>
+				<a class="demo-chip" href="https://github.com/arramuse-lab/SenjaStore-WordPressTheme" target="_blank" rel="noopener">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="senja-announcement">
+		<p>Gratis ongkir untuk belanja di atas $50 &mdash; Pratinjau live tema <strong>Senja Store</strong> (Liquid Glass)</p>
+	</div>
+
+	<header id="masthead" class="site-header">
+		<div class="senja-header-inner">
+			<div class="site-branding">
+				<div>
+					<p class="site-title"><a href="#top" rel="home">Senja <span>Store</span></a></p>
+					<p class="site-description">Everyday essentials, beautifully made</p>
+				</div>
+			</div>
+
+			<div class="senja-header-search">
+				<form id="demo-search-form" role="search" class="search-form">
+					<label>
+						<span class="screen-reader-text">Search for:</span>
+						<input id="demo-search-input" type="search" class="search-field" placeholder="Cari lilin, lampu rotan, tas kulit, vas&hellip;" autocomplete="off">
+					</label>
+					<input type="submit" class="search-submit" value="Cari">
+				</form>
+			</div>
+
+			<div class="senja-header-actions">
+				<button id="demo-open-account" class="senja-icon-btn" type="button" aria-label="My account">
+					<span aria-hidden="true">&#128100;</span>
+				</button>
+				<button id="demo-open-cart" class="senja-icon-btn" type="button" aria-label="View cart">
+					<span aria-hidden="true">&#128722;</span>
+					<span id="demo-cart-count" class="senja-cart-count">2</span>
+				</button>
+				<button class="senja-menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">Menu</button>
+			</div>
+		</div>
+
+		<nav id="site-navigation" class="main-navigation" aria-label="Primary Menu">
+			<div class="senja-container">
+				<ul id="primary-menu">
+					<li class="current-menu-item"><a href="#top">Beranda</a></li>
+					<li><a href="#senja-featured-products">Katalog Produk</a></li>
+					<li><a href="#senja-promos">Promo Senja</a></li>
+					<li><a href="#senja-trust">Keunggulan</a></li>
+					<li><a href="#senja-blog">Jurnal</a></li>
+					<li><a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">Coba WP Admin &rarr;</a></li>
+				</ul>
+			</div>
+		</nav>
+
+		<div class="senja-category-pills">
+			<div class="senja-container">
+				<ul>
+					<li><a href="#senja-featured-products" data-cat="all" aria-current="true">Semua Produk</a></li>
+					<li><a href="#senja-featured-products" data-cat="Home & Living">Home &amp; Living</a></li>
+					<li><a href="#senja-featured-products" data-cat="Dekorasi">Dekorasi</a></li>
+					<li><a href="#senja-featured-products" data-cat="Fashion">Fashion</a></li>
+					<li><a href="#senja-featured-products" data-cat="Elektronik">Elektronik</a></li>
+					<li><a href="#senja-featured-products" data-cat="Dapur">Dapur</a></li>
+					<li><a href="#senja-featured-products" data-cat="Kecantikan">Kecantikan</a></li>
+					<li><a href="#senja-featured-products" data-cat="sale">Sedang Diskon</a></li>
+				</ul>
+			</div>
+		</div>
+	</header>
+
+	<main id="primary" class="site-main">
+		<div id="top" class="senja-container">
+
+			<section class="senja-hero" aria-label="Featured">
+				<div class="senja-hero-inner">
+					<div>
+						<p class="senja-hero-eyebrow">Koleksi Senja &middot; Edisi Terbaru</p>
+						<h1 class="senja-hero-title">Everyday essentials, beautifully made</h1>
+						<p>Kurasi perabot rumah, fashion, dan aksesori harian dari pengrajin pilihan &mdash; dengan gaya Liquid Glass hangat, pengiriman cepat, dan retur mudah.</p>
+						<div class="senja-hero-actions">
+							<a class="senja-btn senja-btn--amber" href="#senja-featured-products">Belanja Sekarang</a>
+							<a class="senja-btn senja-btn--outline" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Coba Customizer Live</a>
+						</div>
+					</div>
+					<div class="senja-hero-visual">
+						<img src="demo-images/hero.jpg" alt="Koleksi unggulan Senja Store dalam cahaya senja" width="960" height="720">
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-featured-products" class="senja-section" aria-label="Featured products">
+				<div class="senja-section-head">
+					<div>
+						<h2>Featured Products</h2>
+						<p id="demo-catalog-count" style="margin:0.25rem 0 0;color:var(--senja-muted);font-size:0.9rem;">8 produk ditampilkan</p>
+					</div>
+					<div class="demo-catalog-controls">
+						<label for="demo-sort" class="screen-reader-text">Urutkan produk</label>
+						<select id="demo-sort" class="demo-sort-select">
+							<option value="featured">Urutkan: Unggulan</option>
+							<option value="popular">Paling Laris</option>
+							<option value="price-asc">Harga Terendah</option>
+							<option value="price-desc">Harga Tertinggi</option>
+						</select>
+					</div>
+				</div>
+				<div id="demo-product-grid" class="senja-product-grid"></div>
+			</section>
+
+			<section id="senja-promos" class="senja-section" aria-label="Promotions">
+				<div class="senja-promos">
+					<div class="senja-promo senja-promo--teal">
+						<h3>Made for everyday living</h3>
+						<p>Desain fungsional, material alami yang jujur, dan harga yang masuk akal untuk menemani rutinitas harian Anda.</p>
+						<a href="#senja-featured-products" data-cat="Home & Living">Jelajahi Home &amp; Living &rarr;</a>
+					</div>
+					<div class="senja-promo senja-promo--amber">
+						<h3>New this season</h3>
+						<p>Koleksi terbaru dan potongan harga hingga 32%, diperbarui setiap minggu.</p>
+						<a href="#senja-featured-products" data-cat="sale">Lihat Produk Diskon &rarr;</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="senja-section" aria-label="Senja Sale Countdown">
+				<div class="demo-countdown">
+					<div>
+						<h2>Senja Sale &mdash; Diskon hingga 32%</h2>
+						<p>Berlaku untuk produk bertanda Sale selama persediaan masih ada.</p>
+					</div>
+					<div class="demo-timer" aria-label="Hitung mundur promo">
+						<div class="demo-timer-box"><strong id="t-days">04</strong><span>Hari</span></div>
+						<div class="demo-timer-box"><strong id="t-hours">08</strong><span>Jam</span></div>
+						<div class="demo-timer-box"><strong id="t-mins">44</strong><span>Menit</span></div>
+						<div class="demo-timer-box"><strong id="t-secs">44</strong><span>Detik</span></div>
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-trust" class="senja-section" aria-label="Why shop with us">
+				<div class="senja-trust">
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">&#128666;</span>
+						<h3>Fast Delivery</h3>
+						<p>Gratis ongkir untuk pesanan di atas $50</p>
+					</div>
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">&#128272;</span>
+						<h3>Secure Payments</h3>
+						<p>Checkout terenkripsi yang aman &amp; terpercaya</p>
+					</div>
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">&#8635;</span>
+						<h3>Easy Returns</h3>
+						<p>Pengembalian 30 hari tanpa ribet</p>
+					</div>
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">&#9742;</span>
+						<h3>Helpful Support</h3>
+						<p>Tim kami siap membantu setiap hari</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-blog" class="senja-section" aria-label="Latest posts">
+				<div class="senja-section-head">
+					<h2>Latest Posts</h2>
+					<a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Lihat blog di WordPress Playground &rarr;</a>
+				</div>
+				<div class="senja-post-grid">
+					<article class="demo-post-card">
+						<header class="entry-header">
+							<h3 class="entry-title"><a href="#senja-blog" data-article="calm-space">Menata Ruang Sore yang Tenang dengan Cahaya Hangat</a></h3>
+							<div class="entry-meta">28 Nov 2026 &middot; Tim Editorial Senja</div>
+						</header>
+						<div class="entry-content">
+							<p>Memadukan lampu meja rotan, lilin gelas amber, dan kain linen lembut untuk menghadirkan nuansa golden hour di rumah.</p>
+							<p><a class="senja-btn senja-btn--outline" href="#senja-blog" data-article="calm-space">Baca artikel</a></p>
+						</div>
+					</article>
+					<article class="demo-post-card">
+						<header class="entry-header">
+							<h3 class="entry-title"><a href="#senja-blog" data-article="rattan-craft">Di Balik Anyaman Lampu Rotan Pengrajin Lokal</a></h3>
+							<div class="entry-meta">21 Nov 2026 &middot; Komara</div>
+						</header>
+						<div class="entry-content">
+							<p>Mengenal proses penganyaman rotan alami secara manual yang menciptakan pola bayangan hangat di dinding kamar.</p>
+							<p><a class="senja-btn senja-btn--outline" href="#senja-blog" data-article="rattan-craft">Baca artikel</a></p>
+						</div>
+					</article>
+					<article class="demo-post-card">
+						<header class="entry-header">
+							<h3 class="entry-title"><a href="#senja-blog" data-article="leather-care">Cara Merawat Tas Kulit Full-Grain Agar Makin Berkarakter</a></h3>
+							<div class="entry-meta">14 Nov 2026 &middot; Tim Editorial Senja</div>
+						</header>
+						<div class="entry-content">
+							<p>Tips praktis merawat kulit alami sehari-hari agar warna espresso tetap kaya dan membentuk patina yang elegan.</p>
+							<p><a class="senja-btn senja-btn--outline" href="#senja-blog" data-article="leather-care">Baca artikel</a></p>
+						</div>
+					</article>
+				</div>
+			</section>
+
+		</div>
+	</main>
+
+	<footer id="colophon" class="site-footer">
+		<div class="senja-container">
+			<div class="senja-footer-widgets">
+				<section class="widget">
+					<h2 class="widget-title">Senja Store</h2>
+					<p>Tema WordPress &amp; WooCommerce mandiri bergaya Liquid Glass. Ringan, tanpa jQuery, dan telah diuji pada WordPress 7.1 &amp; 7.2 RC.</p>
+				</section>
+				<section class="widget">
+					<h2 class="widget-title">Tautan Live &amp; Sumber</h2>
+					<ul>
+						<li><a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">WordPress Playground (Standar)</a></li>
+						<li><a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">WordPress Playground + WooCommerce</a></li>
+						<li><a href="https://github.com/arramuse-lab/SenjaStore-WordPressTheme" target="_blank" rel="noopener">Repository GitHub</a></li>
+					</ul>
+				</section>
+				<section class="widget">
+					<h2 class="widget-title">Kabar Senja</h2>
+					<p>Dapatkan info pembaruan tema dan koleksi demo terbaru.</p>
+					<form id="demo-newsletter-form" class="demo-newsletter">
+						<label class="screen-reader-text" for="demo-email">Email</label>
+						<input id="demo-email" type="email" placeholder="alamat@email.com" required>
+						<button type="submit" class="senja-btn senja-btn--amber">Ikut</button>
+					</form>
+				</section>
+			</div>
+
+			<div class="senja-footer-bottom">
+				<div class="site-info">Copyright 2026 Senja Store. Distributed under GPLv2 or later.</div>
+				<nav class="footer-menu" aria-label="Footer Menu">
+					<ul>
+						<li><a href="#top">Beranda</a></li>
+						<li><a href="#senja-featured-products">Katalog</a></li>
+						<li><a href="#senja-blog">Jurnal</a></li>
+						<li><a href="https://github.com/arramuse-lab/SenjaStore-WordPressTheme" target="_blank" rel="noopener">GitHub</a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Backdrop, Cart Drawer, Quick View / Article Modal, Toast -->
+	<div id="demo-backdrop" class="demo-backdrop" aria-hidden="true"></div>
+
+	<aside id="demo-cart-drawer" class="demo-drawer" aria-label="Keranjang Belanja">
+		<div class="demo-drawer-head">
+			<h2>Keranjang Belanja</h2>
+			<button type="button" class="demo-close-btn" data-close-overlay aria-label="Tutup">&times;</button>
+		</div>
+		<div id="demo-cart-body" class="demo-drawer-body"></div>
+		<div class="demo-drawer-foot">
+			<div class="demo-subtotal-row">
+				<span>Subtotal</span>
+				<span id="demo-cart-total">$0.00</span>
+			</div>
+			<button id="demo-checkout-btn" type="button" class="senja-btn senja-btn--amber" style="width:100%;">Checkout Demo</button>
+		</div>
+	</aside>
+
+	<div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+		<div class="demo-modal-head">
+			<h2 id="demo-modal-title">Detail</h2>
+			<button type="button" class="demo-close-btn" data-close-overlay aria-label="Tutup">&times;</button>
+		</div>
+		<div id="demo-modal-body" class="demo-modal-body"></div>
+	</div>
+
+	<div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
+
+	<script src="assets/js/senja-store.js?v=1.0.1"></script>
+	<script src="demo.js?v=1.0.1"></script>
+</body>
+</html>
