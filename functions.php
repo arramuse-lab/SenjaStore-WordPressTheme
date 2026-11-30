@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.0.1' );
+define( 'SENJA_STORE_VERSION', '1.1.0' );
 
 /**
  * Get a theme option with a default value.
@@ -195,9 +195,25 @@ add_action( 'widgets_init', 'senja_store_widgets_init' );
  * Enqueue scripts and styles.
  */
 function senja_store_scripts() {
-	wp_enqueue_style( 'senja-store-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap', array(), SENJA_STORE_VERSION );
-	wp_enqueue_style( 'senja-store-style', get_stylesheet_uri(), array( 'senja-store-fonts' ), SENJA_STORE_VERSION );
-	wp_enqueue_script( 'senja-store-script', get_template_directory_uri() . '/assets/js/senja-store.js', array(), SENJA_STORE_VERSION, true );
+	$use_min   = ! defined( 'SCRIPT_DEBUG' ) || ! SCRIPT_DEBUG;
+	$style_uri = ( $use_min && file_exists( get_template_directory() . '/style.min.css' ) )
+		? get_template_directory_uri() . '/style.min.css'
+		: get_stylesheet_uri();
+	$js_uri    = ( $use_min && file_exists( get_template_directory() . '/assets/js/senja-store.min.js' ) )
+		? get_template_directory_uri() . '/assets/js/senja-store.min.js'
+		: get_template_directory_uri() . '/assets/js/senja-store.js';
+
+	wp_enqueue_style( 'senja-store-style', $style_uri, array(), SENJA_STORE_VERSION );
+	wp_enqueue_script(
+		'senja-store-script',
+		$js_uri,
+		array(),
+		SENJA_STORE_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -251,3 +267,6 @@ add_filter( 'body_class', 'senja_store_body_classes' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/performance.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/agentic.php';

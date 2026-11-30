@@ -13,15 +13,35 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Print the post date and author.
  */
 function senja_store_posted_on() {
-	printf(
-		'<span class="posted-on"><time class="entry-date published updated" datetime="%1$s">%2$s</time></span> <span class="byline">%3$s</span>',
-		esc_attr( get_the_date( DATE_W3C ) ),
-		esc_html( get_the_date() ),
-		sprintf(
+	$author_name = trim( (string) get_the_author() );
+	$author_id   = (int) get_the_author_meta( 'ID' );
+	$byline_html = '';
+
+	if ( '' !== $author_name && $author_id > 0 ) {
+		$byline_html = ' <span class="byline">' . sprintf(
 			/* translators: %s: post author. */
 			esc_html__( 'by %s', 'senja-store' ),
-			'<a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a>'
-		)
+			'<a href="' . esc_url( get_author_posts_url( $author_id ) ) . '">' . esc_html( $author_name ) . '</a>'
+		) . '</span>';
+	}
+
+	if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
+		printf(
+			'<span class="posted-on"><time class="entry-date published" datetime="%1$s">%2$s</time><time class="updated screen-reader-text" datetime="%3$s">%4$s</time></span>%5$s',
+			esc_attr( get_the_date( DATE_W3C ) ),
+			esc_html( get_the_date() ),
+			esc_attr( get_the_modified_date( DATE_W3C ) ),
+			esc_html( get_the_modified_date() ),
+			$byline_html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above via esc_url and esc_html.
+		);
+		return;
+	}
+
+	printf(
+		'<span class="posted-on"><time class="entry-date published updated" datetime="%1$s">%2$s</time></span>%3$s',
+		esc_attr( get_the_date( DATE_W3C ) ),
+		esc_html( get_the_date() ),
+		$byline_html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above via esc_url and esc_html.
 	);
 }
 
@@ -58,7 +78,7 @@ function senja_store_entry_footer() {
 }
 
 /**
- * Display the post thumbnail.
+ * Display the post thumbnail with LCP fetchpriority on singular views.
  */
 function senja_store_post_thumbnail() {
 	if ( post_password_required() || is_attachment() || ! has_post_thumbnail() ) {
@@ -66,11 +86,25 @@ function senja_store_post_thumbnail() {
 	}
 	if ( is_singular() ) {
 		echo '<div class="post-thumbnail">';
-		the_post_thumbnail();
+		the_post_thumbnail(
+			'large',
+			array(
+				'fetchpriority' => 'high',
+				'loading'       => 'eager',
+				'decoding'      => 'async',
+			)
+		);
 		echo '</div>';
 	} else {
 		echo '<a class="post-thumbnail" href="' . esc_url( get_permalink() ) . '" aria-hidden="true" tabindex="-1">';
-		the_post_thumbnail( 'post-thumbnail', array( 'alt' => esc_attr( the_title_attribute( array( 'echo' => false ) ) ) ) );
+		the_post_thumbnail(
+			'post-thumbnail',
+			array(
+				'alt'      => '',
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+			)
+		);
 		echo '</a>';
 	}
 }

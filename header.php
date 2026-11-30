@@ -66,8 +66,9 @@ if ( '' === $announcement ) {
 						<span aria-hidden="true">&#128100;</span>
 					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="<?php esc_attr_e( 'View cart', 'senja-store' ); ?>">
+				<a href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<span aria-hidden="true">&#128722;</span>
+					<span class="screen-reader-text"><?php esc_html_e( 'View cart, items:', 'senja-store' ); ?> </span>
 					<?php $count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
 					<span class="senja-cart-count"><?php echo esc_html( $count ); ?></span>
 				</a>

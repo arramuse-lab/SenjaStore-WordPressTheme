@@ -17,6 +17,7 @@ get_header();
 		<div class="site-content">
 			<div id="primary-content">
 				<?php
+				senja_store_breadcrumbs();
 				while ( have_posts() ) :
 					the_post();
 					get_template_part( 'template-parts/content', 'page' );

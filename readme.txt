@@ -35,6 +35,11 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 
 == Changelog ==
 
+= 1.1.0 =
+* PageSpeed & Core Web Vitals (GTmetrix / web.dev): self-hosted variable WOFF2 fonts (SIL OFL 1.1) with font-display: optional & preload for zero CLS and zero external font requests, LCP hero/featured image preloading with fetchpriority="high", WebP placeholder picture delivery, minified CSS/JS with native defer strategy, content-visibility for offscreen sections, GPU-composited background mesh, and WP emoji/head bloat cleanup.
+* Technical SEO & Schema Markup (Semrush / Google Structured Data): dynamic meta descriptions, non-singular canonical URLs, Open Graph & Twitter Card tags, semantic breadcrumbs, and conflict-safe JSON-LD graph (Organization/OnlineStore, WebSite SearchAction, BlogPosting, WebPage/AboutPage/ContactPage, CollectionPage, BreadcrumbList, and WooCommerce Product Merchant Listing enrichment).
+* Chrome Lighthouse Agentic Browsing readiness: dynamic /llms.txt Markdown summary, ARD v0.91 /.well-known/ard.json manifest with <link rel="ard">, declarative WebMCP attributes on search and comment forms, progressive-enhancement imperative WebMCP page summary tool, and WCAG AA accessibility/contrast refinements.
+
 = 1.0.1 =
 * Tested compatibility with WordPress 7.1 and 7.2 RC.
 * Fixed WooCommerce shop, product and cart pages missing header/footer by removing conflicting block template file.

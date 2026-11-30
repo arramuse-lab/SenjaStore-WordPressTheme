@@ -47,7 +47,7 @@ get_header();
 						</div>
 					</div>
 					<div class="senja-hero-visual">
-						<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/placeholder.jpg' ); ?>" alt="<?php esc_attr_e( 'Featured products', 'senja-store' ); ?>" width="800" height="600">
+						<?php senja_store_placeholder_picture( __( 'Featured products', 'senja-store' ), true ); ?>
 					</div>
 				</div>
 			</section>
@@ -73,19 +73,20 @@ get_header();
 				<?php else : ?>
 					<div class="senja-product-grid">
 						<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
+							<?php
+							$senja_sample_title = sprintf(
+								/* translators: %d: sample product number. */
+								__( 'Sample Product %d', 'senja-store' ),
+								absint( $i )
+							);
+							?>
 							<article class="senja-product-card">
-								<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/placeholder.jpg' ); ?>" alt="<?php esc_attr_e( 'Product placeholder', 'senja-store' ); ?>" width="800" height="600">
-								<h3>
-									<?php
-									printf(
-										/* translators: %d: sample product number. */
-										esc_html__( 'Sample Product %d', 'senja-store' ),
-										absint( $i )
-									);
-									?>
-								</h3>
+								<?php senja_store_placeholder_picture( $senja_sample_title, false ); ?>
+								<h3><?php echo esc_html( $senja_sample_title ); ?></h3>
 								<span class="price"><?php esc_html_e( '$24.00', 'senja-store' ); ?></span>
-								<a class="senja-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'View Product', 'senja-store' ); ?></a>
+								<a class="senja-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+									<?php esc_html_e( 'View Product', 'senja-store' ); ?><span class="screen-reader-text">: <?php echo esc_html( $senja_sample_title ); ?></span>
+								</a>
 							</article>
 						<?php endfor; ?>
 					</div>

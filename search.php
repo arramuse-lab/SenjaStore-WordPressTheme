@@ -16,6 +16,7 @@ get_header();
 	<div class="senja-content-wrap">
 		<div class="site-content">
 			<div id="primary-content">
+				<?php senja_store_breadcrumbs(); ?>
 				<?php if ( have_posts() ) : ?>
 					<header class="page-header">
 						<h1 class="page-title">

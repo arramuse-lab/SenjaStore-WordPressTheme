@@ -53,7 +53,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 			);
 		} else {
 			the_excerpt();
-			echo '<p><a class="senja-btn senja-btn--outline" href="' . esc_url( get_permalink() ) . '">' . esc_html__( 'Read more', 'senja-store' ) . '</a></p>';
+			printf(
+				'<p><a class="senja-btn senja-btn--outline" href="%1$s">%2$s<span class="screen-reader-text"> %3$s</span></a></p>',
+				esc_url( get_permalink() ),
+				esc_html__( 'Read more', 'senja-store' ),
+				sprintf(
+					/* translators: %s: post title. */
+					esc_html__( 'about %s', 'senja-store' ),
+					esc_html( get_the_title() )
+				)
+			);
 		}
 		?>
 	</div>
