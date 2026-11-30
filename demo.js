@@ -249,6 +249,47 @@
 			document.querySelectorAll('.demo-swatch').forEach(function (s) { s.classList.remove('is-active'); });
 			swatch.classList.add('is-active');
 			showToast('Warna tema diubah ke ' + swatch.getAttribute('aria-label'));
+			return;
+		}
+		var glassSwatch = e.target.closest('.demo-glass-swatch');
+		if (glassSwatch) {
+			var GLASS_PRESETS = {
+				senja: { tint: '255,255,255', g1: '15,118,110', g2: '245,158,11', b: ['#eef6f3', '#f8faf9', '#fdf6e8'] },
+				ocean: { tint: '240,249,255', g1: '2,132,199', g2: '6,182,212', b: ['#e0f2fe', '#f8fafc', '#ecfeff'] },
+				rose: { tint: '255,245,247', g1: '225,29,72', g2: '251,146,60', b: ['#ffe4e6', '#fffbfb', '#ffedd5'] },
+				lavender: { tint: '248,247,255', g1: '124,58,237', g2: '99,102,241', b: ['#ede9fe', '#faf9ff', '#e0e7ff'] },
+				emerald: { tint: '240,253,244', g1: '5,150,105', g2: '20,184,166', b: ['#d1fae5', '#f7fdf9', '#ccfbf1'] }
+			};
+			var presetKey = glassSwatch.getAttribute('data-glass');
+			var preset = GLASS_PRESETS[presetKey];
+			if (preset) {
+				var root = document.documentElement.style;
+				root.setProperty('--senja-glass-bg', 'rgba(' + preset.tint + ',0.62)');
+				root.setProperty('--senja-glass-bg-strong', 'rgba(' + preset.tint + ',0.74)');
+				root.setProperty('--senja-glass-bg-soft', 'rgba(' + preset.tint + ',0.48)');
+				root.setProperty('--senja-glass-shadow', '0 8px 32px rgba(' + preset.g1 + ',0.12),inset 0 1px 0 rgba(255,255,255,0.75)');
+				root.setProperty('--senja-glass-shadow-lg', '0 20px 48px rgba(' + preset.g1 + ',0.16),inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -1px 0 rgba(255,255,255,0.25)');
+				root.setProperty('--senja-mesh-1', 'rgba(' + preset.g1 + ',0.38)');
+				root.setProperty('--senja-mesh-1-soft', 'rgba(' + preset.g1 + ',0.24)');
+				root.setProperty('--senja-mesh-2', 'rgba(' + preset.g2 + ',0.34)');
+				root.setProperty('--senja-mesh-2-soft', 'rgba(' + preset.g2 + ',0.22)');
+				root.setProperty('--senja-mesh-base-start', preset.b[0]);
+				root.setProperty('--senja-mesh-base-mid', preset.b[1]);
+				root.setProperty('--senja-mesh-base-end', preset.b[2]);
+				document.querySelectorAll('.demo-glass-swatch').forEach(function (s) { s.classList.remove('is-active'); });
+				glassSwatch.classList.add('is-active');
+				showToast('Tema ' + glassSwatch.getAttribute('aria-label') + ' aktif');
+			}
+			return;
+		}
+		var navAnchor = e.target.closest('#primary-menu a');
+		if (navAnchor) {
+			var mainNav = document.getElementById('site-navigation');
+			var menuBtn = document.querySelector('.senja-menu-toggle');
+			if (mainNav && mainNav.classList.contains('toggled')) {
+				mainNav.classList.remove('toggled');
+				if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+			}
 		}
 	});
 
@@ -257,6 +298,12 @@
 			e.preventDefault();
 			state.query = searchInput.value;
 			renderProducts();
+			var searchWrap = document.getElementById('senja-header-search');
+			var searchBtn = document.querySelector('.senja-search-toggle');
+			if (searchWrap && searchWrap.classList.contains('is-open')) {
+				searchWrap.classList.remove('is-open');
+				if (searchBtn) searchBtn.setAttribute('aria-expanded', 'false');
+			}
 			var target = document.getElementById('senja-featured-products');
 			if (target) target.scrollIntoView({ behavior: 'smooth' });
 		});
@@ -272,7 +319,7 @@
 		openAccountBtn.addEventListener('click', function () {
 			closeAllOverlays(); openBackdrop();
 			modalTitle.textContent = 'Akun & WordPress Admin';
-			modalBody.innerHTML = '<p>Halaman ini adalah pratinjau cepat tema <strong>Senja Store v1.1.0</strong> menggunakan stylesheet &amp; skrip asli tema.</p><p>Ingin mencoba <strong>WP Admin, Customizer, dan halaman WooCommerce sungguhan</strong> (Shop, Product, Cart, My Account) langsung di browser?</p><div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;"><a class="senja-btn senja-btn--amber" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">Buka WordPress + WooCommerce Live</a><a class="senja-btn senja-btn--outline" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Buka WordPress Playground (Cepat)</a></div>';
+			modalBody.innerHTML = '<p>Halaman ini adalah pratinjau cepat tema <strong>Senja Store v1.1.1</strong> menggunakan stylesheet &amp; skrip asli tema.</p><p>Ingin mencoba <strong>WP Admin, Appearance &rarr; Senja Store (Upload Content Example), Customizer Liquid Glass, dan halaman WooCommerce sungguhan</strong> langsung di browser?</p><div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;"><a class="senja-btn senja-btn--amber" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">Buka WordPress + WooCommerce Live</a><a class="senja-btn senja-btn--outline" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Buka WordPress Playground (Cepat)</a></div>';
 			modal.classList.add('is-open');
 		});
 	}
