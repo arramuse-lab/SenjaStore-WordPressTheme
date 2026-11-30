@@ -18,7 +18,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/arramuse-lab/SenjaStore-WordPressTheme/releases/v1.2.0/senja-store.zip"
+        "url": "https://raw.githubusercontent.com/arramuse-lab/SenjaStore-WordPressTheme/releases/v1.2.1/senja-store.zip"
       },
       "options": {
         "activate": true
@@ -28,7 +28,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/arramuse-lab/SenjaStore-WordPressTheme/releases/v1.2.0/senja-store-companion.zip"
+        "url": "https://raw.githubusercontent.com/arramuse-lab/SenjaStore-WordPressTheme/releases/v1.2.1/senja-store-companion.zip"
       },
       "options": {
         "activate": true
