@@ -36,6 +36,11 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 
 == Changelog ==
 
+= 1.2.1 =
+* Added distinct Theme URI and Author URI headers in `style.css`.
+* Added `custom-header` theme support with optional header image rendering.
+* Added Liquid Glass block styles via `register_block_style()` for `core/group` (Liquid Glass Card) and `core/button` (Liquid Glass Outline).
+
 = 1.2.0 =
 * WordPress.org Theme Directory compliance release: separated non-presentational SEO/Schema, Agentic endpoints, head cleanup, and JSON demo importer into the optional `senja-store-companion` plugin.
 * Added native WordPress `starter-content`, `wp-block-styles`, and block editor styles (`assets/css/editor-style.css`), plus pure presentational breadcrumbs (`inc/breadcrumbs.php`).
