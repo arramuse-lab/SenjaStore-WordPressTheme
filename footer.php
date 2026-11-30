@@ -14,9 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="senja-container">
 		<?php if ( is_active_sidebar( 'footer-1' ) || is_active_sidebar( 'footer-2' ) || is_active_sidebar( 'footer-3' ) ) : ?>
 			<div class="senja-footer-widgets">
-				<?php dynamic_sidebar( 'footer-1' ); ?>
-				<?php dynamic_sidebar( 'footer-2' ); ?>
-				<?php dynamic_sidebar( 'footer-3' ); ?>
+				<?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
+					<div class="senja-footer-col"><?php dynamic_sidebar( 'footer-1' ); ?></div>
+				<?php endif; ?>
+				<?php if ( is_active_sidebar( 'footer-2' ) ) : ?>
+					<div class="senja-footer-col"><?php dynamic_sidebar( 'footer-2' ); ?></div>
+				<?php endif; ?>
+				<?php if ( is_active_sidebar( 'footer-3' ) ) : ?>
+					<div class="senja-footer-col"><?php dynamic_sidebar( 'footer-3' ); ?></div>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 
@@ -27,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					/* translators: %1$s: site name, %2$s: current year. */
 					esc_html__( 'Copyright %2$s %1$s. All rights reserved.', 'senja-store' ),
 					esc_html( get_bloginfo( 'name' ) ),
-					esc_html( gmdate( 'Y' ) )
+					esc_html( wp_date( 'Y' ) )
 				);
 				?>
 			</div>

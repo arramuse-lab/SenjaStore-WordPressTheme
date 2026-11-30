@@ -52,14 +52,21 @@ function senja_store_preload_lcp_image() {
 		return;
 	}
 
-	if ( is_singular() && has_post_thumbnail() ) {
-		$thumb_id = get_post_thumbnail_id();
-		$src      = wp_get_attachment_image_url( $thumb_id, 'large' );
+	if ( is_singular() && ! post_password_required() && ! is_attachment() && has_post_thumbnail() ) {
+		if ( is_front_page() ) {
+			$front_content = (string) get_post_field( 'post_content', get_queried_object_id() );
+			if ( '' === trim( $front_content ) ) {
+				return;
+			}
+		}
+		$image_size = ( function_exists( 'is_product' ) && is_product() ) ? 'woocommerce_single' : 'large';
+		$thumb_id   = get_post_thumbnail_id();
+		$src        = wp_get_attachment_image_url( $thumb_id, $image_size );
 		if ( ! $src ) {
 			return;
 		}
-		$srcset = wp_get_attachment_image_srcset( $thumb_id, 'large' );
-		$sizes  = wp_get_attachment_image_sizes( $thumb_id, 'large' );
+		$srcset = wp_get_attachment_image_srcset( $thumb_id, $image_size );
+		$sizes  = wp_get_attachment_image_sizes( $thumb_id, $image_size );
 		echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '"';
 		if ( $srcset ) {
 			echo ' imagesrcset="' . esc_attr( $srcset ) . '"';
@@ -78,8 +85,10 @@ add_action( 'wp_head', 'senja_store_preload_lcp_image', 2 );
 function senja_store_cleanup_wp_head() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
 	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
@@ -104,8 +113,8 @@ function senja_store_disable_emoji_dns_prefetch( $urls, $relation_type ) {
 	return array_filter(
 		$urls,
 		function ( $url ) {
-			$href = is_array( $url ) && isset( $url['href'] ) ? $url['href'] : (string) $url;
-			return false === strpos( $href, 's.w.org/images/core/emoji' );
+			$href = is_array( $url ) ? ( isset( $url['href'] ) ? (string) $url['href'] : '' ) : (string) $url;
+			return '' === $href || false === strpos( $href, 's.w.org/images/core/emoji' );
 		}
 	);
 }

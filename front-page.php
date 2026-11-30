@@ -15,24 +15,30 @@ get_header();
 <main id="primary" class="site-main">
 	<div class="senja-container">
 
-		<?php if ( senja_store_get_option( 'senja_hero_show', true ) ) : ?>
+		<?php
+		$senja_hero_show     = (bool) senja_store_get_option( 'senja_hero_show', true );
+		$senja_show_products = (bool) senja_store_get_option( 'senja_show_products', true );
+		$senja_shop_url      = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : '';
+		$senja_fallback_shop = $senja_shop_url ? $senja_shop_url : home_url( '/' );
+		?>
+
+		<?php if ( $senja_hero_show ) : ?>
 			<?php
 			$senja_hero_title = senja_store_get_option( 'senja_hero_title', '' );
 			if ( '' === $senja_hero_title ) {
-				$senja_hero_title = esc_html__( 'Everyday essentials, beautifully made', 'senja-store' );
+				$senja_hero_title = __( 'Everyday essentials, beautifully made', 'senja-store' );
 			}
 			$senja_hero_subtitle = senja_store_get_option( 'senja_hero_subtitle', '' );
 			if ( '' === $senja_hero_subtitle ) {
-				$senja_hero_subtitle = esc_html__( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' );
+				$senja_hero_subtitle = __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' );
 			}
 			$senja_hero_button_text = senja_store_get_option( 'senja_hero_button_text', '' );
 			if ( '' === $senja_hero_button_text ) {
-				$senja_hero_button_text = esc_html__( 'Shop Now', 'senja-store' );
+				$senja_hero_button_text = __( 'Shop Now', 'senja-store' );
 			}
 			$senja_hero_button_url = senja_store_get_option( 'senja_hero_button_url', '' );
 			if ( '' === $senja_hero_button_url ) {
-				$senja_shop_url        = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : '';
-				$senja_hero_button_url = $senja_shop_url ? $senja_shop_url : home_url( '/' );
+				$senja_hero_button_url = $senja_fallback_shop;
 			}
 			?>
 			<section class="senja-hero" aria-label="<?php esc_attr_e( 'Featured', 'senja-store' ); ?>">
@@ -43,7 +49,9 @@ get_header();
 						<p><?php echo esc_html( $senja_hero_subtitle ); ?></p>
 						<div class="senja-hero-actions">
 							<a class="senja-btn senja-btn--amber" href="<?php echo esc_url( $senja_hero_button_url ); ?>"><?php echo esc_html( $senja_hero_button_text ); ?></a>
-							<a class="senja-btn senja-btn--outline" href="#senja-featured-products"><?php esc_html_e( 'Browse Categories', 'senja-store' ); ?></a>
+							<?php if ( $senja_show_products ) : ?>
+								<a class="senja-btn senja-btn--outline" href="#senja-featured-products"><?php esc_html_e( 'Browse Categories', 'senja-store' ); ?></a>
+							<?php endif; ?>
 						</div>
 					</div>
 					<div class="senja-hero-visual">
@@ -53,23 +61,22 @@ get_header();
 			</section>
 		<?php endif; ?>
 
-		<?php if ( senja_store_get_option( 'senja_show_products', true ) ) : ?>
+		<?php if ( $senja_show_products ) : ?>
 			<section id="senja-featured-products" class="senja-section" aria-label="<?php esc_attr_e( 'Featured products', 'senja-store' ); ?>">
 				<div class="senja-section-head">
 					<h2><?php esc_html_e( 'Featured Products', 'senja-store' ); ?></h2>
-					<?php
-					if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) :
-						$senja_shop_permalink = wc_get_page_permalink( 'shop' );
-						if ( $senja_shop_permalink ) :
-							?>
-							<a href="<?php echo esc_url( $senja_shop_permalink ); ?>"><?php esc_html_e( 'View all products', 'senja-store' ); ?> &rarr;</a>
-							<?php
-						endif;
-					endif;
-					?>
+					<?php if ( $senja_shop_url ) : ?>
+						<a href="<?php echo esc_url( $senja_shop_url ); ?>"><?php esc_html_e( 'View all products', 'senja-store' ); ?> &rarr;</a>
+					<?php endif; ?>
 				</div>
 				<?php if ( class_exists( 'WooCommerce' ) ) : ?>
-					<?php echo do_shortcode( '[products limit="4" columns="4" visibility="featured"]' ); ?>
+					<?php
+					$senja_products_html = do_shortcode( '[products limit="4" columns="4" visibility="featured"]' );
+					if ( false === strpos( $senja_products_html, '<li' ) ) {
+						$senja_products_html = do_shortcode( '[products limit="4" columns="4" orderby="date" order="DESC"]' );
+					}
+					echo $senja_products_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					?>
 				<?php else : ?>
 					<div class="senja-product-grid">
 						<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
@@ -97,16 +104,17 @@ get_header();
 
 		<?php if ( senja_store_get_option( 'senja_show_promos', true ) ) : ?>
 			<section class="senja-section" aria-label="<?php esc_attr_e( 'Promotions', 'senja-store' ); ?>">
+				<h2 class="screen-reader-text"><?php esc_html_e( 'Promotions', 'senja-store' ); ?></h2>
 				<div class="senja-promos">
 					<div class="senja-promo senja-promo--teal">
 						<h3><?php esc_html_e( 'Made for everyday living', 'senja-store' ); ?></h3>
 						<p><?php esc_html_e( 'Thoughtful designs, honest materials and prices that make sense.', 'senja-store' ); ?></p>
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Explore the collection', 'senja-store' ); ?> &rarr;</a>
+						<a href="<?php echo esc_url( $senja_fallback_shop ); ?>"><?php esc_html_e( 'Explore the collection', 'senja-store' ); ?> &rarr;</a>
 					</div>
 					<div class="senja-promo senja-promo--amber">
 						<h3><?php esc_html_e( 'New this season', 'senja-store' ); ?></h3>
 						<p><?php esc_html_e( 'Fresh arrivals, updated weekly.', 'senja-store' ); ?></p>
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'See what is new', 'senja-store' ); ?> &rarr;</a>
+						<a href="<?php echo esc_url( $senja_fallback_shop ); ?>"><?php esc_html_e( 'See what is new', 'senja-store' ); ?> &rarr;</a>
 					</div>
 				</div>
 			</section>
@@ -114,6 +122,7 @@ get_header();
 
 		<?php if ( senja_store_get_option( 'senja_show_trust', true ) ) : ?>
 			<section class="senja-section" aria-label="<?php esc_attr_e( 'Why shop with us', 'senja-store' ); ?>">
+				<h2 class="screen-reader-text"><?php esc_html_e( 'Why shop with us', 'senja-store' ); ?></h2>
 				<div class="senja-trust">
 					<div class="senja-trust-item">
 						<span class="senja-trust-icon" aria-hidden="true">&#128666;</span>
@@ -169,7 +178,7 @@ get_header();
 						<?php
 						while ( $senja_blog_query->have_posts() ) :
 							$senja_blog_query->the_post();
-							get_template_part( 'template-parts/content', get_post_type() );
+							get_template_part( 'template-parts/content', get_post_type(), array( 'is_card' => true ) );
 						endwhile;
 						?>
 					</div>
@@ -187,7 +196,14 @@ get_header();
 			while ( have_posts() ) :
 				the_post();
 				if ( '' !== trim( get_the_content() ) ) {
-					get_template_part( 'template-parts/content', 'page' );
+					get_template_part(
+						'template-parts/content',
+						'page',
+						array(
+							'heading_level' => $senja_hero_show ? 'h2' : 'h1',
+							'is_lcp'        => ! $senja_hero_show,
+						)
+					);
 				}
 			endwhile;
 		endif;

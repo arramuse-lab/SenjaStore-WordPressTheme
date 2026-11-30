@@ -79,21 +79,27 @@ function senja_store_entry_footer() {
 
 /**
  * Display the post thumbnail with LCP fetchpriority on singular views.
+ *
+ * @param bool|null $is_singular Whether the current context is the main singular entry.
+ * @param bool      $is_lcp      Whether the singular thumbnail is the above-the-fold LCP image.
  */
-function senja_store_post_thumbnail() {
+function senja_store_post_thumbnail( $is_singular = null, $is_lcp = true ) {
 	if ( post_password_required() || is_attachment() || ! has_post_thumbnail() ) {
 		return;
 	}
-	if ( is_singular() ) {
-		echo '<div class="post-thumbnail">';
-		the_post_thumbnail(
-			'large',
-			array(
-				'fetchpriority' => 'high',
-				'loading'       => 'eager',
-				'decoding'      => 'async',
-			)
+	if ( null === $is_singular ) {
+		$is_singular = is_singular() && ! is_front_page() && ( (int) get_queried_object_id() === (int) get_the_ID() );
+	}
+	if ( $is_singular ) {
+		$attrs = array(
+			'loading'  => $is_lcp ? 'eager' : 'lazy',
+			'decoding' => 'async',
 		);
+		if ( $is_lcp ) {
+			$attrs['fetchpriority'] = 'high';
+		}
+		echo '<div class="post-thumbnail">';
+		the_post_thumbnail( 'large', $attrs );
 		echo '</div>';
 	} else {
 		echo '<a class="post-thumbnail" href="' . esc_url( get_permalink() ) . '" aria-hidden="true" tabindex="-1">';

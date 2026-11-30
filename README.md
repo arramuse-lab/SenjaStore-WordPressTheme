@@ -19,6 +19,7 @@
 - **WooCommerce:** Optional (works standalone or with WooCommerce)
 - **Core Web Vitals & GTmetrix:** Self-hosted variable WOFF2 fonts (`font-display: optional` + preload, 0 CLS, GDPR-ready), LCP `fetchpriority="high"` + preload, WebP `<picture>`, minified CSS/JS with `defer`, `content-visibility: auto`, zero jQuery
 - **SEO & Schema Markup:** Dynamic meta descriptions, canonicals, Open Graph/Twitter Cards, semantic breadcrumbs, and JSON-LD `@graph` (`Organization`/`OnlineStore`, `WebSite` `SearchAction`, `BlogPosting`, `CollectionPage`, `BreadcrumbList`, WooCommerce Merchant Listing enrichment — automatically yields to Yoast/Rank Math/AIOSEO)
+- **Liquid Glass & Starter Setup:** Built-in Liquid Glass colour presets & Customizer controls (surface tint, ambient glow colours, opacity, blur), compact single-row mobile header with search dropdown, and **Appearance → Senja Store** dashboard uploader/importer for `.json` example content
 - **Lighthouse Agentic Browsing:** Dynamic `/llms.txt`, ARD v0.91 `/.well-known/ard.json` + `<link rel="ard">`, Declarative WebMCP forms (`search_store`, `submit_comment`), Imperative WebMCP (`get_page_summary`), WCAG AA contrast & semantic A11y tree
 
 ### Short Description

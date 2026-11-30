@@ -6,18 +6,78 @@
 (function () {
 	'use strict';
 
-	// Mobile menu toggle.
+	// Mobile menu and search dropdown toggles (mutually exclusive).
+	var header = document.getElementById('masthead');
 	var toggle = document.querySelector('.senja-menu-toggle');
 	var nav = document.querySelector('.main-navigation');
+	var searchToggle = document.querySelector('.senja-search-toggle');
+	var searchWrap = document.getElementById('senja-header-search') || document.querySelector('.senja-header-search');
+
+	function closeMenu() {
+		if (toggle && nav && nav.classList.contains('toggled')) {
+			nav.classList.remove('toggled');
+			toggle.setAttribute('aria-expanded', 'false');
+		}
+	}
+
+	function closeSearch() {
+		if (searchToggle && searchWrap && searchWrap.classList.contains('is-open')) {
+			searchWrap.classList.remove('is-open');
+			searchToggle.setAttribute('aria-expanded', 'false');
+		}
+	}
+
 	if (toggle && nav) {
 		toggle.addEventListener('click', function () {
-			var expanded = toggle.getAttribute('aria-expanded') === 'true';
-			toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-			nav.classList.toggle('toggled');
+			var willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+			closeSearch();
+			toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+			nav.classList.toggle('toggled', willOpen);
 		});
 	}
 
+	if (searchToggle && searchWrap) {
+		searchToggle.addEventListener('click', function () {
+			var willOpen = searchToggle.getAttribute('aria-expanded') !== 'true';
+			closeMenu();
+			searchToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+			searchWrap.classList.toggle('is-open', willOpen);
+			if (willOpen) {
+				var input = searchWrap.querySelector('input[type="search"]');
+				if (input) {
+					input.focus();
+				}
+			}
+		});
+	}
+
+	document.addEventListener('keydown', function (event) {
+		if (event.key !== 'Escape') {
+			return;
+		}
+		if (searchWrap && searchWrap.classList.contains('is-open')) {
+			closeSearch();
+			if (searchToggle) {
+				searchToggle.focus();
+			}
+		}
+		if (nav && nav.classList.contains('toggled')) {
+			closeMenu();
+			if (toggle) {
+				toggle.focus();
+			}
+		}
+	});
+
+	document.addEventListener('click', function (event) {
+		if (header && !header.contains(event.target)) {
+			closeSearch();
+			closeMenu();
+		}
+	});
+
 	// Product slider scroll buttons (grid scrolls horizontally on small screens).
+	var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	document.querySelectorAll('.senja-slider-wrap').forEach(function (wrap) {
 		var grid = wrap.querySelector('.senja-product-grid, ul.products');
 		var prev = wrap.querySelector('.senja-slider-btn--prev');
@@ -26,7 +86,7 @@
 			return;
 		}
 		function scrollByAmount(amount) {
-			grid.scrollBy({ left: amount, behavior: 'smooth' });
+			grid.scrollBy({ left: amount, behavior: reducedMotion ? 'auto' : 'smooth' });
 		}
 		if (prev) {
 			prev.addEventListener('click', function () { scrollByAmount(-320); });

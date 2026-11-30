@@ -110,11 +110,11 @@ function senja_store_customize_register( $wp_customize ) {
 		)
 	);
 
-	// Colours.
+	// Colours & Liquid Glass.
 	$wp_customize->add_section(
 		'senja_colours_section',
 		array(
-			'title'      => esc_html__( 'Colours', 'senja-store' ),
+			'title'      => esc_html__( 'Colours & Liquid Glass', 'senja-store' ),
 			'panel'      => 'senja_store_home_panel',
 			'priority'   => 20,
 			'capability' => 'edit_theme_options',
@@ -137,6 +137,126 @@ function senja_store_customize_register( $wp_customize ) {
 			)
 		)
 	);
+
+	$glass_choices = array();
+	foreach ( senja_store_get_glass_presets() as $preset_key => $preset_data ) {
+		$glass_choices[ $preset_key ] = $preset_data['label'];
+	}
+	$wp_customize->add_setting(
+		'senja_glass_preset',
+		array(
+			'default'           => 'senja',
+			'sanitize_callback' => 'senja_store_sanitize_glass_preset',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_glass_preset',
+		array(
+			'label'       => esc_html__( 'Liquid Glass colour preset', 'senja-store' ),
+			'description' => esc_html__( 'Choose a curated Liquid Glass palette or pick Custom Liquid Glass to use the colour pickers below.', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'select',
+			'choices'     => $glass_choices,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'senja_glass_tint_color',
+		array(
+			'default'           => '#FFFFFF',
+			'sanitize_callback' => 'senja_store_sanitize_glass_color',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			'senja_glass_tint_color',
+			array(
+				'label'       => esc_html__( 'Liquid Glass surface tint', 'senja-store' ),
+				'description' => esc_html__( 'Light tint for frosted glass panels (keep light for WCAG AA text contrast).', 'senja-store' ),
+				'section'     => 'senja_colours_section',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'senja_glass_glow_primary',
+		array(
+			'default'           => '#0F766E',
+			'sanitize_callback' => 'senja_store_sanitize_hex_color',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			'senja_glass_glow_primary',
+			array(
+				'label'   => esc_html__( 'Liquid Glass ambient glow 1', 'senja-store' ),
+				'section' => 'senja_colours_section',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'senja_glass_glow_secondary',
+		array(
+			'default'           => '#F59E0B',
+			'sanitize_callback' => 'senja_store_sanitize_glass_secondary_color',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			'senja_glass_glow_secondary',
+			array(
+				'label'   => esc_html__( 'Liquid Glass ambient glow 2', 'senja-store' ),
+				'section' => 'senja_colours_section',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'senja_glass_opacity',
+		array(
+			'default'           => 74,
+			'sanitize_callback' => 'senja_store_sanitize_glass_opacity',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_glass_opacity',
+		array(
+			'label'       => esc_html__( 'Liquid Glass surface opacity (%)', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'range',
+			'input_attrs' => array(
+				'min'  => 45,
+				'max'  => 95,
+				'step' => 5,
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'senja_glass_blur',
+		array(
+			'default'           => 14,
+			'sanitize_callback' => 'senja_store_sanitize_glass_blur',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_glass_blur',
+		array(
+			'label'       => esc_html__( 'Liquid Glass blur strength (px)', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'range',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 28,
+				'step' => 2,
+			),
+		)
+	);
+
 	$wp_customize->add_setting(
 		'senja_announcement_text',
 		array(

@@ -33,25 +33,29 @@ if ( class_exists( 'WooCommerce' ) ) {
 	}
 }
 if ( empty( $senja_categories ) ) {
+	$senja_fallback_url = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : '';
+	if ( ! $senja_fallback_url ) {
+		$senja_fallback_url = home_url( '/' );
+	}
 	$senja_categories = array(
 		array(
-			'name'    => esc_html__( 'All Products', 'senja-store' ),
-			'url'     => esc_url( home_url( '/' ) ),
+			'name'    => __( 'All Products', 'senja-store' ),
+			'url'     => $senja_fallback_url,
 			'current' => false,
 		),
 		array(
-			'name'    => esc_html__( 'New Arrivals', 'senja-store' ),
-			'url'     => esc_url( home_url( '/' ) ),
+			'name'    => __( 'New Arrivals', 'senja-store' ),
+			'url'     => $senja_fallback_url,
 			'current' => false,
 		),
 		array(
-			'name'    => esc_html__( 'Best Sellers', 'senja-store' ),
-			'url'     => esc_url( home_url( '/' ) ),
+			'name'    => __( 'Best Sellers', 'senja-store' ),
+			'url'     => $senja_fallback_url,
 			'current' => false,
 		),
 		array(
-			'name'    => esc_html__( 'Sale', 'senja-store' ),
-			'url'     => esc_url( home_url( '/' ) ),
+			'name'    => __( 'Sale', 'senja-store' ),
+			'url'     => $senja_fallback_url,
 			'current' => false,
 		),
 	);

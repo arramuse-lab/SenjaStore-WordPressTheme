@@ -8,12 +8,16 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$senja_is_singular_view = empty( $args['is_card'] )
+	&& is_singular()
+	&& ! is_front_page()
+	&& ( (int) get_queried_object_id() === (int) get_the_ID() );
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 	<header class="entry-header">
 		<?php
-		if ( is_singular() ) {
+		if ( $senja_is_singular_view ) {
 			the_title( '<h1 class="entry-title">', '</h1>' );
 		} else {
 			the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' );
@@ -26,11 +30,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php endif; ?>
 	</header>
 
-	<?php senja_store_post_thumbnail(); ?>
+	<?php senja_store_post_thumbnail( $senja_is_singular_view ); ?>
 
 	<div class="entry-content">
 		<?php
-		if ( is_singular() ) {
+		if ( $senja_is_singular_view ) {
 			the_content(
 				sprintf(
 					wp_kses(

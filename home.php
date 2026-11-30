@@ -17,10 +17,15 @@ get_header();
 		<div class="site-content">
 			<div id="primary-content">
 				<?php
+				senja_store_breadcrumbs();
 				if ( have_posts() ) :
+					$senja_blog_title = single_post_title( '', false );
+					if ( '' === trim( (string) $senja_blog_title ) ) {
+						$senja_blog_title = __( 'Blog', 'senja-store' );
+					}
 					?>
 					<header class="page-header">
-						<h1 class="page-title"><?php single_post_title(); ?></h1>
+						<h1 class="page-title"><?php echo esc_html( $senja_blog_title ); ?></h1>
 					</header>
 					<?php
 					while ( have_posts() ) :

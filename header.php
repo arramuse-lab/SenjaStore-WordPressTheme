@@ -24,7 +24,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php
 $announcement = senja_store_get_option( 'senja_announcement_text', '' );
 if ( '' === $announcement ) {
-	$announcement = esc_html__( 'Free shipping on orders over $50', 'senja-store' );
+	$announcement = __( 'Free shipping on orders over $50', 'senja-store' );
+}
+$senja_has_primary_menu  = has_nav_menu( 'primary' );
+$senja_use_site_title_h1 = false;
+if ( is_front_page() && ! senja_store_get_option( 'senja_hero_show', true ) ) {
+	if ( is_home() ) {
+		$senja_use_site_title_h1 = true;
+	} elseif ( 'page' === get_option( 'show_on_front' ) ) {
+		$senja_front_id          = (int) get_option( 'page_on_front' );
+		$senja_front_content     = $senja_front_id > 0 ? (string) get_post_field( 'post_content', $senja_front_id ) : '';
+		$senja_use_site_title_h1 = ( '' === trim( $senja_front_content ) );
+	}
 }
 ?>
 <div class="senja-announcement"><p><?php echo esc_html( $announcement ); ?></p></div>
@@ -37,8 +48,8 @@ if ( '' === $announcement ) {
 				the_custom_logo();
 			}
 			?>
-			<div>
-				<?php if ( is_front_page() && is_home() && ! senja_store_get_option( 'senja_hero_show', true ) ) : ?>
+			<div class="site-branding-text">
+				<?php if ( $senja_use_site_title_h1 ) : ?>
 					<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
 				<?php else : ?>
 					<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
@@ -52,11 +63,15 @@ if ( '' === $announcement ) {
 			</div>
 		</div>
 
-		<div class="senja-header-search">
+		<div id="senja-header-search" class="senja-header-search">
 			<?php get_search_form(); ?>
 		</div>
 
 		<div class="senja-header-actions">
+			<button class="senja-search-toggle" type="button" aria-controls="senja-header-search" aria-expanded="false">
+				<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'senja-store' ); ?></span>
+			</button>
 			<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 				<?php
 				$senja_account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';
@@ -66,34 +81,46 @@ if ( '' === $announcement ) {
 						<span aria-hidden="true">&#128100;</span>
 					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-					<span aria-hidden="true">&#128722;</span>
-					<span class="screen-reader-text"><?php esc_html_e( 'View cart, items:', 'senja-store' ); ?> </span>
-					<?php $count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
-					<span class="senja-cart-count"><?php echo esc_html( $count ); ?></span>
-				</a>
+				<?php
+				$senja_cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
+				if ( $senja_cart_url ) :
+					?>
+					<a href="<?php echo esc_url( $senja_cart_url ); ?>">
+						<span aria-hidden="true">&#128722;</span>
+						<span class="screen-reader-text"><?php esc_html_e( 'View cart, items:', 'senja-store' ); ?> </span>
+						<?php $count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
+						<span class="senja-cart-count"><?php echo esc_html( $count ); ?></span>
+					</a>
+				<?php endif; ?>
 			<?php endif; ?>
-			<button class="senja-menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e( 'Menu', 'senja-store' ); ?></button>
+			<?php if ( $senja_has_primary_menu ) : ?>
+				<button class="senja-menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
+					<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+					<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'senja-store' ); ?></span>
+				</button>
+			<?php endif; ?>
 		</div>
 	</div>
 
-	<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'senja-store' ); ?>">
-		<div class="senja-container">
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'menu_id'        => 'primary-menu',
-					'fallback_cb'    => false,
-				)
-			);
-			?>
-		</div>
-	</nav>
-
-	<?php
-	if ( senja_store_get_option( 'senja_show_categories', true ) ) {
-		get_template_part( 'template-parts/category', 'pills' );
-	}
-	?>
+	<?php if ( $senja_has_primary_menu ) : ?>
+		<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'senja-store' ); ?>">
+			<div class="senja-container">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'menu_id'        => 'primary-menu',
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+			</div>
+		</nav>
+	<?php endif; ?>
 </header>
+
+<?php
+if ( senja_store_get_option( 'senja_show_categories', true ) ) {
+	get_template_part( 'template-parts/category', 'pills' );
+}
+?>
