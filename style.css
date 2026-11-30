@@ -437,9 +437,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* ---------- Footer: darker translucent glass ---------- */
 .site-footer {
-	background: rgba(15, 79, 75, 0.92); color: #f0fdfa; margin-top: 3rem;
+	background: #0f4f4b; color: #f0fdfa; margin-top: 3rem;
 	border-top: 1px solid rgba(255, 255, 255, 0.3);
-	content-visibility: auto; contain-intrinsic-size: auto 320px;
 }
 .senja-footer-widgets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 3rem 0 1.5rem; }
 .site-footer .widget { background: transparent; border: 0; padding: 0; color: #f0fdfa; box-shadow: none; }
