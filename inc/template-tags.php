@@ -13,15 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Print the post date and author.
  */
 function senja_store_posted_on() {
-	$time_string = '<time class="entry-date published updated" datetime="%1$s">%2$s</time>';
-	$time_string = sprintf(
-		$time_string,
-		esc_attr( get_the_date( DATE_W3C ) ),
-		esc_html( get_the_date() )
-	);
 	printf(
-		'<span class="posted-on">%1$s</span> <span class="byline">%2$s</span>',
-		$time_string,
+		'<span class="posted-on"><time class="entry-date published updated" datetime="%1$s">%2$s</time></span> <span class="byline">%3$s</span>',
+		esc_attr( get_the_date( DATE_W3C ) ),
+		esc_html( get_the_date() ),
 		sprintf(
 			/* translators: %s: post author. */
 			esc_html__( 'by %s', 'senja-store' ),
@@ -37,10 +32,12 @@ function senja_store_entry_footer() {
 	if ( 'post' === get_post_type() ) {
 		$categories_list = get_the_category_list( esc_html__( ', ', 'senja-store' ) );
 		if ( $categories_list ) {
+			/* translators: %1$s: list of categories. */
 			printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'senja-store' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'senja-store' ) );
 		if ( $tags_list ) {
+			/* translators: %1$s: list of tags. */
 			printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'senja-store' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}

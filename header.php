@@ -38,7 +38,7 @@ if ( '' === $announcement ) {
 			}
 			?>
 			<div>
-				<?php if ( is_front_page() && is_home() ) : ?>
+				<?php if ( is_front_page() && is_home() && ! senja_store_get_option( 'senja_hero_show', true ) ) : ?>
 					<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
 				<?php else : ?>
 					<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
@@ -58,12 +58,17 @@ if ( '' === $announcement ) {
 
 		<div class="senja-header-actions">
 			<?php if ( class_exists( 'WooCommerce' ) ) : ?>
-				<a href="<?php echo esc_url( get_permalink( get_option( 'woocommerce_myaccount_page_id' ) ) ); ?>" aria-label="<?php esc_attr_e( 'My account', 'senja-store' ); ?>">
-					<span aria-hidden="true">&#128100;</span>
-				</a>
+				<?php
+				$senja_account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';
+				if ( $senja_account_url ) :
+					?>
+					<a href="<?php echo esc_url( $senja_account_url ); ?>" aria-label="<?php esc_attr_e( 'My account', 'senja-store' ); ?>">
+						<span aria-hidden="true">&#128100;</span>
+					</a>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="<?php esc_attr_e( 'View cart', 'senja-store' ); ?>">
 					<span aria-hidden="true">&#128722;</span>
-					<?php $count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>
+					<?php $count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
 					<span class="senja-cart-count"><?php echo esc_html( $count ); ?></span>
 				</a>
 			<?php endif; ?>
@@ -85,5 +90,9 @@ if ( '' === $announcement ) {
 		</div>
 	</nav>
 
-	<?php get_template_part( 'template-parts/category', 'pills' ); ?>
+	<?php
+	if ( senja_store_get_option( 'senja_show_categories', true ) ) {
+		get_template_part( 'template-parts/category', 'pills' );
+	}
+	?>
 </header>

@@ -20,10 +20,13 @@ if ( class_exists( 'WooCommerce' ) ) {
 	);
 	if ( ! is_wp_error( $senja_terms ) && ! empty( $senja_terms ) ) {
 		foreach ( $senja_terms as $senja_term ) {
-			$senja_categories[] = array(
-				'name' => $senja_term->name,
-				'url'  => get_term_link( $senja_term ),
-			);
+			$senja_term_link = get_term_link( $senja_term );
+			if ( ! is_wp_error( $senja_term_link ) ) {
+				$senja_categories[] = array(
+					'name' => $senja_term->name,
+					'url'  => $senja_term_link,
+				);
+			}
 		}
 	}
 }

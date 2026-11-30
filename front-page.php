@@ -31,7 +31,8 @@ get_header();
 			}
 			$senja_hero_button_url = senja_store_get_option( 'senja_hero_button_url', '' );
 			if ( '' === $senja_hero_button_url ) {
-				$senja_hero_button_url = esc_url( home_url( '/' ) );
+				$senja_shop_url        = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : '';
+				$senja_hero_button_url = $senja_shop_url ? $senja_shop_url : home_url( '/' );
 			}
 			?>
 			<section class="senja-hero" aria-label="<?php esc_attr_e( 'Featured', 'senja-store' ); ?>">
@@ -42,7 +43,7 @@ get_header();
 						<p><?php echo esc_html( $senja_hero_subtitle ); ?></p>
 						<div class="senja-hero-actions">
 							<a class="senja-btn senja-btn--amber" href="<?php echo esc_url( $senja_hero_button_url ); ?>"><?php echo esc_html( $senja_hero_button_text ); ?></a>
-							<a class="senja-btn senja-btn--outline" href="<?php echo esc_url( home_url( '/' ) ); ?>" style="color:#fff;border-color:#fff;"><?php esc_html_e( 'Browse Categories', 'senja-store' ); ?></a>
+							<a class="senja-btn senja-btn--outline" href="#senja-featured-products"><?php esc_html_e( 'Browse Categories', 'senja-store' ); ?></a>
 						</div>
 					</div>
 					<div class="senja-hero-visual">
@@ -53,12 +54,19 @@ get_header();
 		<?php endif; ?>
 
 		<?php if ( senja_store_get_option( 'senja_show_products', true ) ) : ?>
-			<section class="senja-section" aria-label="<?php esc_attr_e( 'Featured products', 'senja-store' ); ?>">
+			<section id="senja-featured-products" class="senja-section" aria-label="<?php esc_attr_e( 'Featured products', 'senja-store' ); ?>">
 				<div class="senja-section-head">
 					<h2><?php esc_html_e( 'Featured Products', 'senja-store' ); ?></h2>
-					<?php if ( class_exists( 'WooCommerce' ) ) : ?>
-						<a href="<?php echo esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ); ?>"><?php esc_html_e( 'View all products', 'senja-store' ); ?> &rarr;</a>
-					<?php endif; ?>
+					<?php
+					if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' ) ) :
+						$senja_shop_permalink = wc_get_page_permalink( 'shop' );
+						if ( $senja_shop_permalink ) :
+							?>
+							<a href="<?php echo esc_url( $senja_shop_permalink ); ?>"><?php esc_html_e( 'View all products', 'senja-store' ); ?> &rarr;</a>
+							<?php
+						endif;
+					endif;
+					?>
 				</div>
 				<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 					<?php echo do_shortcode( '[products limit="4" columns="4" visibility="featured"]' ); ?>
@@ -67,7 +75,15 @@ get_header();
 						<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
 							<article class="senja-product-card">
 								<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/placeholder.jpg' ); ?>" alt="<?php esc_attr_e( 'Product placeholder', 'senja-store' ); ?>" width="800" height="600">
-								<h3><?php printf( esc_html__( 'Sample Product %d', 'senja-store' ), absint( $i ) ); ?></h3>
+								<h3>
+									<?php
+									printf(
+										/* translators: %d: sample product number. */
+										esc_html__( 'Sample Product %d', 'senja-store' ),
+										absint( $i )
+									);
+									?>
+								</h3>
 								<span class="price"><?php esc_html_e( '$24.00', 'senja-store' ); ?></span>
 								<a class="senja-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'View Product', 'senja-store' ); ?></a>
 							</article>
@@ -126,7 +142,17 @@ get_header();
 			<section class="senja-section" aria-label="<?php esc_attr_e( 'Latest posts', 'senja-store' ); ?>">
 				<div class="senja-section-head">
 					<h2><?php esc_html_e( 'Latest Posts', 'senja-store' ); ?></h2>
-					<a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>"><?php esc_html_e( 'View all posts', 'senja-store' ); ?> &rarr;</a>
+					<?php
+					$senja_posts_page_id = (int) get_option( 'page_for_posts' );
+					if ( $senja_posts_page_id > 0 ) :
+						$senja_posts_page_url = get_permalink( $senja_posts_page_id );
+						if ( $senja_posts_page_url ) :
+							?>
+							<a href="<?php echo esc_url( $senja_posts_page_url ); ?>"><?php esc_html_e( 'View all posts', 'senja-store' ); ?> &rarr;</a>
+							<?php
+						endif;
+					endif;
+					?>
 				</div>
 				<?php
 				$senja_blog_query = new WP_Query(
@@ -156,7 +182,7 @@ get_header();
 		<?php endif; ?>
 
 		<?php
-		if ( have_posts() ) :
+		if ( 'page' === get_option( 'show_on_front' ) && have_posts() ) :
 			while ( have_posts() ) :
 				the_post();
 				if ( '' !== trim( get_the_content() ) ) {

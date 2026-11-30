@@ -18,8 +18,8 @@ if ( post_password_required() ) {
 	<?php if ( have_comments() ) : ?>
 		<h2 class="comments-title">
 			<?php
-			$senja_comment_count = get_comments_number();
-			if ( '1' === $senja_comment_count ) {
+			$senja_comment_count = (int) get_comments_number();
+			if ( 1 === $senja_comment_count ) {
 				printf(
 					/* translators: %s: post title. */
 					esc_html__( 'One thought on &ldquo;%s&rdquo;', 'senja-store' ),

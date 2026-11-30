@@ -3,7 +3,13 @@
  * Title: Promo Cards
  * Slug: senja-store/promo
  * Categories: senja-store
+ *
+ * @package Senja_Store
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">

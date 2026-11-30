@@ -3,12 +3,18 @@
  * Title: Hero
  * Slug: senja-store/hero
  * Categories: senja-store
+ *
+ * @package Senja_Store
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">
 	<!-- wp:heading {"textAlign":"left"} -->
-	<h2 class="has-text-align-left"><?php echo esc_html__( 'Everyday essentials, beautifully made', 'senja-store' ); ?></h2>
+	<h2 class="wp-block-heading has-text-align-left"><?php echo esc_html__( 'Everyday essentials, beautifully made', 'senja-store' ); ?></h2>
 	<!-- /wp:heading -->
 	<!-- wp:paragraph -->
 	<p><?php echo esc_html__( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' ); ?></p>

@@ -1,11 +1,11 @@
 === Senja Store ===
 Contributors: komara
 Requires at least: 6.4
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, left-sidebar, footer-widgets, custom-background, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, full-width-template, sticky-post
+Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
 Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage and trust bar.
 
 == Description ==
@@ -34,6 +34,16 @@ Yes. Without WooCommerce the shop sections show placeholder product cards, and t
 Go to Appearance > Customize > Home Sections. Each section (hero, categories, featured products, promos, trust bar, blog) can be shown or hidden, and the hero title, subtitle and button can be edited.
 
 == Changelog ==
+
+= 1.0.1 =
+* Tested compatibility with WordPress 7.1 and 7.2 RC.
+* Fixed WooCommerce shop, product and cart pages missing header/footer by removing conflicting block template file.
+* Fixed 404 hero and sample product placeholder image path.
+* Fixed duplicated posts on front page when set to display latest posts.
+* Fixed "View all posts" link when no dedicated posts page is configured.
+* Fixed hero outline button contrast on light glass background.
+* Added WooCommerce AJAX cart count fragments and wired up the "Show categories" Customizer toggle.
+* Added WordPress core alignment, caption and author comment CSS classes.
 
 = 1.0.0 =
 * Initial release.

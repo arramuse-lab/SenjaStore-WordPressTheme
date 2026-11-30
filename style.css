@@ -2,14 +2,14 @@
 Theme Name: Senja Store
 Author: Komara
 Description: Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product sliders and a trust bar. It works without WooCommerce too.
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 6.4
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: senja-store
-Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, left-sidebar, footer-widgets, custom-background, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, full-width-template, sticky-post
+Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
 */
 
 /* ============================================================
@@ -485,6 +485,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 	.senja-trust-item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.6); }
 	.senja-trust-item:first-child { border-top: 0; }
 }
+/* ---------- WordPress core alignments & captions ---------- */
+.alignleft { float: left; margin: 0 1.5rem 1rem 0; }
+.alignright { float: right; margin: 0 0 1rem 1.5rem; }
+.aligncenter { clear: both; display: block; margin: 0 auto 1.2rem; }
+.wp-caption { max-width: 100%; margin-bottom: 1.5rem; }
+.wp-caption img { display: block; margin: 0 auto; }
+.wp-caption-text, .gallery-caption { font-size: 0.875rem; color: var(--senja-muted); margin-top: 0.45rem; text-align: center; }
+.bypostauthor > .comment-body { border-color: var(--senja-primary); }
+
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { transition: none !important; animation: none !important; }
 }
