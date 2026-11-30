@@ -1,0 +1,21 @@
+# Senja Store — WordPress & WooCommerce Theme
+
+> Senja Store v1.1.0 is a lightweight, Liquid Glass WordPress & WooCommerce storefront theme engineered for Core Web Vitals (LCP, INP/TBT, CLS), Technical SEO, Schema.org JSON-LD markup, and Chrome Lighthouse Agentic Browsing readiness.
+
+## Live Previews
+
+- [Interactive Live Storefront Demo](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/): Instant storefront preview with product search, category filtering, sorting, interactive cart drawer, and live primary colour switcher.
+- [WordPress Playground Sandbox](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json): Live WordPress 7.1+ instance in browser with auto-login WP Admin and Customizer.
+- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store with sample products, Shop, Product, and Cart pages.
+
+## Source & Documentation
+
+- [GitHub Repository](https://github.com/arramuse-lab/SenjaStore-WordPressTheme): Complete GPLv2 WordPress theme source code (WordPress 6.4 – 7.1+, PHP 7.4 – 8.3+).
+- [ARD Manifest](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/ard.json): Agentic Resource Discovery v0.91 manifest.
+
+## WebMCP Tools
+
+- `search_products`: Declarative search form tool for filtering products by keyword.
+- `newsletter_signup`: Declarative newsletter subscription form tool (human-confirmed).
+- `get_store_catalog`: Imperative read-only tool returning structured JSON product catalog.
+- `get_page_summary`: Imperative read-only tool returning headings, products, and links.

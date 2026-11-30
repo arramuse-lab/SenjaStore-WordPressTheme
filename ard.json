@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:arramuse-lab.github.io:senja-store:storefront-webmcp",
+      "displayName": "Senja Store Live Demo & WebMCP Tools",
+      "description": "Interactive storefront preview and WordPress theme demo for Senja Store v1.1.0 with declarative and imperative WebMCP browser tools for product search, catalog retrieval, and newsletter signup.",
+      "type": "application/agent-card+json",
+      "data": {
+        "name": "Senja Store",
+        "version": "1.1.0",
+        "url": "https://arramuse-lab.github.io/SenjaStore-WordPressTheme/",
+        "repository": "https://github.com/arramuse-lab/SenjaStore-WordPressTheme",
+        "llmsTxt": "https://arramuse-lab.github.io/SenjaStore-WordPressTheme/llms.txt",
+        "tools": [
+          "search_products",
+          "newsletter_signup",
+          "get_page_summary",
+          "get_store_catalog"
+        ]
+      },
+      "representativeQueries": [
+        "Search products in Senja Store catalog",
+        "Browse featured homeware, lighting, decor, and fashion products",
+        "Launch Senja Store WordPress and WooCommerce Playground demo"
+      ]
+    }
+  ]
+}
