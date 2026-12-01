@@ -1,5 +1,17 @@
 # SenjaStore-WordPressTheme
 
+[![Live Preview](https://img.shields.io/badge/Live%20Preview-arramuse--lab.github.io-0969da?style=flat-square&logo=githubpages&logoColor=white)](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/)
+![WordPress 6.4+ | Tested 7.1](https://img.shields.io/badge/WordPress-6.4%2B%20%7C%20Tested%207.1-21759b?style=flat-square&logo=wordpress&logoColor=white)
+![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)
+![WooCommerce Compatible](https://img.shields.io/badge/WooCommerce-Compatible-96588a?style=flat-square&logo=woocommerce&logoColor=white)
+[![License: GPLv2 or later](https://img.shields.io/badge/License-GPLv2%20or%20later-0969da?style=flat-square)](LICENSE)
+[![Release v1.2.2](https://img.shields.io/badge/Release-v1.2.2-0f766e?style=flat-square&logo=github&logoColor=white)](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.2)
+
+![Core Web Vitals: 0.000 CLS | LCP Preload](https://img.shields.io/badge/Core%20Web%20Vitals-0.000%20CLS%20%7C%20LCP%20Preload-16a34a?style=flat-square&logo=googlechrome&logoColor=white)
+![Lighthouse 100/100](https://img.shields.io/badge/Lighthouse-100%2F100%20Perf%20%7C%20SEO%20%7C%20A11y-16a34a?style=flat-square&logo=lighthouse&logoColor=white)
+![Agentic Browsing: WebMCP | llms.txt | ARD](https://img.shields.io/badge/Agentic%20Browsing-WebMCP%20%7C%20llms.txt%20%7C%20ARD-0f766e?style=flat-square&logo=googlechrome&logoColor=white)
+![Schema.org JSON-LD](https://img.shields.io/badge/Schema.org-JSON--LD-ea580c?style=flat-square&logo=json&logoColor=white)
+
 **Showcase your best products in a storefront that feels like golden hour.**
 
 - 🌐 **Live Demo (GitHub Pages):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
