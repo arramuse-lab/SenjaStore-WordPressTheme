@@ -1,21 +1,22 @@
 # Senja Store — WordPress & WooCommerce Theme
 
-> Senja Store v1.1.0 is a lightweight, Liquid Glass WordPress & WooCommerce storefront theme engineered for Core Web Vitals (LCP, INP/TBT, CLS), Technical SEO, Schema.org JSON-LD markup, and Chrome Lighthouse Agentic Browsing readiness.
+> Senja Store v1.3.0 is a lightweight, Liquid Glass WordPress & WooCommerce storefront theme engineered for Core Web Vitals (0.000 CLS, local WOFF2 fonts), WCAG AA accessibility, interactive Product SKU variant switching & 1-click Copy SKU, and optional SEO/Schema/SKU-search enrichment via Companion for Senja Store v1.2.0.
 
 ## Live Previews
 
-- [Interactive Live Storefront Demo](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/): Instant storefront preview with product search, category filtering, sorting, interactive cart drawer, and live primary colour switcher.
-- [WordPress Playground Sandbox](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json): Live WordPress 7.1+ instance in browser with auto-login WP Admin and Customizer.
-- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store with sample products, Shop, Product, and Cart pages.
+- [Interactive Live Storefront Demo](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/): Instant storefront preview with interactive multi-SKU variant chips, 1-click Copy SKU, SKU-aware product search, category filtering, sorting, cart drawer, and live Liquid Glass colour switcher.
+- [WordPress Playground Sandbox](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json): Live WordPress instance in browser with auto-login WP Admin and Customizer.
+- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store with seeded SKU products and Companion for Senja Store v1.2.0.
+- [Theme Check & Plugin Check Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-check.json): One-click WordPress.org compliance audit for Senja Store v1.3.0 and Companion for Senja Store v1.2.0.
 
 ## Source & Documentation
 
-- [GitHub Repository](https://github.com/arramuse-lab/SenjaStore-WordPressTheme): Complete GPLv2 WordPress theme source code (WordPress 6.4 – 7.1+, PHP 7.4 – 8.3+).
+- [GitHub Repository](https://github.com/arramuse-lab/SenjaStore-WordPressTheme): Complete GPLv2 WordPress theme source code (WordPress 6.4+, PHP 7.4 – 8.3+).
 - [ARD Manifest](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/ard.json): Agentic Resource Discovery v0.91 manifest.
 
 ## WebMCP Tools
 
-- `search_products`: Declarative search form tool for filtering products by keyword.
+- `search_products`: Declarative search form tool for filtering products by keyword or SKU code.
 - `newsletter_signup`: Declarative newsletter subscription form tool (human-confirmed).
-- `get_store_catalog`: Imperative read-only tool returning structured JSON product catalog.
+- `get_store_catalog`: Imperative read-only tool returning structured JSON product catalog with variant SKUs.
 - `get_page_summary`: Imperative read-only tool returning headings, products, and links.
