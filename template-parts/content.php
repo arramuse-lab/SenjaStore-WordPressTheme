@@ -17,10 +17,16 @@ $senja_is_singular_view = empty( $args['is_card'] )
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 	<header class="entry-header">
 		<?php
+		$senja_post_title = senja_store_get_post_title();
+		if ( ! $senja_is_singular_view && is_sticky() ) :
+			?>
+			<span class="senja-sticky-badge"><?php esc_html_e( 'Featured', 'senja-store' ); ?></span>
+			<?php
+		endif;
 		if ( $senja_is_singular_view ) {
-			the_title( '<h1 class="entry-title">', '</h1>' );
+			echo '<h1 class="entry-title">' . esc_html( $senja_post_title ) . '</h1>';
 		} else {
-			the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' );
+			echo '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( $senja_post_title ) . '</a></h2>';
 		}
 		if ( 'post' === get_post_type() ) :
 			?>

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<div class="senja-container">
 
 		<?php
@@ -80,24 +80,64 @@ get_header();
 					echo $senja_products_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					?>
 				<?php else : ?>
+					<?php
+					$senja_sample_products = senja_store_get_sample_products();
+					$senja_show_sku        = (bool) senja_store_get_option( 'senja_show_product_sku', true );
+					?>
 					<div class="senja-product-grid">
-						<?php for ( $senja_i = 1; $senja_i <= 4; $senja_i++ ) : ?>
+						<?php foreach ( $senja_sample_products as $senja_item ) : ?>
 							<?php
-							$senja_sample_title = sprintf(
-								/* translators: %d: sample product number. */
-								__( 'Sample Product %d', 'senja-store' ),
-								absint( $senja_i )
-							);
+							$senja_first = $senja_item['variants'][0];
+							$senja_url   = add_query_arg( 'sku', rawurlencode( $senja_first['sku'] ), home_url( '/' ) );
 							?>
-							<article class="senja-product-card">
-								<?php senja_store_placeholder_picture( $senja_sample_title, false ); ?>
-								<h3><?php echo esc_html( $senja_sample_title ); ?></h3>
-								<span class="price"><?php esc_html_e( '$24.00', 'senja-store' ); ?></span>
-								<a class="senja-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-									<?php esc_html_e( 'View Product', 'senja-store' ); ?><span class="screen-reader-text">: <?php echo esc_html( $senja_sample_title ); ?></span>
+							<article class="senja-product-card" data-senja-sku-widget>
+								<?php senja_store_placeholder_picture( $senja_item['title'], false ); ?>
+								<h3><?php echo esc_html( $senja_item['title'] ); ?></h3>
+								<span class="price" data-senja-active-price><?php echo esc_html( $senja_first['price'] ); ?></span>
+								<?php if ( $senja_show_sku ) : ?>
+									<div class="senja-sku-bar">
+										<div class="senja-sku-row">
+											<span class="senja-sku-tag">
+												<span class="senja-sku-label"><?php esc_html_e( 'SKU:', 'senja-store' ); ?></span>
+												<code class="senja-sku-code" data-senja-active-sku><?php echo esc_html( $senja_first['sku'] ); ?></code>
+											</span>
+											<button
+												type="button"
+												class="senja-sku-copy"
+												data-senja-copy-sku="<?php echo esc_attr( $senja_first['sku'] ); ?>"
+												aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product SKU code. */ __( 'Copy SKU %s', 'senja-store' ), $senja_first['sku'] ) ); ?>"
+											>
+												<?php esc_html_e( 'Copy', 'senja-store' ); ?>
+											</button>
+											<span class="senja-stock-pill senja-stock-pill--<?php echo esc_attr( $senja_first['stock_state'] ); ?>" data-senja-stock-pill>
+												<?php echo esc_html( $senja_first['stock_label'] ); ?>
+											</span>
+										</div>
+										<div class="senja-sku-chips" role="group" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product name. */ __( 'Select variant for %s', 'senja-store' ), $senja_item['title'] ) ); ?>">
+											<?php foreach ( $senja_item['variants'] as $senja_v_idx => $senja_v ) : ?>
+												<button
+													type="button"
+													class="senja-sku-chip"
+													aria-pressed="<?php echo 0 === $senja_v_idx ? 'true' : 'false'; ?>"
+													data-senja-sku-chip
+													data-sku="<?php echo esc_attr( $senja_v['sku'] ); ?>"
+													data-price="<?php echo esc_attr( $senja_v['price'] ); ?>"
+													data-stock="<?php echo esc_attr( $senja_v['stock_label'] ); ?>"
+													data-stock-state="<?php echo esc_attr( $senja_v['stock_state'] ); ?>"
+													data-url="<?php echo esc_url( add_query_arg( 'sku', rawurlencode( $senja_v['sku'] ), home_url( '/' ) ) ); ?>"
+												>
+													<?php echo esc_html( $senja_v['label'] ); ?>
+												</button>
+											<?php endforeach; ?>
+										</div>
+										<span class="screen-reader-text" aria-live="polite" data-senja-sku-status></span>
+									</div>
+								<?php endif; ?>
+								<a class="senja-btn" data-senja-product-link href="<?php echo esc_url( $senja_url ); ?>">
+									<?php esc_html_e( 'View Product', 'senja-store' ); ?><span class="screen-reader-text">: <?php echo esc_html( $senja_item['title'] ); ?></span>
 								</a>
 							</article>
-						<?php endfor; ?>
+						<?php endforeach; ?>
 					</div>
 					<p><?php esc_html_e( 'Install WooCommerce to show real products here.', 'senja-store' ); ?></p>
 				<?php endif; ?>

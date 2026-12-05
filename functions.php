@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.2.2' );
+define( 'SENJA_STORE_VERSION', '1.3.0' );
 
 /**
  * Get a theme option with a default value.
@@ -34,6 +34,7 @@ function senja_store_get_option( $key, $fallback = '' ) {
 		'senja_glass_blur'           => 14,
 		'senja_show_categories'      => true,
 		'senja_show_products'        => true,
+		'senja_show_product_sku'     => true,
 		'senja_show_promos'          => true,
 		'senja_show_trust'           => true,
 		'senja_show_blog'            => true,
@@ -457,6 +458,19 @@ function senja_store_scripts() {
 			'strategy'  => 'defer',
 		)
 	);
+	$sku_i18n = array(
+		'copied'     => __( 'Copied!', 'senja-store' ),
+		'linkCopied' => __( 'Link copied!', 'senja-store' ),
+		/* translators: %s: product SKU code. */
+		'skuActive'  => __( 'Selected SKU %s', 'senja-store' ),
+		/* translators: %s: product SKU code. */
+		'skuCopied'  => __( 'Copied SKU %s to clipboard.', 'senja-store' ),
+	);
+	wp_add_inline_script(
+		'senja-store-script',
+		'window.senjaStoreI18n = ' . wp_json_encode( $sku_i18n ) . ';',
+		'before'
+	);
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -531,50 +545,6 @@ function senja_store_inline_css() {
 add_action( 'wp_enqueue_scripts', 'senja_store_inline_css', 15 );
 
 /**
- * Wrap WooCommerce shop and product templates in Senja Store's layout containers.
- */
-function senja_store_woocommerce_wrapper_start() {
-	echo '<main id="primary" class="site-main"><div class="senja-content-wrap"><div class="site-content"><div id="primary-content">';
-}
-
-/**
- * Close WooCommerce layout containers and render the sidebar.
- */
-function senja_store_woocommerce_wrapper_end() {
-	echo '</div>';
-	get_sidebar();
-	echo '</div></div></main>';
-}
-
-/**
- * Replace default WooCommerce content wrappers after WooCommerce registers its hooks.
- */
-function senja_store_register_woocommerce_wrappers() {
-	if ( ! class_exists( 'WooCommerce' ) ) {
-		return;
-	}
-	remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
-	remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
-	remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
-	add_action( 'woocommerce_before_main_content', 'senja_store_woocommerce_wrapper_start', 10 );
-	add_action( 'woocommerce_after_main_content', 'senja_store_woocommerce_wrapper_end', 10 );
-}
-add_action( 'init', 'senja_store_register_woocommerce_wrappers', 20 );
-
-/**
- * Refresh the header cart count via WooCommerce AJAX cart fragments.
- *
- * @param array $fragments Cart fragments.
- * @return array
- */
-function senja_store_cart_fragments( $fragments ) {
-	$count                          = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
-	$fragments['.senja-cart-count'] = '<span class="senja-cart-count">' . esc_html( $count ) . '</span>';
-	return $fragments;
-}
-add_filter( 'woocommerce_add_to_cart_fragments', 'senja_store_cart_fragments' );
-
-/**
  * Add a WooCommerce body class on the front page so shop styles apply.
  *
  * @param array $classes Body classes.
@@ -600,3 +570,5 @@ require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/performance.php';
 require_once get_template_directory() . '/inc/breadcrumbs.php';
+require_once get_template_directory() . '/inc/woocommerce.php';
+require_once get_template_directory() . '/inc/admin-notice.php';

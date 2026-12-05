@@ -284,11 +284,12 @@ function senja_store_customize_register( $wp_customize ) {
 		)
 	);
 	$toggles = array(
-		'senja_show_categories' => esc_html__( 'Show categories', 'senja-store' ),
-		'senja_show_products'   => esc_html__( 'Show featured products', 'senja-store' ),
-		'senja_show_promos'     => esc_html__( 'Show promo cards', 'senja-store' ),
-		'senja_show_trust'      => esc_html__( 'Show trust bar', 'senja-store' ),
-		'senja_show_blog'       => esc_html__( 'Show latest posts', 'senja-store' ),
+		'senja_show_categories'  => esc_html__( 'Show categories', 'senja-store' ),
+		'senja_show_products'    => esc_html__( 'Show featured products', 'senja-store' ),
+		'senja_show_product_sku' => esc_html__( 'Show interactive product SKU badges', 'senja-store' ),
+		'senja_show_promos'      => esc_html__( 'Show promo cards', 'senja-store' ),
+		'senja_show_trust'       => esc_html__( 'Show trust bar', 'senja-store' ),
+		'senja_show_blog'        => esc_html__( 'Show latest posts', 'senja-store' ),
 	);
 	foreach ( $toggles as $setting_id => $label ) {
 		$wp_customize->add_setting(
