@@ -58,13 +58,13 @@ Customize the entire storefront palette live under **Appearance → Customize �
 - **Self-Hosted Variable Fonts:** Local `Fraunces` and `Plus Jakarta Sans` WOFF2 fonts (SIL OFL 1.1) with `font-display: optional` and preload — zero third-party font requests, 0 CLS, GDPR-ready.
 - **Optimized Delivery:** LCP hero/featured image preloading with `fetchpriority="high"`, WebP `<picture>` with JPEG fallback, minified CSS/JS loaded with native `defer`, `content-visibility: auto` for offscreen sections, GPU-composited ambient mesh, and zero jQuery.
 
-## Optional Companion Plugin (`senja-store-companion` v1.1.0)
+## Optional Companion Plugin (`companion-for-senja-store` v1.2.0)
 
-To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines (0 REQUIRED, 0 WARNING, 0 RECOMMENDED in `Theme Check`), site-functionality SEO features live in the standalone **Senja Store Companion** plugin (source on the [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) branch):
+To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines (0 REQUIRED, 0 WARNING, 0 RECOMMENDED in `Theme Check`), site-functionality SEO features live in the standalone **Companion for Senja Store** plugin (source on the [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) branch):
 
-- **Connected Technical SEO & Schema.org `@graph` JSON-LD:** Meta descriptions, non-singular canonicals, `wp_robots` (`noindex, follow` on search & 404), Open Graph / Twitter Cards, connected Schema.org `@graph` (`Organization`/`OnlineStore`, `WebSite`, `BreadcrumbList`, `ImageObject`, `BlogPosting`, `Person`, `CollectionPage`, `SearchResultsPage`), and **5-Plugin Auto-Yield** (Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework).
-- **WooCommerce Product SKU Search & Variant Schema:** Enables searching WooCommerce products and variations directly by `_sku` (`?s=SNJ-CND-200`) and outputs `sku`, `mpn`, `hasVariant` variation offers, `itemCondition`, and `MerchantReturnPolicy` JSON-LD for Google Rich Results.
-- **Settings & Example Content Importer:** Opt-in module toggles under **Settings → Senja Store Companion** plus **Appearance → Senja Store Importer** (upload/import `.json` content examples with duplicate protection).
+- **Connected Technical SEO & Schema.org `@graph` JSON-LD:** Meta descriptions, non-singular canonicals, `wp_robots` (`noindex, follow` on search & 404), Open Graph / Twitter Cards, Schema.org `@graph` (`Organization`/`OnlineStore`, `WebSite`, `BreadcrumbList`, `BlogPosting`, `WebPage`, `CollectionPage`), and **5-Plugin Auto-Yield** (Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework).
+- **WooCommerce Product SKU Search & Variant Schema (`includes/sku-search.php`):** Enables searching WooCommerce products and variations directly by SKU (`?s=SNJ-CND-200`) using native WooCommerce data stores, and enriches WooCommerce JSON-LD with `sku`, `mpn`, `hasVariant` variation offers, `itemCondition`, and `MerchantReturnPolicy` for Google Rich Results.
+- **Module Switches & Example Content Importer (`Appearance → Senja Store Importer`):** Turn individual modules (SEO, Product SKU Search, Agentic Browsing, Head Cleanup) on/off and upload/import `.json` content examples (including product SKUs) with duplicate protection.
 - **Agentic Browsing & Head Cleanup:** Dynamic `/llms.txt` (including product SKUs, yielding to physical files), `/.well-known/ard.json`, Declarative & Imperative WebMCP, and WordPress 6.4+ aware head/emoji cleanup.
 
 ## Installation
@@ -75,16 +75,16 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and interactive Product SKU display.
 
 ### 2. Install the Companion Plugin (Optional)
-1. Download [`senja-store-companion.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.0/senja-store-companion.zip).
-2. In WordPress Admin, go to **Plugins → Add New → Upload Plugin**, upload `senja-store-companion.zip`, and activate it.
-3. Visit **Settings → Senja Store Companion** to manage SEO/SKU Search modules, or **Appearance → Senja Store Importer** to import starter content.
+1. Download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.0/companion-for-senja-store.zip).
+2. In WordPress Admin, go to **Plugins → Add New → Upload Plugin**, upload `companion-for-senja-store.zip`, and activate it.
+3. Visit **Appearance → Senja Store Importer** to import starter content and toggle SEO, Product SKU Search, Agentic Browsing, or head cleanup modules.
 
 ## Repository Branches
 
 | Branch | Contents |
 | --- | --- |
 | [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.3.0`) |
-| [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `senja-store-companion` plugin (`v1.1.0`) |
+| [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `companion-for-senja-store` plugin (`v1.2.0`) |
 | [`releases`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/releases) | Pre-packaged `.zip` downloads and `SHA256SUMS.txt` |
 | [`gh-pages`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/gh-pages) | Live static storefront demo and WordPress Playground blueprints |
 

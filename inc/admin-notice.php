@@ -50,8 +50,8 @@ function senja_store_get_compatible_seo_plugins() {
  * @return array
  */
 function senja_store_get_seo_companion_status() {
-	$companion_file      = 'senja-store-companion/senja-store-companion.php';
-	$companion_active    = defined( 'SENJA_COMPANION_VERSION' );
+	$companion_file      = 'companion-for-senja-store/companion-for-senja-store.php';
+	$companion_active    = defined( 'COMPANION_SENJA_VERSION' ) || defined( 'SENJA_COMPANION_VERSION' );
 	$companion_installed = defined( 'WP_PLUGIN_DIR' ) && file_exists( WP_PLUGIN_DIR . '/' . $companion_file );
 	$seo_plugin_name     = '';
 
