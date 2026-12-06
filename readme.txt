@@ -14,7 +14,7 @@ Senja Store is a clean, fast WooCommerce storefront theme with a customisable ho
 
 Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product sliders and a trust bar. It works without WooCommerce too.
 
-The homepage has a left-aligned hero, a category pill row, featured products, two promo cards in an asymmetric layout, a trust bar and the latest posts. Colours, hero text and each home section can be changed from the Customizer. The theme is fully translatable, keyboard accessible, and responsive from mobile to desktop.
+The homepage has a left-aligned hero, a category navigation bar, featured products, two promo cards in an asymmetric layout, a trust bar and the latest posts, styled in flat 0px sharp square Liquid Glass with a bright white-to-3%-purple tint. Colours, hero text and each home section can be changed from the Customizer. The theme is fully translatable, keyboard accessible, and responsive from mobile to desktop.
 
 AI assistance disclosure:  The draft was reviewed and edited by a human before submission.
 
@@ -42,8 +42,9 @@ Senja Store does not collect, store, or transmit any personal data, analytics, o
 == Changelog ==
 
 = 1.2.3 =
-* Added interactive Product SKU system (`inc/woocommerce.php` & deferred vanilla JS): live SKU badges, 1-click Copy SKU & direct `?sku=` link controls, live stock status pills, and interactive variant SKU switcher chips on WooCommerce shop loops, single product pages, and standalone showcase cards (plus Customizer toggle).
-* Added Shopee-style interactive product & post photo slideshow (`senja_store_render_photo_slideshow()`): main `4:3` photo stage, prev/next arrows, `1 / N` counter badge, horizontal thumbnail strip, touch swipe, keyboard navigation, accessible Zoom lightbox, and automatic SKU-variant photo sync.
+* Redesigned entire theme in flat `0px` sharp square architectural Liquid Glass with a bright luminous white (`#FFFFFF`) gliding into purple at `3%` opacity (`rgba(109, 40, 217, 0.03)`), hairline `1px` borders, crisp specular highlights, zero rounded corners or heavy drop shadows, and WCAG AAA plum-violet accents (`#5B21B6` / `#4C1D95`).
+* Added interactive Product SKU system (`inc/woocommerce.php` & deferred vanilla JS): live SKU badges, 1-click Copy SKU & direct `?sku=` link controls, live stock status tags, and interactive variant SKU switcher chips on WooCommerce shop loops, single product pages, and standalone showcase cards (plus Customizer toggle).
+* Added interactive product & post photo slideshow (`senja_store_render_photo_slideshow()`): main `4:3` photo stage, prev/next arrows, `1 / N` counter badge, horizontal thumbnail strip, touch swipe, keyboard navigation, accessible Zoom lightbox, and automatic SKU-variant photo sync.
 * Upgraded homepage product links (WooCommerce & standalone `?senja_product=...`) and single blog posts (`single.php`) to open full Single Pages featuring automatic gallery extraction (`senja_store_get_post_gallery_slides()`) and progressive-enhancement Description, Details, and Reviews tabs.
 * Added SEO-friendly structural & WCAG 2.2 / Theme Unit Test hardening: `languages/senja-store.pot` localization catalog, `tabindex="-1"` on `<main>` landmarks, mobile navigation keyboard focus trap, `.entry-content` float clearing (`display: flow-root`), `(Untitled)` post title fallback, clickable localized dates, sticky badge, `44x44px` mobile touch targets, Section 6-compliant dismissible SEO companion notice (`inc/admin-notice.php`), and refreshed `screenshot.png` showcasing real product photography and journal articles.
 

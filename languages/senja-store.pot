@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Senja Store 1.2.3\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/SenjaStore-WordPressTheme/issues\n"
-"POT-Creation-Date: 2026-12-06 18:45+0000\n"
+"POT-Creation-Date: 2026-12-06 18:59+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -192,23 +192,23 @@ msgid "View all posts"
 msgstr ""
 
 #: functions.php:100
-msgid "Senja (Teal & Amber)"
+msgid "Bright Violet Mist (White to 3% Purple)"
 msgstr ""
 
 #: functions.php:107
-msgid "Ocean Mist (Cobalt & Cyan)"
+msgid "Ocean Mist (White to 3% Cobalt)"
 msgstr ""
 
 #: functions.php:114
-msgid "Blossom Glass (Rose & Peach)"
+msgid "Blossom Glass (White to 3% Rose)"
 msgstr ""
 
 #: functions.php:121
-msgid "Terracotta Clay (Sienna & Ochre)"
+msgid "Warm Stone (White to 3% Amber)"
 msgstr ""
 
 #: functions.php:128
-msgid "Forest Dew (Emerald & Mint)"
+msgid "Mineral Mint (White to 3% Teal)"
 msgstr ""
 
 #: functions.php:135
@@ -448,11 +448,11 @@ msgid "Light tint for frosted glass panels (keep light for WCAG AA text contrast
 msgstr ""
 
 #: inc/customizer.php:194
-msgid "Liquid Glass ambient glow 1"
+msgid "Liquid Glass ambient tint 1"
 msgstr ""
 
 #: inc/customizer.php:212
-msgid "Liquid Glass ambient glow 2"
+msgid "Liquid Glass ambient tint 2"
 msgstr ""
 
 #: inc/customizer.php:228

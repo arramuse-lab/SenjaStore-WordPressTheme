@@ -23,9 +23,13 @@
 
 ## Theme Description
 
-**Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm sunset tones and customizable **Liquid Glass** frosted surfaces. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, interactive Product SKU controls, Shopee-style single-page photo slideshows, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
+**Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme styled with crisp **flat `0px` sharp square geometry** and luminous **bright white → purple (`3%` opacity) Liquid Glass** surfaces (`rgba(109, 40, 217, 0.03)`). Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, interactive Product SKU controls, Shopee-style single-page photo slideshows, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
 
 ## What’s Included in v1.2.3
+
+### Flat Square Bright White → 3% Purple Liquid Glass Aesthetic
+- **Strict `0px` Architectural Geometry:** Zero rounded pill corners or puffy drop shadows — every card, button, input, SKU chip, stock tag, photo stage, thumbnail, and lightbox uses crisp sharp corners with `1px` architectural hairlines and subtle top specular highlights.
+- **Bright White to 3% Purple Opacity Wash:** Luminous `#FFFFFF` canvas gliding into `rgba(109, 40, 217, 0.03)` (`#FAF8FF`) with WCAG AAA plum-violet accents (`#5B21B6` / `#4C1D95`) and `#18181B` primary ink.
 
 ### Single Product & Single Post Shopee-Style Slideshow + Tabs
 - **Direct Single Page Navigation:** Clicking any product name, photo, or post card on the homepage opens a dedicated Single Page view (works seamlessly on WooCommerce single products, standalone showcase products via `?senja_product=...`, and single WordPress posts).
@@ -33,37 +37,37 @@
 - **Structured Description / Details / Reviews Tabs:** Progressive-enhancement ARIA tabs (`Description`, `Details` hairline specification table with live SKU, and `Reviews` integrated with WooCommerce reviews or native WordPress comments).
 
 ### Interactive Product SKU Experience
-- **Live SKU Badges & 1-Click Copy:** Displays monospace SKU codes with accessible 1-click **Copy SKU** and **Copy SKU Link (`?sku=...`)** buttons plus live stock status pills (`In stock`, `Only X left`, `Out of stock`) on WooCommerce product cards, single product pages, and standalone showcase cards.
+- **Live SKU Badges & 1-Click Copy:** Displays monospace SKU codes with accessible 1-click **Copy SKU** and **Copy SKU Link (`?sku=...`)** buttons plus live stock status badges (`In stock`, `Only X left`, `Out of stock`) on WooCommerce product cards, single product pages, and standalone showcase cards.
 - **Interactive Variant SKU Chips:** Switch product finishes/sizes right on the card or single product spec panel to dynamically update SKU, price, stock status, active gallery photo, copy button, and WooCommerce variation dropdowns — powered by deferred vanilla JavaScript (zero jQuery).
 - **Customizer Control:** Toggle interactive Product SKU badges anytime under **Appearance → Customize → Home Sections → Show or hide sections**.
 
 ### Liquid Glass & Customizer Controls
 Customize the entire storefront palette live under **Appearance → Customize → Home Sections → Colours & Liquid Glass**:
-- **6 Curated Liquid Glass Presets:**
-  - **Senja** (Teal `#0F766E` & Amber `#F59E0B`)
-  - **Ocean Mist** (Cobalt `#0284C7` & Cyan `#06B6D4`)
-  - **Blossom Glass** (Rose `#E11D48` & Peach `#FB923C`)
-  - **Terracotta Clay** (Sienna `#9A3412` & Ochre `#D97706`)
-  - **Forest Dew** (Emerald `#059669` & Mint `#14B8A6`)
+- **6 Curated Flat Liquid Glass Presets (Bright White → 3% Tint):**
+  - **Bright Violet Mist** (White `#FFFFFF` → Purple `#6D28D9` at `3%` opacity — default)
+  - **Ocean Mist** (White `#FFFFFF` → Cobalt `#0284C7` at `3%` opacity)
+  - **Blossom Glass** (White `#FFFFFF` → Rose `#BE185D` at `3%` opacity)
+  - **Warm Sand** (White `#FFFFFF` → Amber `#B45309` at `3%` opacity)
+  - **Forest Dew** (White `#FFFFFF` → Teal `#0F766E` at `3%` opacity)
   - **Custom Liquid Glass** (full colour control)
-- **Fine-Grained Glass Tuning:** Frosted surface tint colour, ambient glow 1 & 2 colours, surface opacity slider (`45%–95%`), and backdrop blur slider (`0–28px`).
+- **Fine-Grained Glass Tuning:** Frosted surface tint colour, ambient tint 1 & 2 colours, surface opacity slider (`45%–95%`), and sticky header backdrop blur slider (`0–28px`).
 - **Brand & Storefront Controls:** Primary accent colour (with auto-derived darker hover shade), top announcement bar text, editable Hero copy/CTA, and individual visibility toggles for Categories, Featured Products, Interactive Product SKUs, Promo Cards, Trust Bar, and Latest Posts.
 
 ### Mobile-First Compact Navigation & Accessibility
 - **Single-Row Sticky Mobile Header:** Compact bar featuring brand logo + icon triggers for Search dropdown, Account, Cart (with live AJAX count badge), and Menu toggle.
 - **Keyboard Focus Management:** `tabindex="-1"` on `<main>` landmarks, mobile navigation `Tab`/`Shift+Tab` focus trap, `Escape` focus restore, and outside-click dismissal.
-- **Separated Category Pills:** Category navigation sits cleanly below the sticky header for distraction-free scrolling.
+- **Separated Category Tabs:** Category navigation sits cleanly below the sticky header for distraction-free scrolling.
 
 ### Storefront, WooCommerce & WordPress Block Readiness
 - **Standalone or WooCommerce:** Works cleanly out of the box with or without WooCommerce (includes product gallery zoom, lightbox, slider, AJAX cart fragments, and semantic CSS Grid storefront wrappers).
 - **Reading Settings & Theme Unit Test Ready:** `front-page.php` honors **Settings → Reading** with full main-query pagination, `(Untitled)` fallback titles, clickable localized dates, sticky post badges, `.entry-content` float clearing (`display: flow-root`), and `languages/senja-store.pot`.
-- **Native WordPress Support:** Built-in `starter-content`, `custom-header`, `wp-block-styles`, `editor-styles` (`assets/css/editor-style.css`), `theme.json`, semantic presentational breadcrumbs (`inc/breadcrumbs.php`), Liquid Glass block styles (`core/group`, `core/button`), and 3 bundled block patterns (`Hero`, `Promo Cards`, `Trust Bar`).
+- **Native WordPress Support:** Built-in `starter-content`, `custom-header`, `wp-block-styles`, `editor-styles` (`assets/css/editor-style.css`), `theme.json`, semantic presentational breadcrumbs (`inc/breadcrumbs.php`), flat Liquid Glass block styles (`core/group`, `core/button`), and 3 bundled block patterns (`Hero`, `Promo Cards`, `Trust Bar`).
 
 ### Performance, Core Web Vitals & Accessibility
 - **Self-Hosted Variable Fonts:** Local `Fraunces` and `Plus Jakarta Sans` WOFF2 fonts (SIL OFL 1.1) with `font-display: optional` and preload — zero third-party font requests, 0 CLS, GDPR-ready.
-- **Optimized Delivery:** LCP hero/featured image preloading with `fetchpriority="high"`, WebP `<picture>` with JPEG fallback, minified CSS/JS loaded with native `defer`, `content-visibility: auto` for offscreen sections, GPU-composited ambient mesh, and zero jQuery.
+- **Optimized Delivery:** LCP hero/featured image preloading with `fetchpriority="high"`, WebP `<picture>` with JPEG fallback, minified CSS/JS loaded with native `defer`, `content-visibility: auto` for offscreen sections, GPU-composited ambient wash, and zero jQuery.
 
-## Optional Companion Plugin (`companion-for-senja-store` v1.2.0)
+## Optional Companion Plugin (`companion-for-senja-store` v1.2.3)
 
 To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines (0 REQUIRED, 0 WARNING, 0 RECOMMENDED in `Theme Check`), site-functionality SEO features live in the standalone **Companion for Senja Store** plugin (source on the [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) branch):
 
@@ -75,12 +79,12 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.0/senja-store.zip) from the [v1.3.0 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.0).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.3/senja-store.zip) from the [v1.2.3 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and interactive Product SKU display.
 
 ### 2. Install the Companion Plugin (Optional)
-1. Download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.0/companion-for-senja-store.zip).
+1. Download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.3/companion-for-senja-store.zip).
 2. In WordPress Admin, go to **Plugins → Add New → Upload Plugin**, upload `companion-for-senja-store.zip`, and activate it.
 3. Visit **Appearance → Senja Store Importer** to import starter content and toggle SEO, Product SKU Search, Agentic Browsing, or head cleanup modules.
 
@@ -88,8 +92,8 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 
 | Branch | Contents |
 | --- | --- |
-| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.3.0`) |
-| [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `companion-for-senja-store` plugin (`v1.2.0`) |
+| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.2.3`) |
+| [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `companion-for-senja-store` plugin (`v1.2.3`) |
 | [`releases`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/releases) | Pre-packaged `.zip` downloads and `SHA256SUMS.txt` |
 | [`gh-pages`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/gh-pages) | Live static storefront demo and WordPress Playground blueprints |
 
@@ -102,4 +106,5 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 
 ## Short Description
 
-**Senja Store** is a sunset-inspired WordPress theme with Liquid Glass styling, a mobile-first storefront layout, and full WooCommerce support.
+**Senja Store** is a flat square architectural WordPress storefront theme with bright white-to-3%-purple Liquid Glass styling, Shopee-style photo slideshows, interactive Product SKUs, and full WooCommerce support.
+

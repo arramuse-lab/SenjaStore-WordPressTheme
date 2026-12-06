@@ -1,7 +1,7 @@
-/* Senja Store editor styles matching the front-end typography and palette */
+/* Senja Store editor styles matching the flat 0px square white-to-3%-purple Liquid Glass storefront */
 body {
-	background-color: #f8faf9;
-	color: #1f2937;
+	background-color: #ffffff;
+	color: #18181b;
 	font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	font-size: 1rem;
 	line-height: 1.6;
@@ -9,33 +9,32 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
 	font-family: "Fraunces", Georgia, "Times New Roman", serif;
-	color: #1f2937;
+	color: #18181b;
 	line-height: 1.2;
 }
 
 a {
-	color: #115e59;
+	color: #4c1d95;
 }
 
 .wp-block-button__link {
-	background: linear-gradient(135deg, #0f766e, #115e59);
-	border-radius: 999px;
+	background: #5b21b6;
+	border-radius: 0;
 	color: #ffffff;
 	font-weight: 700;
 }
 
 .is-style-senja-liquid-glass {
-	background: rgba(255, 255, 255, 0.74);
-	backdrop-filter: blur(14px);
-	-webkit-backdrop-filter: blur(14px);
-	border: 1px solid rgba(15, 118, 110, 0.16);
-	border-radius: 18px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(109, 40, 217, 0.03) 100%);
+	border: 1px solid rgba(109, 40, 217, 0.14);
+	border-radius: 0;
 	padding: 1.5rem;
-	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .wp-block-button.is-style-senja-glass-outline .wp-block-button__link {
-	background: rgba(255, 255, 255, 0.78);
-	color: #115e59;
-	border: 1.5px solid #0f766e;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(109, 40, 217, 0.03) 100%);
+	color: #4c1d95;
+	border: 1px solid #5b21b6;
+	border-radius: 0;
 }
