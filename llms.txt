@@ -1,13 +1,13 @@
 # Senja Store — WordPress & WooCommerce Theme
 
-> Senja Store v1.3.0 is a lightweight, Liquid Glass WordPress & WooCommerce storefront theme engineered for Core Web Vitals (0.000 CLS, local WOFF2 fonts), WCAG AA accessibility, interactive Product SKU variant switching & 1-click Copy SKU, and optional SEO/Schema/SKU-search enrichment via Companion for Senja Store v1.2.0.
+> Senja Store v1.2.3 is a lightweight, Liquid Glass WordPress & WooCommerce storefront theme engineered for Core Web Vitals (0.000 CLS, local WOFF2 fonts), WCAG AA accessibility, interactive Product SKU variant switching & 1-click Copy SKU, and optional SEO/Schema/SKU-search enrichment via Companion for Senja Store v1.2.3.
 
 ## Live Previews
 
 - [Interactive Live Storefront Demo](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/): Instant storefront preview with interactive multi-SKU variant chips, 1-click Copy SKU, SKU-aware product search, category filtering, sorting, cart drawer, and live Liquid Glass colour switcher.
 - [WordPress Playground Sandbox](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json): Live WordPress instance in browser with auto-login WP Admin and Customizer.
-- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store with seeded SKU products and Companion for Senja Store v1.2.0.
-- [Theme Check & Plugin Check Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-check.json): One-click WordPress.org compliance audit for Senja Store v1.3.0 and Companion for Senja Store v1.2.0.
+- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store with seeded SKU products and Companion for Senja Store v1.2.3.
+- [Theme Check & Plugin Check Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-check.json): One-click WordPress.org compliance audit for Senja Store v1.2.3 and Companion for Senja Store v1.2.3.
 
 ## Source & Documentation
 
