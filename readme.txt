@@ -3,7 +3,7 @@ Contributors: komara
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
@@ -41,15 +41,11 @@ Senja Store does not collect, store, or transmit any personal data, analytics, o
 
 == Changelog ==
 
-= 1.4.0 =
-* Added Shopee-style interactive product & post photo slideshow (`senja_store_render_photo_slideshow()`): main image stage, prev/next arrows, `1 / N` photo counter badge, horizontal thumbnail strip, touch swipe, keyboard navigation, accessible Zoom lightbox, and automatic SKU-variant photo sync.
-* Upgraded homepage standalone product titles, photos, and "View Product" links to open a dedicated Single Product Page (`?senja_product=...`) with Shopee-style photo slideshow, interactive SKU selector, and accessible Description / Details / Reviews tabs.
-* Upgraded WooCommerce single product pages and single blog posts (`single.php`) with the 2-column gallery layout, automatic post gallery extraction (`senja_store_get_post_gallery_slides()`), and progressive-enhancement Description, Details, and Reviews tabs.
-* Added `DESIGN.md` design tokens specification, replaced invalid nested `blur()` & excessive card backdrop-filters, refined optical display tracking, `tabular-nums`, underlined prose links, and `44x44px` mobile touch targets.
-
-= 1.3.0 =
+= 1.2.3 =
 * Added interactive Product SKU system (`inc/woocommerce.php` & deferred vanilla JS): live SKU badges, 1-click Copy SKU & direct `?sku=` link controls, live stock status pills, and interactive variant SKU switcher chips on WooCommerce shop loops, single product pages, and standalone showcase cards (plus Customizer toggle).
-* Added SEO-friendly structural & Theme Unit Test upgrades: `languages/senja-store.pot` localization template, `tabindex="-1"` on `<main>` landmarks, mobile navigation keyboard focus trap, `.entry-content` `display: flow-root` float clearing, `(Untitled)` post title fallback, clickable localized post dates, sticky post badge, and Section 6-compliant dismissible SEO companion onboarding notice (`inc/admin-notice.php`).
+* Added Shopee-style interactive product & post photo slideshow (`senja_store_render_photo_slideshow()`): main `4:3` photo stage, prev/next arrows, `1 / N` counter badge, horizontal thumbnail strip, touch swipe, keyboard navigation, accessible Zoom lightbox, and automatic SKU-variant photo sync.
+* Upgraded homepage product links (WooCommerce & standalone `?senja_product=...`) and single blog posts (`single.php`) to open full Single Pages featuring automatic gallery extraction (`senja_store_get_post_gallery_slides()`) and progressive-enhancement Description, Details, and Reviews tabs.
+* Added SEO-friendly structural & WCAG 2.2 / Theme Unit Test hardening: `languages/senja-store.pot` localization catalog, `tabindex="-1"` on `<main>` landmarks, mobile navigation keyboard focus trap, `.entry-content` float clearing (`display: flow-root`), `(Untitled)` post title fallback, clickable localized dates, sticky badge, `44x44px` mobile touch targets, Section 6-compliant dismissible SEO companion notice (`inc/admin-notice.php`), and refreshed `screenshot.png` showcasing real product photography and journal articles.
 
 = 1.2.2 =
 * Added "Developer by : Komara" author link (`https://github.com/arramuse-lab`) in the footer alongside the site copyright.

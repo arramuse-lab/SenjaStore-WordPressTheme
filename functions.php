@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.4.0' );
+define( 'SENJA_STORE_VERSION', '1.2.3' );
 
 /**
  * Get a theme option with a default value.

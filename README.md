@@ -5,7 +5,7 @@
 ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)
 ![WooCommerce Compatible](https://img.shields.io/badge/WooCommerce-Compatible-96588a?style=flat-square&logo=woocommerce&logoColor=white)
 [![License: GPLv2 or later](https://img.shields.io/badge/License-GPLv2%20or%20later-0969da?style=flat-square)](LICENSE)
-[![Release v1.4.0](https://img.shields.io/badge/Release-v1.4.0-0f766e?style=flat-square&logo=github&logoColor=white)](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.4.0)
+[![Release v1.2.3](https://img.shields.io/badge/Release-v1.2.3-0f766e?style=flat-square&logo=github&logoColor=white)](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3)
 
 ![Core Web Vitals: 0.000 CLS | LCP Preload](https://img.shields.io/badge/Core%20Web%20Vitals-0.000%20CLS%20%7C%20LCP%20Preload-16a34a?style=flat-square&logo=googlechrome&logoColor=white)
 ![Lighthouse 100/100](https://img.shields.io/badge/Lighthouse-100%2F100%20Perf%20%7C%20SEO%20%7C%20A11y-16a34a?style=flat-square&logo=lighthouse&logoColor=white)
@@ -17,7 +17,7 @@
 - 🌐 **Live Demo (GitHub Pages):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
 - 🧪 **Live WordPress Playground (WP Admin + Customizer):** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json
 - 🛒 **Live WordPress + WooCommerce Playground:** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json
-- 📦 **Latest Release (`v1.4.0`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.4.0
+- 📦 **Latest Release (`v1.2.3`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3
 
 <img alt="Senja WordPress theme" src="demo.png">
 
@@ -25,7 +25,7 @@
 
 **Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm sunset tones and customizable **Liquid Glass** frosted surfaces. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, interactive Product SKU controls, Shopee-style single-page photo slideshows, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
 
-## What’s Included in v1.4.0
+## What’s Included in v1.2.3
 
 ### Single Product & Single Post Shopee-Style Slideshow + Tabs
 - **Direct Single Page Navigation:** Clicking any product name, photo, or post card on the homepage opens a dedicated Single Page view (works seamlessly on WooCommerce single products, standalone showcase products via `?senja_product=...`, and single WordPress posts).
