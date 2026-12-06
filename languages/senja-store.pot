@@ -1,10 +1,10 @@
-# Copyright (C) 2026 Komara
+# Copyright (C) Komara
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Senja Store 1.3.0\n"
+"Project-Id-Version: Senja Store 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/SenjaStore-WordPressTheme/issues\n"
-"POT-Creation-Date: 2026-12-05 15:55+0000\n"
+"POT-Creation-Date: 2026-12-06 03:50+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -44,150 +44,150 @@ msgstr ""
 msgid "Developer by :"
 msgstr ""
 
-#: footer.php:46 functions.php:299 functions.php:331
+#: footer.php:46 functions.php:302 functions.php:334
 msgid "Footer Menu"
 msgstr ""
 
-#: front-page.php:31 functions.php:282 patterns/hero.php:17
+#: front-page.php:35 functions.php:285 patterns/hero.php:17
 msgid "Everyday essentials, beautifully made"
 msgstr ""
 
-#: front-page.php:35 functions.php:283 patterns/hero.php:20
+#: front-page.php:39 functions.php:286 patterns/hero.php:20
 msgid "Shop quality products for your home, style and daily life — with fast delivery and easy returns."
 msgstr ""
 
-#: front-page.php:39 functions.php:284 patterns/hero.php:25
+#: front-page.php:43 functions.php:287 patterns/hero.php:25
 msgid "Shop Now"
 msgstr ""
 
-#: front-page.php:46 template-parts/content.php:23
+#: front-page.php:50 template-parts/content.php:23
 msgid "Featured"
 msgstr ""
 
-#: front-page.php:49
+#: front-page.php:53
 msgid "New collection"
 msgstr ""
 
-#: front-page.php:55
+#: front-page.php:59
 msgid "Browse Categories"
 msgstr ""
 
-#: front-page.php:60 front-page.php:67
+#: front-page.php:64 front-page.php:71
 msgid "Featured products"
 msgstr ""
 
-#: front-page.php:69
+#: front-page.php:73
 msgid "Featured Products"
 msgstr ""
 
-#: front-page.php:71
+#: front-page.php:75
 msgid "View all products"
 msgstr ""
 
-#: front-page.php:101 inc/woocommerce.php:186
+#: front-page.php:113 inc/woocommerce.php:371
 msgid "SKU:"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: front-page.php:108 inc/woocommerce.php:193
+#: front-page.php:120 inc/woocommerce.php:378
 msgid "Copy SKU %s"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: front-page.php:110 inc/woocommerce.php:195
+#: front-page.php:122 inc/woocommerce.php:380
 msgid "Copy"
 msgstr ""
 
 #. translators: %s: product name.
-#: front-page.php:116
+#: front-page.php:128 inc/woocommerce.php:818
 msgid "Select variant for %s"
 msgstr ""
 
-#: front-page.php:137
+#: front-page.php:149 inc/woocommerce.php:928
 msgid "View Product"
 msgstr ""
 
-#: front-page.php:142
+#: front-page.php:154
 msgid "Install WooCommerce to show real products here."
 msgstr ""
 
-#: front-page.php:148 front-page.php:149
+#: front-page.php:160 front-page.php:161
 msgid "Promotions"
 msgstr ""
 
-#: front-page.php:152 patterns/promo.php:21
+#: front-page.php:164 patterns/promo.php:21
 msgid "Made for everyday living"
 msgstr ""
 
-#: front-page.php:153 patterns/promo.php:24
+#: front-page.php:165 patterns/promo.php:24
 msgid "Thoughtful designs, honest materials and prices that make sense."
 msgstr ""
 
-#: front-page.php:154
+#: front-page.php:166
 msgid "Explore the collection"
 msgstr ""
 
-#: front-page.php:157 patterns/promo.php:31
+#: front-page.php:169 patterns/promo.php:31
 msgid "New this season"
 msgstr ""
 
-#: front-page.php:158 patterns/promo.php:34
+#: front-page.php:170 patterns/promo.php:34
 msgid "Fresh arrivals, updated weekly."
 msgstr ""
 
-#: front-page.php:159
+#: front-page.php:171
 msgid "See what is new"
 msgstr ""
 
-#: front-page.php:166 front-page.php:167
+#: front-page.php:178 front-page.php:179
 msgid "Why shop with us"
 msgstr ""
 
-#: front-page.php:171 patterns/trust-bar.php:21
+#: front-page.php:183 patterns/trust-bar.php:21
 msgid "Fast Delivery"
 msgstr ""
 
-#: front-page.php:172 functions.php:285 header.php:27 patterns/trust-bar.php:24
+#: front-page.php:184 functions.php:288 header.php:27 patterns/trust-bar.php:24
 msgid "Free shipping on orders over $50"
 msgstr ""
 
-#: front-page.php:176 patterns/trust-bar.php:31
+#: front-page.php:188 patterns/trust-bar.php:31
 msgid "Secure Payments"
 msgstr ""
 
-#: front-page.php:177 patterns/trust-bar.php:34
+#: front-page.php:189 patterns/trust-bar.php:34
 msgid "Encrypted checkout you can trust"
 msgstr ""
 
-#: front-page.php:181 patterns/trust-bar.php:41
+#: front-page.php:193 patterns/trust-bar.php:41
 msgid "Easy Returns"
 msgstr ""
 
-#: front-page.php:182 patterns/trust-bar.php:44
+#: front-page.php:194 inc/woocommerce.php:516 inc/woocommerce.php:580 inc/woocommerce.php:644 inc/woocommerce.php:701 patterns/trust-bar.php:44
 msgid "30-day hassle-free returns"
 msgstr ""
 
-#: front-page.php:186 patterns/trust-bar.php:51
+#: front-page.php:198 patterns/trust-bar.php:51
 msgid "Helpful Support"
 msgstr ""
 
-#: front-page.php:187 patterns/trust-bar.php:54
+#: front-page.php:199 patterns/trust-bar.php:54
 msgid "We are here to help, every day"
 msgstr ""
 
-#: front-page.php:194 front-page.php:213
+#: front-page.php:206 front-page.php:225
 msgid "Latest posts"
 msgstr ""
 
-#: front-page.php:196 front-page.php:215
+#: front-page.php:208 front-page.php:227
 msgid "Latest Posts"
 msgstr ""
 
-#: front-page.php:209 front-page.php:250
+#: front-page.php:221 front-page.php:262
 msgid "No posts yet. Publish your first post to see it here."
 msgstr ""
 
-#: front-page.php:222
+#: front-page.php:234
 msgid "View all posts"
 msgstr ""
 
@@ -204,7 +204,7 @@ msgid "Blossom Glass (Rose & Peach)"
 msgstr ""
 
 #: functions.php:121
-msgid "Twilight Glass (Violet & Indigo)"
+msgid "Terracotta Clay (Sienna & Ochre)"
 msgstr ""
 
 #: functions.php:128
@@ -215,77 +215,96 @@ msgstr ""
 msgid "Custom Liquid Glass"
 msgstr ""
 
-#: functions.php:271
+#: functions.php:274
 msgctxt "Theme starter content"
 msgid "About"
 msgstr ""
 
-#: functions.php:272
+#: functions.php:275
 msgid "Senja Store curates warm, functional objects designed for everyday living."
 msgstr ""
 
-#: functions.php:276
+#: functions.php:279
 msgctxt "Theme starter content"
 msgid "Contact"
 msgstr ""
 
-#: functions.php:277
+#: functions.php:280
 msgid "Have a question about an order or product? Reach out and our team will be glad to help."
 msgstr ""
 
-#: functions.php:290 functions.php:330 header.php:106
+#: functions.php:293 functions.php:333 header.php:106
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:345
+#: functions.php:348
 msgid "Senja Store"
 msgstr ""
 
-#: functions.php:363
+#: functions.php:366
 msgid "Liquid Glass Card"
 msgstr ""
 
-#: functions.php:370
+#: functions.php:373
 msgid "Liquid Glass Outline"
 msgstr ""
 
-#: functions.php:390 sidebar.php:17
+#: functions.php:393 sidebar.php:17
 msgid "Sidebar"
 msgstr ""
 
-#: functions.php:392 functions.php:403 functions.php:414 functions.php:425
+#: functions.php:395 functions.php:406 functions.php:417 functions.php:428
 msgid "Add widgets here."
 msgstr ""
 
-#: functions.php:401
+#: functions.php:404
 msgid "Footer 1"
 msgstr ""
 
-#: functions.php:412
+#: functions.php:415
 msgid "Footer 2"
 msgstr ""
 
-#: functions.php:423
+#: functions.php:426
 msgid "Footer 3"
 msgstr ""
 
-#: functions.php:462
+#: functions.php:465
 msgid "Copied!"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: functions.php:463
+#: functions.php:466
 msgid "Link copied!"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: functions.php:465
+#: functions.php:468
 msgid "Selected SKU %s"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: functions.php:467
+#: functions.php:470
 msgid "Copied SKU %s to clipboard."
+msgstr ""
+
+#. translators: 1: current photo number, 2: total photo count.
+#: functions.php:472
+msgid "Showing photo %1$d of %2$d"
+msgstr ""
+
+#. translators: 1: current photo number, 2: total photo count.
+#: functions.php:473
+msgid "Close photo preview"
+msgstr ""
+
+#. translators: 1: current photo number, 2: total photo count.
+#: functions.php:474 inc/template-tags.php:344
+msgid "Previous photo"
+msgstr ""
+
+#: functions.php:475 inc/template-tags.php:347
+msgid "Next photo"
 msgstr ""
 
 #: header.php:22
@@ -331,11 +350,11 @@ msgctxt "submit button"
 msgid "Search"
 msgstr ""
 
-#: single.php:26
+#: single.php:33
 msgid "Previous:"
 msgstr ""
 
-#: single.php:27
+#: single.php:34
 msgid "Next:"
 msgstr ""
 
@@ -363,7 +382,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: inc/breadcrumbs.php:24
+#: inc/breadcrumbs.php:24 inc/woocommerce.php:781
 msgid "Home"
 msgstr ""
 
@@ -372,7 +391,7 @@ msgstr ""
 msgid "Search: %s"
 msgstr ""
 
-#: inc/breadcrumbs.php:113
+#: inc/breadcrumbs.php:113 inc/woocommerce.php:779
 msgid "Breadcrumb"
 msgstr ""
 
@@ -486,7 +505,7 @@ msgid "by %s"
 msgstr ""
 
 #. translators: %1$s: list of categories.
-#: inc/template-tags.php:71
+#: inc/template-tags.php:71 template-parts/content.php:58
 msgid ", "
 msgstr ""
 
@@ -496,7 +515,7 @@ msgid "Posted in %1$s"
 msgstr ""
 
 #. translators: %1$s: list of tags.
-#: inc/template-tags.php:76
+#: inc/template-tags.php:76 template-parts/content.php:59
 msgctxt "list item separator"
 msgid ", "
 msgstr ""
@@ -522,93 +541,435 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: inc/woocommerce.php:70 inc/woocommerce.php:94 inc/woocommerce.php:322 inc/woocommerce.php:341 inc/woocommerce.php:360 inc/woocommerce.php:367 inc/woocommerce.php:379
+#: inc/template-tags.php:304 inc/woocommerce.php:152
+msgid "Product photo gallery"
+msgstr ""
+
+#: inc/template-tags.php:307
+msgid "carousel"
+msgstr ""
+
+#: inc/template-tags.php:356
+msgid "Zoom photo"
+msgstr ""
+
+#: inc/template-tags.php:357
+msgid "Zoom"
+msgstr ""
+
+#: inc/template-tags.php:363
+msgid "Photo thumbnails"
+msgstr ""
+
+#. translators: %d: photo number.
+#: inc/template-tags.php:368
+msgid "Photo %d"
+msgstr ""
+
+#. translators: 1: photo index, 2: photo description.
+#: inc/template-tags.php:380
+msgid "View photo %1$d: %2$s"
+msgstr ""
+
+#: inc/woocommerce.php:128
+msgid "Product photo"
+msgstr ""
+
+#: inc/woocommerce.php:167 inc/woocommerce.php:860 template-parts/content.php:66
+msgid "Description"
+msgstr ""
+
+#: inc/woocommerce.php:171 inc/woocommerce.php:176 inc/woocommerce.php:863 template-parts/content.php:69 template-parts/content.php:115
+msgid "Details"
+msgstr ""
+
+#: inc/woocommerce.php:197
+msgid "Product Details"
+msgstr ""
+
+#: inc/woocommerce.php:202
+msgid "SKU"
+msgstr ""
+
+#: inc/woocommerce.php:207
+msgid "Availability"
+msgstr ""
+
+#: inc/woocommerce.php:212 inc/woocommerce.php:513 inc/woocommerce.php:576 inc/woocommerce.php:640 inc/woocommerce.php:697
+msgid "Category"
+msgstr ""
+
+#: inc/woocommerce.php:218 inc/woocommerce.php:643
+msgid "Weight"
+msgstr ""
+
+#: inc/woocommerce.php:224 inc/woocommerce.php:578 inc/woocommerce.php:642 inc/woocommerce.php:699
+msgid "Dimensions"
+msgstr ""
+
+#: inc/woocommerce.php:255 inc/woocommerce.php:279 inc/woocommerce.php:553 inc/woocommerce.php:617 inc/woocommerce.php:674 inc/woocommerce.php:681 inc/woocommerce.php:731
 msgid "In stock"
 msgstr ""
 
-#: inc/woocommerce.php:76 inc/woocommerce.php:386
+#: inc/woocommerce.php:261 inc/woocommerce.php:738
 msgid "Out of stock"
 msgstr ""
 
 #. translators: %d: remaining units in stock.
-#: inc/woocommerce.php:86
+#: inc/woocommerce.php:271
 msgid "Only %d left"
 msgstr ""
 
-#: inc/woocommerce.php:203
+#: inc/woocommerce.php:388
 msgid "Select product SKU variant"
 msgstr ""
 
-#: inc/woocommerce.php:256
+#: inc/woocommerce.php:441 inc/woocommerce.php:810
 msgid "Product SKU:"
 msgstr ""
 
-#: inc/woocommerce.php:265
+#: inc/woocommerce.php:450
 msgid "Quick switch product SKU variant"
 msgstr ""
 
-#: inc/woocommerce.php:291
+#: inc/woocommerce.php:476 inc/woocommerce.php:838
 msgid "Copy SKU"
 msgstr ""
 
-#: inc/woocommerce.php:298
+#: inc/woocommerce.php:483 inc/woocommerce.php:841
 msgid "Copy SKU Link"
 msgstr ""
 
-#: inc/woocommerce.php:316
+#: inc/woocommerce.php:504
 msgid "Amber Cedarwood Soy Candle"
 msgstr ""
 
-#: inc/woocommerce.php:319
+#: inc/woocommerce.php:505 inc/woocommerce.php:513
+msgid "Home & Living"
+msgstr ""
+
+#: inc/woocommerce.php:506
+msgid "Hand-poured natural soy wax in thick amber apothecary glass with a solid oak lid and warm cedarwood aroma."
+msgstr ""
+
+#: inc/woocommerce.php:508
+msgid "Crafted in small batches using clean-burning vegetable soy wax and cotton wicks, this candle fills living spaces with layered notes of warm amber resin, dry cedarwood, and subtle vanilla bean."
+msgstr ""
+
+#: inc/woocommerce.php:509
+msgid "Trim the cotton wick to 5 mm before each lighting and allow the melt pool to reach the jar edge on the first burn for an even, soot-free 45 to 70 hour burn time."
+msgstr ""
+
+#: inc/woocommerce.php:512 inc/woocommerce.php:575 inc/woocommerce.php:639 inc/woocommerce.php:696
+msgid "Brand"
+msgstr ""
+
+#: inc/woocommerce.php:514 inc/woocommerce.php:577 inc/woocommerce.php:641 inc/woocommerce.php:698
+msgid "Material"
+msgstr ""
+
+#: inc/woocommerce.php:514
+msgid "100% Soy Wax, Amber Glass, Solid Oak Lid"
+msgstr ""
+
+#: inc/woocommerce.php:515
+msgid "Burn Time"
+msgstr ""
+
+#: inc/woocommerce.php:515
+msgid "45–70 hours depending on size"
+msgstr ""
+
+#: inc/woocommerce.php:516 inc/woocommerce.php:580 inc/woocommerce.php:644 inc/woocommerce.php:701
+msgid "Return Policy"
+msgstr ""
+
+#: inc/woocommerce.php:522
+msgid "Amber Cedarwood Soy Candle — 200g Jar front view"
+msgstr ""
+
+#: inc/woocommerce.php:523
+msgid "200g Amber Jar (SNJ-CND-200)"
+msgstr ""
+
+#: inc/woocommerce.php:529
+msgid "Amber Cedarwood Soy Candle — 400g Double Wick edition"
+msgstr ""
+
+#: inc/woocommerce.php:530
+msgid "400g Double Wick (SNJ-CND-400)"
+msgstr ""
+
+#: inc/woocommerce.php:536
+msgid "Amber Cedarwood Soy Candle — solid oak lid and braided cotton wick detail"
+msgstr ""
+
+#: inc/woocommerce.php:537
+msgid "Solid Oak Lid & Cotton Wick Detail"
+msgstr ""
+
+#: inc/woocommerce.php:543
+msgid "Amber Cedarwood Soy Candle — gift box packaging"
+msgstr ""
+
+#: inc/woocommerce.php:544
+msgid "Recyclable Kraft Gift Packaging"
+msgstr ""
+
+#: inc/woocommerce.php:550
 msgid "200g Jar"
 msgstr ""
 
-#: inc/woocommerce.php:326
+#: inc/woocommerce.php:557
 msgid "400g Double Wick"
 msgstr ""
 
-#: inc/woocommerce.php:329
+#: inc/woocommerce.php:560
 msgid "Only 3 left"
 msgstr ""
 
-#: inc/woocommerce.php:335
+#: inc/woocommerce.php:567
 msgid "Woven Rattan Sunset Lamp"
 msgstr ""
 
-#: inc/woocommerce.php:338
+#: inc/woocommerce.php:568 inc/woocommerce.php:576
+msgid "Lighting"
+msgstr ""
+
+#: inc/woocommerce.php:569
+msgid "Hand-woven natural rattan shade engineered to diffuse soft 2700K golden-hour shadows across desks and bedside tables."
+msgstr ""
+
+#: inc/woocommerce.php:571
+msgid "Each shade is woven by hand from sustainably harvested Indonesian rattan cane over a powder-coated steel frame, projecting gentle geometric patterns onto surrounding walls."
+msgstr ""
+
+#: inc/woocommerce.php:572
+msgid "Compatible with standard E27 LED warm-white bulbs up to 12W and fitted with a braided linen power cord and inline rocker switch."
+msgstr ""
+
+#: inc/woocommerce.php:577
+msgid "Natural Rattan, Steel Frame, Linen Cord"
+msgstr ""
+
+#: inc/woocommerce.php:579
+msgid "Socket"
+msgstr ""
+
+#: inc/woocommerce.php:586
+msgid "Woven Rattan Sunset Lamp — Warm Natural finish"
+msgstr ""
+
+#: inc/woocommerce.php:587
+msgid "Warm Natural Finish (SNJ-LMP-NAT)"
+msgstr ""
+
+#: inc/woocommerce.php:593
+msgid "Woven Rattan Sunset Lamp — Smoked Amber finish"
+msgstr ""
+
+#: inc/woocommerce.php:594
+msgid "Smoked Amber Finish (SNJ-LMP-AMB)"
+msgstr ""
+
+#: inc/woocommerce.php:600
+msgid "Woven Rattan Sunset Lamp — hand-woven lattice detail"
+msgstr ""
+
+#: inc/woocommerce.php:601
+msgid "Hand-Woven Lattice Texture"
+msgstr ""
+
+#: inc/woocommerce.php:607
+msgid "Woven Rattan Sunset Lamp — lit bedside ambiance"
+msgstr ""
+
+#: inc/woocommerce.php:608
+msgid "Warm 2700K Ambient Glow"
+msgstr ""
+
+#: inc/woocommerce.php:614
 msgid "Warm Natural"
 msgstr ""
 
-#: inc/woocommerce.php:345
+#: inc/woocommerce.php:621
 msgid "Smoked Amber"
 msgstr ""
 
-#: inc/woocommerce.php:348
+#: inc/woocommerce.php:624
 msgid "Only 2 left"
 msgstr ""
 
-#: inc/woocommerce.php:354
+#: inc/woocommerce.php:631
 msgid "Matte Sand Ceramic Vase"
 msgstr ""
 
-#: inc/woocommerce.php:357
+#: inc/woocommerce.php:632 inc/woocommerce.php:640
+msgid "Decor"
+msgstr ""
+
+#: inc/woocommerce.php:633
+msgid "Wheel-thrown stoneware ceramic vase finished in tactile mineral glaze for dried botanicals or fresh stems."
+msgstr ""
+
+#: inc/woocommerce.php:635
+msgid "High-fired stoneware gives every vase a reassuring weighted base and waterproof glazed interior, while the exterior retains a raw mineral sand matte touch."
+msgstr ""
+
+#: inc/woocommerce.php:636
+msgid "Designed to pair effortlessly with pampas stems, eucalyptus branches, or stand alone as a sculptural centerpiece on shelving and dining tables."
+msgstr ""
+
+#: inc/woocommerce.php:641
+msgid "High-Fired Stoneware Ceramic"
+msgstr ""
+
+#: inc/woocommerce.php:650
+msgid "Matte Sand Ceramic Vase — Sand Matte glaze"
+msgstr ""
+
+#: inc/woocommerce.php:651
+msgid "Sand Matte Glaze (SNJ-VSE-SND)"
+msgstr ""
+
+#: inc/woocommerce.php:657
+msgid "Matte Sand Ceramic Vase — Deep Teal glaze"
+msgstr ""
+
+#: inc/woocommerce.php:658
+msgid "Deep Teal Glaze (SNJ-VSE-TEL)"
+msgstr ""
+
+#: inc/woocommerce.php:664
+msgid "Matte Sand Ceramic Vase — rim and stoneware texture close-up"
+msgstr ""
+
+#: inc/woocommerce.php:665
+msgid "Tactile Mineral Glaze Detail"
+msgstr ""
+
+#: inc/woocommerce.php:671
 msgid "Sand Matte"
 msgstr ""
 
-#: inc/woocommerce.php:364
+#: inc/woocommerce.php:678
 msgid "Deep Teal"
 msgstr ""
 
-#: inc/woocommerce.php:373
+#: inc/woocommerce.php:688
 msgid "Organic Linen Market Tote"
 msgstr ""
 
-#: inc/woocommerce.php:376
+#: inc/woocommerce.php:689 inc/woocommerce.php:697
+msgid "Fashion"
+msgstr ""
+
+#: inc/woocommerce.php:690
+msgid "Heavyweight 320 gsm European flax linen carryall with reinforced wide shoulder straps and interior zip pocket."
+msgstr ""
+
+#: inc/woocommerce.php:692
+msgid "Built for farmers markets, daily commutes, and weekend errands, our heavyweight organic linen softens with every wash while holding a clean structured drape."
+msgstr ""
+
+#: inc/woocommerce.php:693
+msgid "Fits a 14-inch laptop, water bottle, and notebooks comfortably with double-stitched seams and a discreet brass snap closure."
+msgstr ""
+
+#: inc/woocommerce.php:698
+msgid "320 gsm Organic Flax Linen, Brass Snap"
+msgstr ""
+
+#: inc/woocommerce.php:700
+msgid "Care"
+msgstr ""
+
+#: inc/woocommerce.php:700
+msgid "Cold gentle wash, line dry in shade"
+msgstr ""
+
+#: inc/woocommerce.php:707
+msgid "Organic Linen Market Tote — Oatmeal colorway"
+msgstr ""
+
+#: inc/woocommerce.php:708
+msgid "Oatmeal Linen (SNJ-TOT-OAT)"
+msgstr ""
+
+#: inc/woocommerce.php:714
+msgid "Organic Linen Market Tote — Forest Moss colorway"
+msgstr ""
+
+#: inc/woocommerce.php:715
+msgid "Forest Moss Linen (SNJ-TOT-MOS)"
+msgstr ""
+
+#: inc/woocommerce.php:721
+msgid "Organic Linen Market Tote — interior pocket and stitching detail"
+msgstr ""
+
+#: inc/woocommerce.php:722
+msgid "Reinforced Seams & Interior Pocket"
+msgstr ""
+
+#: inc/woocommerce.php:728
 msgid "Oatmeal"
 msgstr ""
 
-#: inc/woocommerce.php:383
+#: inc/woocommerce.php:735
 msgid "Forest Moss"
+msgstr ""
+
+#: inc/woocommerce.php:782
+msgid "Products"
+msgstr ""
+
+#: inc/woocommerce.php:850
+msgid "Back to Storefront"
+msgstr ""
+
+#: inc/woocommerce.php:853
+msgid "Activate WooCommerce to enable live shopping cart, checkout, and verified customer reviews on this layout."
+msgstr ""
+
+#: inc/woocommerce.php:858
+msgid "Product information sections"
+msgstr ""
+
+#: inc/woocommerce.php:866
+msgid "Reviews"
+msgstr ""
+
+#: inc/woocommerce.php:871
+msgid "Product Description"
+msgstr ""
+
+#: inc/woocommerce.php:878
+msgid "Product Details & Specifications"
+msgstr ""
+
+#: inc/woocommerce.php:882
+msgid "Active SKU"
+msgstr ""
+
+#: inc/woocommerce.php:896
+msgid "Customer Reviews"
+msgstr ""
+
+#: inc/woocommerce.php:897
+msgid "No customer reviews yet in standalone preview mode. Activate WooCommerce to collect verified buyer ratings and reviews directly in this tab."
+msgstr ""
+
+#: inc/woocommerce.php:902
+msgid "More products"
+msgstr ""
+
+#: inc/woocommerce.php:904
+msgid "More Products"
+msgstr ""
+
+#: inc/woocommerce.php:905
+msgid "View all"
 msgstr ""
 
 #: template-parts/category-pills.php:42
@@ -643,21 +1004,80 @@ msgstr ""
 msgid "It seems we cannot find what you are looking for. Perhaps searching can help."
 msgstr ""
 
-#: template-parts/content-page.php:27 template-parts/content.php:60
+#: template-parts/content-page.php:27 template-parts/content.php:103 template-parts/content.php:210
 msgid "Pages:"
 msgstr ""
 
+#: template-parts/content.php:64
+msgid "Post sections"
+msgstr ""
+
+#. translators: %d: number of reviews or comments.
+#: template-parts/content.php:76
+msgid "Reviews (%d)"
+msgstr ""
+
 #. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/content.php:48
+#: template-parts/content.php:91 template-parts/content.php:198
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr ""
 
+#: template-parts/content.php:119
+msgid "Title"
+msgstr ""
+
+#: template-parts/content.php:123
+msgid "Published"
+msgstr ""
+
+#: template-parts/content.php:127
+msgid "Updated"
+msgstr ""
+
+#: template-parts/content.php:132
+msgid "Author"
+msgstr ""
+
+#: template-parts/content.php:138
+msgid "Categories"
+msgstr ""
+
+#: template-parts/content.php:144
+msgid "Tags"
+msgstr ""
+
+#: template-parts/content.php:149
+msgid "Gallery Photos"
+msgstr ""
+
+#. translators: %d: photo count.
+#: template-parts/content.php:155
+msgid "%d photo"
+msgid_plural "%d photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/content.php:163
+msgid "Reading Time"
+msgstr ""
+
+#. translators: %d: reading time in minutes.
+#: template-parts/content.php:169
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/content.php:185
+msgid "Reviews and comments are currently closed for this entry."
+msgstr ""
+
 #. translators: %s: post title.
-#: template-parts/content.php:69
+#: template-parts/content.php:219
 msgid "Read more"
 msgstr ""
 
 #. translators: %s: post title.
-#: template-parts/content.php:72
+#: template-parts/content.php:222
 msgid "about %s"
 msgstr ""

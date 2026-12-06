@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.3.0' );
+define( 'SENJA_STORE_VERSION', '1.4.0' );
 
 /**
  * Get a theme option with a default value.
@@ -117,21 +117,21 @@ function senja_store_get_glass_presets() {
 			'glow2' => '#FB923C',
 			'base'  => array( '#ffe4e6', '#fffbfb', '#ffedd5' ),
 		),
-		'lavender' => array(
-			'label' => __( 'Twilight Glass (Violet & Indigo)', 'senja-store' ),
-			'tint'  => '#F8F7FF',
-			'glow1' => '#7C3AED',
-			'glow2' => '#6366F1',
-			'base'  => array( '#ede9fe', '#faf9ff', '#e0e7ff' ),
+		'terracotta' => array(
+			'label' => __( 'Terracotta Clay (Sienna & Ochre)', 'senja-store' ),
+			'tint'  => '#FFFBF5',
+			'glow1' => '#9A3412',
+			'glow2' => '#D97706',
+			'base'  => array( '#fef3c7', '#fffbf7', '#ffedd5' ),
 		),
-		'emerald'  => array(
+		'emerald'    => array(
 			'label' => __( 'Forest Dew (Emerald & Mint)', 'senja-store' ),
 			'tint'  => '#F0FDF4',
 			'glow1' => '#059669',
 			'glow2' => '#14B8A6',
 			'base'  => array( '#d1fae5', '#f7fdf9', '#ccfbf1' ),
 		),
-		'custom'   => array(
+		'custom'     => array(
 			'label' => __( 'Custom Liquid Glass', 'senja-store' ),
 			'tint'  => '#FFFFFF',
 			'glow1' => '#0F766E',
@@ -148,7 +148,10 @@ function senja_store_get_glass_presets() {
  * @return string
  */
 function senja_store_sanitize_glass_preset( $preset ) {
-	$preset  = sanitize_key( (string) $preset );
+	$preset = sanitize_key( (string) $preset );
+	if ( 'lavender' === $preset ) {
+		$preset = 'terracotta';
+	}
 	$presets = senja_store_get_glass_presets();
 	return isset( $presets[ $preset ] ) ? $preset : 'senja';
 }
@@ -459,12 +462,17 @@ function senja_store_scripts() {
 		)
 	);
 	$sku_i18n = array(
-		'copied'     => __( 'Copied!', 'senja-store' ),
-		'linkCopied' => __( 'Link copied!', 'senja-store' ),
+		'copied'        => __( 'Copied!', 'senja-store' ),
+		'linkCopied'    => __( 'Link copied!', 'senja-store' ),
 		/* translators: %s: product SKU code. */
-		'skuActive'  => __( 'Selected SKU %s', 'senja-store' ),
+		'skuActive'     => __( 'Selected SKU %s', 'senja-store' ),
 		/* translators: %s: product SKU code. */
-		'skuCopied'  => __( 'Copied SKU %s to clipboard.', 'senja-store' ),
+		'skuCopied'     => __( 'Copied SKU %s to clipboard.', 'senja-store' ),
+		/* translators: 1: current photo number, 2: total photo count. */
+		'slideStatus'   => __( 'Showing photo %1$d of %2$d', 'senja-store' ),
+		'closeLightbox' => __( 'Close photo preview', 'senja-store' ),
+		'prevPhoto'     => __( 'Previous photo', 'senja-store' ),
+		'nextPhoto'     => __( 'Next photo', 'senja-store' ),
 	);
 	wp_add_inline_script(
 		'senja-store-script',
@@ -476,6 +484,18 @@ function senja_store_scripts() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'senja_store_scripts' );
+
+/**
+ * Register public read-only query var for standalone showcase product detail view.
+ *
+ * @param array $vars Existing query vars.
+ * @return array
+ */
+function senja_store_register_query_vars( $vars ) {
+	$vars[] = 'senja_product';
+	return $vars;
+}
+add_filter( 'query_vars', 'senja_store_register_query_vars' );
 
 /**
  * Output the primary colour and Liquid Glass tokens as inline CSS.
