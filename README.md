@@ -23,16 +23,16 @@
 
 ## Theme Description
 
-**Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme styled with crisp **flat `0px` sharp square geometry** and luminous **bright white → purple (`3%` opacity) Liquid Glass** surfaces (`rgba(109, 40, 217, 0.03)`). Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, interactive Product SKU controls, Shopee-style single-page photo slideshows, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
+**Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with **FlashSEO-inspired crystal-clear Liquid Glass** (`#EDF0F5` cool canvas with 4-quadrant pastel ambient refraction, translucent white glass cards, crisp `4px`–`5px` rectangular geometry, and electric Azure Blue `#0066DC` accents). Built for both WooCommerce shops and editorial blogs, it pairs a dynamic multi-slide **New Collection** hero slideshow, compact mobile-first header, interactive Product SKU controls, Shopee-style single-page photo slideshows, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
 
 ## What’s Included in v1.2.3
 
-### Flat Square Bright White → 3% Purple Liquid Glass Aesthetic
-- **Strict `0px` Architectural Geometry:** Zero rounded pill corners or puffy drop shadows — every card, button, input, SKU chip, stock tag, photo stage, thumbnail, and lightbox uses crisp sharp corners with `1px` architectural hairlines and subtle top specular highlights.
-- **Bright White to 3% Purple Opacity Wash:** Luminous `#FFFFFF` canvas gliding into `rgba(109, 40, 217, 0.03)` (`#FAF8FF`) with WCAG AAA plum-violet accents (`#5B21B6` / `#4C1D95`) and `#18181B` primary ink.
+### FlashSEO Crystal Liquid Glass & Dynamic New Collection Slideshow
+- **Crystal Liquid Glass Palette:** Cool `#EDF0F5` canvas with smooth 4-quadrant ambient light refraction (sky blue, soft rose, fresh mint, cyan), translucent white frosted panels, crisp `4px`–`5px` architectural rectangles, `#0F172A` / `#334155` high-contrast slate typography, electric Azure Blue (`#0066DC` / `#0056CC`) top-sheen CTAs, and deep azure-navy signature promo panels.
+- **Dynamic New Collection Hero Slideshow:** Automatically builds an interactive multi-slide showcase from featured/latest WooCommerce products (or standalone showcase items) with clickable numbered slide tabs (`01`–`04`), Prev/Next controls, Pause/Play button, touch swipe, keyboard arrow support, autoplay interval Customizer control (`0–12s`), and `prefers-reduced-motion` safety.
 
 ### Single Product & Single Post Shopee-Style Slideshow + Tabs
-- **Direct Single Page Navigation:** Clicking any product name, photo, or post card on the homepage opens a dedicated Single Page view (works seamlessly on WooCommerce single products, standalone showcase products via `?senja_product=...`, and single WordPress posts).
+- **Direct Single Page Navigation:** Clicking any product name, photo, hero slide CTA, or post card on the homepage opens a dedicated Single Page view (works seamlessly on WooCommerce single products, standalone showcase products via `?senja_product=...`, and single WordPress posts).
 - **Shopee-Style Photo Slideshow:** Full-width `4:3` image stage with Prev/Next navigation buttons, `1 / N` photo counter badge, horizontal thumbnail strip, touch swipe, keyboard arrow navigation, accessible Zoom lightbox, and automatic SKU-variant photo sync.
 - **Structured Description / Details / Reviews Tabs:** Progressive-enhancement ARIA tabs (`Description`, `Details` hairline specification table with live SKU, and `Reviews` integrated with WooCommerce reviews or native WordPress comments).
 
@@ -43,15 +43,15 @@
 
 ### Liquid Glass & Customizer Controls
 Customize the entire storefront palette live under **Appearance → Customize → Home Sections → Colours & Liquid Glass**:
-- **6 Curated Flat Liquid Glass Presets (Bright White → 3% Tint):**
-  - **Bright Violet Mist** (White `#FFFFFF` → Purple `#6D28D9` at `3%` opacity — default)
-  - **Ocean Mist** (White `#FFFFFF` → Cobalt `#0284C7` at `3%` opacity)
-  - **Blossom Glass** (White `#FFFFFF` → Rose `#BE185D` at `3%` opacity)
-  - **Warm Sand** (White `#FFFFFF` → Amber `#B45309` at `3%` opacity)
-  - **Forest Dew** (White `#FFFFFF` → Teal `#0F766E` at `3%` opacity)
+- **6 Curated Crystal Liquid Glass Presets:**
+  - **Flash Crystal Glass** (iOS Blue `#007AFF` + Rose + Mint + Cyan ambient refraction over `#EDF0F5` — default)
+  - **Arctic Sky Glass** (Cobalt `#0284C7` & Sky Cyan)
+  - **Blossom Crystal Glass** (Rose `#EC4899` & Sky Blue)
+  - **Warm Horizon Glass** (Amber `#F59E0B` & Soft Rose)
+  - **Mint Breeze Glass** (Emerald `#10B981` & Sky Cyan)
   - **Custom Liquid Glass** (full colour control)
 - **Fine-Grained Glass Tuning:** Frosted surface tint colour, ambient tint 1 & 2 colours, surface opacity slider (`45%–95%`), and sticky header backdrop blur slider (`0–28px`).
-- **Brand & Storefront Controls:** Primary accent colour (with auto-derived darker hover shade), top announcement bar text, editable Hero copy/CTA, and individual visibility toggles for Categories, Featured Products, Interactive Product SKUs, Promo Cards, Trust Bar, and Latest Posts.
+- **Hero Slideshow & Brand Controls:** Enable/disable the dynamic New Collection slideshow, set autoplay interval (`0–12s`), customize primary accent colour (with auto-derived darker hover shade), announcement bar text, editable Hero copy/CTA, and section visibility toggles.
 
 ### Mobile-First Compact Navigation & Accessibility
 - **Single-Row Sticky Mobile Header:** Compact bar featuring brand logo + icon triggers for Search dropdown, Account, Cart (with live AJAX count badge), and Menu toggle.

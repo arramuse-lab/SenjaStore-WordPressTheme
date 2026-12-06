@@ -30,40 +30,116 @@ get_header();
 
 			<?php if ( ! $senja_is_paged && $senja_hero_show ) : ?>
 				<?php
-				$senja_hero_title = senja_store_get_option( 'senja_hero_title', '' );
-				if ( '' === $senja_hero_title ) {
-					$senja_hero_title = __( 'Everyday essentials, beautifully made', 'senja-store' );
-				}
-				$senja_hero_subtitle = senja_store_get_option( 'senja_hero_subtitle', '' );
-				if ( '' === $senja_hero_subtitle ) {
-					$senja_hero_subtitle = __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' );
-				}
-				$senja_hero_button_text = senja_store_get_option( 'senja_hero_button_text', '' );
-				if ( '' === $senja_hero_button_text ) {
-					$senja_hero_button_text = __( 'Shop Now', 'senja-store' );
-				}
-				$senja_hero_button_url = senja_store_get_option( 'senja_hero_button_url', '' );
-				if ( '' === $senja_hero_button_url ) {
-					$senja_hero_button_url = $senja_fallback_shop;
-				}
+				$senja_hero_slides   = senja_store_get_hero_slides( $senja_fallback_shop );
+				$senja_hero_count    = count( $senja_hero_slides );
+				$senja_hero_autoplay = senja_store_sanitize_hero_autoplay( senja_store_get_option( 'senja_hero_autoplay', 5 ) ) * 1000;
 				?>
-				<section class="senja-hero" aria-label="<?php esc_attr_e( 'Featured', 'senja-store' ); ?>">
-					<div class="senja-hero-inner">
-						<div>
-							<p class="senja-hero-eyebrow"><?php esc_html_e( 'New collection', 'senja-store' ); ?></p>
-							<h1 class="senja-hero-title"><?php echo esc_html( $senja_hero_title ); ?></h1>
-							<p><?php echo esc_html( $senja_hero_subtitle ); ?></p>
-							<div class="senja-hero-actions">
-								<a class="senja-btn senja-btn--amber" href="<?php echo esc_url( $senja_hero_button_url ); ?>"><?php echo esc_html( $senja_hero_button_text ); ?></a>
-								<?php if ( $senja_show_products ) : ?>
-									<a class="senja-btn senja-btn--outline" href="#senja-featured-products"><?php esc_html_e( 'Browse Categories', 'senja-store' ); ?></a>
+				<section
+					class="senja-hero<?php echo $senja_hero_count > 1 ? ' senja-hero--carousel' : ''; ?>"
+					aria-label="<?php esc_attr_e( 'New Collection Showcase', 'senja-store' ); ?>"
+					<?php if ( $senja_hero_count > 1 ) : ?>
+						aria-roledescription="carousel"
+						data-senja-hero-slider
+						data-autoplay="<?php echo esc_attr( (string) $senja_hero_autoplay ); ?>"
+					<?php endif; ?>
+				>
+					<div class="senja-hero-slides" data-senja-hero-track>
+						<?php foreach ( $senja_hero_slides as $senja_s_idx => $senja_slide ) : ?>
+							<?php $senja_is_first_slide = ( 0 === $senja_s_idx ); ?>
+							<div
+								class="senja-hero-slide<?php echo $senja_is_first_slide ? ' is-active' : ''; ?>"
+								data-senja-hero-slide="<?php echo esc_attr( (string) $senja_s_idx ); ?>"
+								data-slide-title="<?php echo esc_attr( $senja_slide['title'] ); ?>"
+								<?php if ( ! $senja_is_first_slide ) : ?>
+									hidden
+								<?php endif; ?>
+							>
+								<div class="senja-hero-inner">
+									<div class="senja-hero-copy">
+										<div class="senja-hero-top-meta">
+											<span class="senja-hero-eyebrow"><?php echo esc_html( $senja_slide['badge'] ); ?></span>
+											<?php if ( $senja_hero_count > 1 ) : ?>
+												<span class="senja-hero-counter" aria-hidden="true">
+													<?php echo esc_html( sprintf( '%02d / %02d', $senja_s_idx + 1, $senja_hero_count ) ); ?>
+												</span>
+											<?php endif; ?>
+										</div>
+										<?php if ( $senja_is_first_slide ) : ?>
+											<h1 class="senja-hero-title"><?php echo esc_html( $senja_slide['title'] ); ?></h1>
+										<?php else : ?>
+											<p class="senja-hero-title"><?php echo esc_html( $senja_slide['title'] ); ?></p>
+										<?php endif; ?>
+										<p class="senja-hero-desc"><?php echo esc_html( $senja_slide['subtitle'] ); ?></p>
+										<?php if ( '' !== $senja_slide['price'] || '' !== $senja_slide['sku'] ) : ?>
+											<div class="senja-hero-meta-bar">
+												<?php if ( '' !== $senja_slide['price'] ) : ?>
+													<span class="senja-hero-price"><?php echo esc_html( $senja_slide['price'] ); ?></span>
+												<?php endif; ?>
+												<?php if ( '' !== $senja_slide['sku'] ) : ?>
+													<code class="senja-sku-code"><?php echo esc_html( $senja_slide['sku'] ); ?></code>
+												<?php endif; ?>
+											</div>
+										<?php endif; ?>
+										<div class="senja-hero-actions">
+											<a class="senja-btn" href="<?php echo esc_url( $senja_slide['btn_url'] ); ?>"><?php echo esc_html( $senja_slide['btn_text'] ); ?></a>
+											<?php if ( $senja_show_products ) : ?>
+												<a class="senja-btn senja-btn--outline" href="#senja-featured-products"><?php esc_html_e( 'Browse Collection', 'senja-store' ); ?></a>
+											<?php endif; ?>
+										</div>
+									</div>
+									<div class="senja-hero-visual">
+										<?php if ( '' !== $senja_slide['image_url'] ) : ?>
+											<img
+												src="<?php echo esc_url( $senja_slide['image_url'] ); ?>"
+												alt="<?php echo esc_attr( $senja_slide['image_alt'] ); ?>"
+												width="800"
+												height="600"
+												loading="<?php echo $senja_is_first_slide ? 'eager' : 'lazy'; ?>"
+												decoding="async"
+												<?php echo $senja_is_first_slide ? 'fetchpriority="high"' : ''; ?>
+											>
+										<?php else : ?>
+											<?php senja_store_placeholder_picture( $senja_slide['image_alt'], $senja_is_first_slide ); ?>
+										<?php endif; ?>
+									</div>
+								</div>
+							</div>
+						<?php endforeach; ?>
+					</div>
+
+					<?php if ( $senja_hero_count > 1 ) : ?>
+						<div class="senja-hero-controls">
+							<div class="senja-hero-dots" role="tablist" aria-label="<?php esc_attr_e( 'New Collection slides', 'senja-store' ); ?>">
+								<?php foreach ( $senja_hero_slides as $senja_d_idx => $senja_d_slide ) : ?>
+									<?php $senja_is_d_first = ( 0 === $senja_d_idx ); ?>
+									<button
+										type="button"
+										role="tab"
+										class="senja-hero-dot<?php echo $senja_is_d_first ? ' is-active' : ''; ?>"
+										data-senja-hero-to="<?php echo esc_attr( (string) $senja_d_idx ); ?>"
+										aria-selected="<?php echo $senja_is_d_first ? 'true' : 'false'; ?>"
+									>
+										<span class="senja-hero-dot-num"><?php echo esc_html( sprintf( '%02d', $senja_d_idx + 1 ) ); ?></span>
+										<span class="senja-hero-dot-label"><?php echo esc_html( $senja_d_slide['tab_label'] ); ?></span>
+									</button>
+								<?php endforeach; ?>
+							</div>
+							<div class="senja-hero-nav-group">
+								<button type="button" class="senja-hero-nav" data-senja-hero-prev aria-label="<?php esc_attr_e( 'Previous slide', 'senja-store' ); ?>">
+									<span aria-hidden="true">&lsaquo;</span>
+								</button>
+								<button type="button" class="senja-hero-nav" data-senja-hero-next aria-label="<?php esc_attr_e( 'Next slide', 'senja-store' ); ?>">
+									<span aria-hidden="true">&rsaquo;</span>
+								</button>
+								<?php if ( $senja_hero_autoplay > 0 ) : ?>
+									<button type="button" class="senja-hero-pause" data-senja-hero-pause aria-pressed="false">
+										<?php esc_html_e( 'Pause', 'senja-store' ); ?>
+									</button>
 								<?php endif; ?>
 							</div>
 						</div>
-						<div class="senja-hero-visual">
-							<?php senja_store_placeholder_picture( __( 'Featured products', 'senja-store' ), true ); ?>
-						</div>
-					</div>
+						<span class="screen-reader-text" aria-live="polite" data-senja-hero-status></span>
+					<?php endif; ?>
 				</section>
 			<?php endif; ?>
 

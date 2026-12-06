@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Senja Store 1.2.3\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/SenjaStore-WordPressTheme/issues\n"
-"POT-Creation-Date: 2026-12-06 18:59+0000\n"
+"POT-Creation-Date: 2026-12-06 19:24+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -44,266 +44,287 @@ msgstr ""
 msgid "Developer by :"
 msgstr ""
 
-#: footer.php:46 functions.php:302 functions.php:334
+#: footer.php:46 functions.php:326 functions.php:358
 msgid "Footer Menu"
 msgstr ""
 
-#: front-page.php:35 functions.php:285 patterns/hero.php:17
-msgid "Everyday essentials, beautifully made"
+#: front-page.php:39
+msgid "New Collection Showcase"
 msgstr ""
 
-#: front-page.php:39 functions.php:286 patterns/hero.php:20
-msgid "Shop quality products for your home, style and daily life — with fast delivery and easy returns."
+#: front-page.php:86
+msgid "Browse Collection"
 msgstr ""
 
-#: front-page.php:43 functions.php:287 patterns/hero.php:25
-msgid "Shop Now"
+#: front-page.php:112
+msgid "New Collection slides"
 msgstr ""
 
-#: front-page.php:50 template-parts/content.php:23
-msgid "Featured"
+#: front-page.php:128
+msgid "Previous slide"
 msgstr ""
 
-#: front-page.php:53
-msgid "New collection"
+#: front-page.php:131
+msgid "Next slide"
 msgstr ""
 
-#: front-page.php:59
-msgid "Browse Categories"
+#. translators: 1: slide number, 2: total slides, 3: slide title.
+#: front-page.php:136 functions.php:499
+msgid "Pause"
 msgstr ""
 
-#: front-page.php:64 front-page.php:71
+#: front-page.php:147
 msgid "Featured products"
 msgstr ""
 
-#: front-page.php:73
+#: front-page.php:149
 msgid "Featured Products"
 msgstr ""
 
-#: front-page.php:75
+#: front-page.php:151
 msgid "View all products"
 msgstr ""
 
-#: front-page.php:113 inc/woocommerce.php:371
+#: front-page.php:189 inc/woocommerce.php:371
 msgid "SKU:"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: front-page.php:120 inc/woocommerce.php:378
+#: front-page.php:196 inc/woocommerce.php:378
 msgid "Copy SKU %s"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: front-page.php:122 inc/woocommerce.php:380
+#: front-page.php:198 inc/woocommerce.php:380
 msgid "Copy"
 msgstr ""
 
 #. translators: %s: product name.
-#: front-page.php:128 inc/woocommerce.php:818
+#: front-page.php:204 inc/woocommerce.php:818
 msgid "Select variant for %s"
 msgstr ""
 
-#: front-page.php:149 inc/woocommerce.php:928
+#: front-page.php:225 inc/template-tags.php:481 inc/template-tags.php:514 inc/woocommerce.php:928
 msgid "View Product"
 msgstr ""
 
-#: front-page.php:154
+#: front-page.php:230
 msgid "Install WooCommerce to show real products here."
 msgstr ""
 
-#: front-page.php:160 front-page.php:161
+#: front-page.php:236 front-page.php:237
 msgid "Promotions"
 msgstr ""
 
-#: front-page.php:164 patterns/promo.php:21
+#: front-page.php:240 patterns/promo.php:21
 msgid "Made for everyday living"
 msgstr ""
 
-#: front-page.php:165 patterns/promo.php:24
+#: front-page.php:241 patterns/promo.php:24
 msgid "Thoughtful designs, honest materials and prices that make sense."
 msgstr ""
 
-#: front-page.php:166
+#: front-page.php:242
 msgid "Explore the collection"
 msgstr ""
 
-#: front-page.php:169 patterns/promo.php:31
+#: front-page.php:245 patterns/promo.php:31
 msgid "New this season"
 msgstr ""
 
-#: front-page.php:170 patterns/promo.php:34
+#: front-page.php:246 patterns/promo.php:34
 msgid "Fresh arrivals, updated weekly."
 msgstr ""
 
-#: front-page.php:171
+#: front-page.php:247
 msgid "See what is new"
 msgstr ""
 
-#: front-page.php:178 front-page.php:179
+#: front-page.php:254 front-page.php:255
 msgid "Why shop with us"
 msgstr ""
 
-#: front-page.php:183 patterns/trust-bar.php:21
+#: front-page.php:259 patterns/trust-bar.php:21
 msgid "Fast Delivery"
 msgstr ""
 
-#: front-page.php:184 functions.php:288 header.php:27 patterns/trust-bar.php:24
+#: front-page.php:260 functions.php:312 header.php:27 patterns/trust-bar.php:24
 msgid "Free shipping on orders over $50"
 msgstr ""
 
-#: front-page.php:188 patterns/trust-bar.php:31
+#: front-page.php:264 patterns/trust-bar.php:31
 msgid "Secure Payments"
 msgstr ""
 
-#: front-page.php:189 patterns/trust-bar.php:34
+#: front-page.php:265 patterns/trust-bar.php:34
 msgid "Encrypted checkout you can trust"
 msgstr ""
 
-#: front-page.php:193 patterns/trust-bar.php:41
+#: front-page.php:269 patterns/trust-bar.php:41
 msgid "Easy Returns"
 msgstr ""
 
-#: front-page.php:194 inc/woocommerce.php:516 inc/woocommerce.php:580 inc/woocommerce.php:644 inc/woocommerce.php:701 patterns/trust-bar.php:44
+#: front-page.php:270 inc/woocommerce.php:516 inc/woocommerce.php:580 inc/woocommerce.php:644 inc/woocommerce.php:701 patterns/trust-bar.php:44
 msgid "30-day hassle-free returns"
 msgstr ""
 
-#: front-page.php:198 patterns/trust-bar.php:51
+#: front-page.php:274 patterns/trust-bar.php:51
 msgid "Helpful Support"
 msgstr ""
 
-#: front-page.php:199 patterns/trust-bar.php:54
+#: front-page.php:275 patterns/trust-bar.php:54
 msgid "We are here to help, every day"
 msgstr ""
 
-#: front-page.php:206 front-page.php:225
+#: front-page.php:282 front-page.php:301
 msgid "Latest posts"
 msgstr ""
 
-#: front-page.php:208 front-page.php:227
+#: front-page.php:284 front-page.php:303
 msgid "Latest Posts"
 msgstr ""
 
-#: front-page.php:221 front-page.php:262
+#: front-page.php:297 front-page.php:338
 msgid "No posts yet. Publish your first post to see it here."
 msgstr ""
 
-#: front-page.php:234
+#: front-page.php:310
 msgid "View all posts"
 msgstr ""
 
-#: functions.php:100
-msgid "Bright Violet Mist (White to 3% Purple)"
-msgstr ""
-
-#: functions.php:107
-msgid "Ocean Mist (White to 3% Cobalt)"
-msgstr ""
-
-#: functions.php:114
-msgid "Blossom Glass (White to 3% Rose)"
+#: functions.php:112
+msgid "Flash Crystal Glass (iOS Blue & Pastel Refraction)"
 msgstr ""
 
 #: functions.php:121
-msgid "Warm Stone (White to 3% Amber)"
+msgid "Arctic Sky Glass (Blue & Cyan)"
 msgstr ""
 
-#: functions.php:128
-msgid "Mineral Mint (White to 3% Teal)"
+#: functions.php:130
+msgid "Blossom Crystal Glass (Rose & Sky)"
 msgstr ""
 
-#: functions.php:135
+#: functions.php:139
+msgid "Warm Horizon Glass (Amber & Rose)"
+msgstr ""
+
+#: functions.php:148
+msgid "Mint Breeze Glass (Emerald & Sky)"
+msgstr ""
+
+#: functions.php:157
 msgid "Custom Liquid Glass"
 msgstr ""
 
-#: functions.php:274
+#: functions.php:298
 msgctxt "Theme starter content"
 msgid "About"
 msgstr ""
 
-#: functions.php:275
+#: functions.php:299
 msgid "Senja Store curates warm, functional objects designed for everyday living."
 msgstr ""
 
-#: functions.php:279
+#: functions.php:303
 msgctxt "Theme starter content"
 msgid "Contact"
 msgstr ""
 
-#: functions.php:280
+#: functions.php:304
 msgid "Have a question about an order or product? Reach out and our team will be glad to help."
 msgstr ""
 
-#: functions.php:293 functions.php:333 header.php:106
+#: functions.php:309 inc/template-tags.php:408 patterns/hero.php:17
+msgid "Everyday essentials, beautifully made"
+msgstr ""
+
+#: functions.php:310 inc/template-tags.php:411 patterns/hero.php:20
+msgid "Shop quality products for your home, style and daily life — with fast delivery and easy returns."
+msgstr ""
+
+#: functions.php:311 inc/template-tags.php:414 patterns/hero.php:25
+msgid "Shop Now"
+msgstr ""
+
+#: functions.php:317 functions.php:357 header.php:106
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:348
+#: functions.php:372
 msgid "Senja Store"
 msgstr ""
 
-#: functions.php:366
+#: functions.php:390
 msgid "Liquid Glass Card"
 msgstr ""
 
-#: functions.php:373
+#: functions.php:397
 msgid "Liquid Glass Outline"
 msgstr ""
 
-#: functions.php:393 sidebar.php:17
+#: functions.php:417 sidebar.php:17
 msgid "Sidebar"
 msgstr ""
 
-#: functions.php:395 functions.php:406 functions.php:417 functions.php:428
+#: functions.php:419 functions.php:430 functions.php:441 functions.php:452
 msgid "Add widgets here."
 msgstr ""
 
-#: functions.php:404
+#: functions.php:428
 msgid "Footer 1"
 msgstr ""
 
-#: functions.php:415
+#: functions.php:439
 msgid "Footer 2"
 msgstr ""
 
-#: functions.php:426
+#: functions.php:450
 msgid "Footer 3"
 msgstr ""
 
-#: functions.php:465
+#: functions.php:489
 msgid "Copied!"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: functions.php:466
+#: functions.php:490
 msgid "Link copied!"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: functions.php:468
+#: functions.php:492
 msgid "Selected SKU %s"
 msgstr ""
 
 #. translators: %s: product SKU code.
-#: functions.php:470
+#: functions.php:494
 msgid "Copied SKU %s to clipboard."
 msgstr ""
 
 #. translators: 1: current photo number, 2: total photo count.
-#: functions.php:472
+#: functions.php:496
 msgid "Showing photo %1$d of %2$d"
 msgstr ""
 
-#. translators: 1: current photo number, 2: total photo count.
-#: functions.php:473
+#. translators: 1: slide number, 2: total slides, 3: slide title.
+#: functions.php:498
+msgid "Slide %1$d of %2$d: %3$s"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides, 3: slide title.
+#: functions.php:500
+msgid "Play"
+msgstr ""
+
+#: functions.php:501
 msgid "Close photo preview"
 msgstr ""
 
-#. translators: 1: current photo number, 2: total photo count.
-#: functions.php:474 inc/template-tags.php:344
+#: functions.php:502 inc/template-tags.php:344
 msgid "Previous photo"
 msgstr ""
 
-#: functions.php:475 inc/template-tags.php:347
+#: functions.php:503 inc/template-tags.php:347
 msgid "Next photo"
 msgstr ""
 
@@ -408,90 +429,102 @@ msgid "Show hero section"
 msgstr ""
 
 #: inc/customizer.php:62
+msgid "Enable dynamic New Collection slideshow"
+msgstr ""
+
+#: inc/customizer.php:63
+msgid "Automatically builds interactive hero slides from featured/latest products or showcase items."
+msgstr ""
+
+#: inc/customizer.php:78
+msgid "Slideshow autoplay interval (seconds, 0 = manual)"
+msgstr ""
+
+#: inc/customizer.php:98
 msgid "Hero title"
 msgstr ""
 
-#: inc/customizer.php:77
+#: inc/customizer.php:113
 msgid "Hero subtitle"
 msgstr ""
 
-#: inc/customizer.php:92
+#: inc/customizer.php:128
 msgid "Hero button text"
 msgstr ""
 
-#: inc/customizer.php:107
+#: inc/customizer.php:143
 msgid "Hero button URL"
 msgstr ""
 
-#: inc/customizer.php:117
+#: inc/customizer.php:153
 msgid "Colours & Liquid Glass"
 msgstr ""
 
-#: inc/customizer.php:135
+#: inc/customizer.php:171
 msgid "Primary colour"
 msgstr ""
 
-#: inc/customizer.php:155
+#: inc/customizer.php:191
 msgid "Liquid Glass colour preset"
 msgstr ""
 
-#: inc/customizer.php:156
+#: inc/customizer.php:192
 msgid "Choose a curated Liquid Glass palette or pick Custom Liquid Glass to use the colour pickers below."
 msgstr ""
 
-#: inc/customizer.php:175
+#: inc/customizer.php:211
 msgid "Liquid Glass surface tint"
 msgstr ""
 
-#: inc/customizer.php:176
+#: inc/customizer.php:212
 msgid "Light tint for frosted glass panels (keep light for WCAG AA text contrast)."
 msgstr ""
 
-#: inc/customizer.php:194
+#: inc/customizer.php:230
 msgid "Liquid Glass ambient tint 1"
 msgstr ""
 
-#: inc/customizer.php:212
+#: inc/customizer.php:248
 msgid "Liquid Glass ambient tint 2"
 msgstr ""
 
-#: inc/customizer.php:228
+#: inc/customizer.php:264
 msgid "Liquid Glass surface opacity (%)"
 msgstr ""
 
-#: inc/customizer.php:249
+#: inc/customizer.php:285
 msgid "Liquid Glass blur strength (px)"
 msgstr ""
 
-#: inc/customizer.php:270
+#: inc/customizer.php:306
 msgid "Announcement bar text"
 msgstr ""
 
-#: inc/customizer.php:280
+#: inc/customizer.php:316
 msgid "Show or hide sections"
 msgstr ""
 
-#: inc/customizer.php:287
+#: inc/customizer.php:323
 msgid "Show categories"
 msgstr ""
 
-#: inc/customizer.php:288
+#: inc/customizer.php:324
 msgid "Show featured products"
 msgstr ""
 
-#: inc/customizer.php:289
+#: inc/customizer.php:325
 msgid "Show interactive product SKU badges"
 msgstr ""
 
-#: inc/customizer.php:290
+#: inc/customizer.php:326
 msgid "Show promo cards"
 msgstr ""
 
-#: inc/customizer.php:291
+#: inc/customizer.php:327
 msgid "Show trust bar"
 msgstr ""
 
-#: inc/customizer.php:292
+#: inc/customizer.php:328
 msgid "Show latest posts"
 msgstr ""
 
@@ -569,6 +602,20 @@ msgstr ""
 #. translators: 1: photo index, 2: photo description.
 #: inc/template-tags.php:380
 msgid "View photo %1$d: %2$s"
+msgstr ""
+
+#: inc/template-tags.php:420 inc/template-tags.php:468
+msgid "New Collection"
+msgstr ""
+
+#: inc/template-tags.php:421
+msgid "Featured Edit"
+msgstr ""
+
+#. translators: %s: product category name.
+#. translators: %s: collection category name.
+#: inc/template-tags.php:477 inc/template-tags.php:510
+msgid "New Collection · %s"
 msgstr ""
 
 #: inc/woocommerce.php:128
@@ -1006,6 +1053,10 @@ msgstr ""
 
 #: template-parts/content-page.php:27 template-parts/content.php:103 template-parts/content.php:210
 msgid "Pages:"
+msgstr ""
+
+#: template-parts/content.php:23
+msgid "Featured"
 msgstr ""
 
 #: template-parts/content.php:64

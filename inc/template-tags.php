@@ -389,3 +389,140 @@ function senja_store_render_photo_slideshow( $slides, $args = array() ) {
 	<?php
 }
 
+/**
+ * Build dynamic slides for the homepage New Collection hero slideshow.
+ *
+ * Pulls live WooCommerce featured/latest products when WooCommerce is active,
+ * or combines Customizer hero copy with standalone showcase products & latest
+ * posts when running without WooCommerce.
+ *
+ * @param string $fallback_shop_url Fallback CTA destination URL.
+ * @return array
+ */
+function senja_store_get_hero_slides( $fallback_shop_url = '' ) {
+	if ( '' === $fallback_shop_url ) {
+		$fallback_shop_url = home_url( '/' );
+	}
+
+	$custom_title = trim( (string) senja_store_get_option( 'senja_hero_title', '' ) );
+	$hero_title   = '' !== $custom_title ? $custom_title : __( 'Everyday essentials, beautifully made', 'senja-store' );
+
+	$custom_sub = trim( (string) senja_store_get_option( 'senja_hero_subtitle', '' ) );
+	$hero_sub   = '' !== $custom_sub ? $custom_sub : __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' );
+
+	$custom_btn = trim( (string) senja_store_get_option( 'senja_hero_button_text', '' ) );
+	$hero_btn   = '' !== $custom_btn ? $custom_btn : __( 'Shop Now', 'senja-store' );
+
+	$custom_url = trim( (string) senja_store_get_option( 'senja_hero_button_url', '' ) );
+	$hero_url   = '' !== $custom_url ? $custom_url : $fallback_shop_url;
+
+	$default_slide = array(
+		'badge'      => __( 'New Collection', 'senja-store' ),
+		'tab_label'  => __( 'Featured Edit', 'senja-store' ),
+		'title'      => $hero_title,
+		'subtitle'   => $hero_sub,
+		'btn_text'   => $hero_btn,
+		'btn_url'    => $hero_url,
+		'price'      => '',
+		'sku'        => '',
+		'image_url'  => '',
+		'image_alt'  => $hero_title,
+	);
+
+	if ( ! senja_store_get_option( 'senja_hero_slideshow', true ) ) {
+		return array( $default_slide );
+	}
+
+	$slides = array();
+
+	if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_products' ) ) {
+		if ( '' !== $custom_title ) {
+			$slides[] = $default_slide;
+		}
+		$wc_products = wc_get_products(
+			array(
+				'status'   => 'publish',
+				'limit'    => 4,
+				'featured' => true,
+				'orderby'  => 'date',
+				'order'    => 'DESC',
+			)
+		);
+		if ( empty( $wc_products ) ) {
+			$wc_products = wc_get_products(
+				array(
+					'status'  => 'publish',
+					'limit'   => 4,
+					'orderby' => 'date',
+					'order'   => 'DESC',
+				)
+			);
+		}
+		foreach ( $wc_products as $wc_product ) {
+			if ( count( $slides ) >= 4 || ! is_a( $wc_product, 'WC_Product' ) ) {
+				break;
+			}
+			$img_id    = $wc_product->get_image_id();
+			$img_url   = $img_id ? (string) wp_get_attachment_image_url( $img_id, 'large' ) : '';
+			$terms     = get_the_terms( $wc_product->get_id(), 'product_cat' );
+			$cat_name  = ( ! is_wp_error( $terms ) && ! empty( $terms ) ) ? $terms[0]->name : __( 'New Collection', 'senja-store' );
+			$short_txt = wp_strip_all_tags( (string) $wc_product->get_short_description() );
+			if ( '' === $short_txt ) {
+				$short_txt = wp_trim_words( wp_strip_all_tags( (string) $wc_product->get_description() ), 22 );
+			}
+			if ( '' === $short_txt ) {
+				$short_txt = $hero_sub;
+			}
+			$slides[] = array(
+				'badge'     => sprintf( /* translators: %s: product category name. */ __( 'New Collection · %s', 'senja-store' ), $cat_name ),
+				'tab_label' => wp_trim_words( $wc_product->get_name(), 3, '' ),
+				'title'     => $wc_product->get_name(),
+				'subtitle'  => $short_txt,
+				'btn_text'  => __( 'View Product', 'senja-store' ),
+				'btn_url'   => (string) get_permalink( $wc_product->get_id() ),
+				'price'     => wp_strip_all_tags( (string) $wc_product->get_price_html() ),
+				'sku'       => (string) $wc_product->get_sku(),
+				'image_url' => $img_url,
+				'image_alt' => $wc_product->get_name(),
+			);
+		}
+	}
+
+	if ( count( $slides ) < 2 ) {
+		if ( empty( $slides ) ) {
+			$slides[] = $default_slide;
+		}
+		if ( function_exists( 'senja_store_get_sample_products' ) ) {
+			$samples = senja_store_get_sample_products();
+			foreach ( $samples as $item ) {
+				if ( count( $slides ) >= 4 ) {
+					break;
+				}
+				$first = $item['variants'][0];
+				$url   = add_query_arg(
+					array(
+						'senja_product' => rawurlencode( $item['slug'] ),
+						'sku'           => rawurlencode( $first['sku'] ),
+					),
+					home_url( '/' )
+				);
+				$slides[] = array(
+					'badge'     => sprintf( /* translators: %s: collection category name. */ __( 'New Collection · %s', 'senja-store' ), $item['category'] ),
+					'tab_label' => wp_trim_words( $item['title'], 3, '' ),
+					'title'     => $item['title'],
+					'subtitle'  => $item['short_desc'],
+					'btn_text'  => __( 'View Product', 'senja-store' ),
+					'btn_url'   => $url,
+					'price'     => $first['price'],
+					'sku'       => $first['sku'],
+					'image_url' => '',
+					'image_alt' => $item['title'],
+				);
+			}
+		}
+	}
+
+	return ! empty( $slides ) ? $slides : array( $default_slide );
+}
+
+

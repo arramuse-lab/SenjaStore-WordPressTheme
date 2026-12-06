@@ -50,6 +50,42 @@ function senja_store_customize_register( $wp_customize ) {
 		)
 	);
 	$wp_customize->add_setting(
+		'senja_hero_slideshow',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'senja_store_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_hero_slideshow',
+		array(
+			'label'       => esc_html__( 'Enable dynamic New Collection slideshow', 'senja-store' ),
+			'description' => esc_html__( 'Automatically builds interactive hero slides from featured/latest products or showcase items.', 'senja-store' ),
+			'section'     => 'senja_hero_section',
+			'type'        => 'checkbox',
+		)
+	);
+	$wp_customize->add_setting(
+		'senja_hero_autoplay',
+		array(
+			'default'           => 5,
+			'sanitize_callback' => 'senja_store_sanitize_hero_autoplay',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_hero_autoplay',
+		array(
+			'label'       => esc_html__( 'Slideshow autoplay interval (seconds, 0 = manual)', 'senja-store' ),
+			'section'     => 'senja_hero_section',
+			'type'        => 'range',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 12,
+				'step' => 1,
+			),
+		)
+	);
+	$wp_customize->add_setting(
 		'senja_hero_title',
 		array(
 			'default'           => '',
@@ -123,7 +159,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_primary_color',
 		array(
-			'default'           => '#5B21B6',
+			'default'           => '#0066DC',
 			'sanitize_callback' => 'senja_store_sanitize_hex_color',
 		)
 	);
@@ -182,7 +218,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_glow_primary',
 		array(
-			'default'           => '#6D28D9',
+			'default'           => '#007AFF',
 			'sanitize_callback' => 'senja_store_sanitize_hex_color',
 		)
 	);
@@ -200,7 +236,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_glow_secondary',
 		array(
-			'default'           => '#7C3AED',
+			'default'           => '#EC4899',
 			'sanitize_callback' => 'senja_store_sanitize_glass_secondary_color',
 		)
 	);
@@ -218,7 +254,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_opacity',
 		array(
-			'default'           => 74,
+			'default'           => 78,
 			'sanitize_callback' => 'senja_store_sanitize_glass_opacity',
 		)
 	);
@@ -239,7 +275,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_blur',
 		array(
-			'default'           => 14,
+			'default'           => 22,
 			'sanitize_callback' => 'senja_store_sanitize_glass_blur',
 		)
 	);

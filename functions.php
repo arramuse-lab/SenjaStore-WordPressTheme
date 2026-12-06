@@ -21,17 +21,19 @@ define( 'SENJA_STORE_VERSION', '1.2.3' );
 function senja_store_get_option( $key, $fallback = '' ) {
 	$defaults = array(
 		'senja_hero_show'            => true,
+		'senja_hero_slideshow'       => true,
+		'senja_hero_autoplay'        => 5,
 		'senja_hero_title'           => '',
 		'senja_hero_subtitle'        => '',
 		'senja_hero_button_text'     => '',
 		'senja_hero_button_url'      => '',
-		'senja_primary_color'        => '#5B21B6',
+		'senja_primary_color'        => '#0066DC',
 		'senja_glass_preset'         => 'senja',
 		'senja_glass_tint_color'     => '#FFFFFF',
-		'senja_glass_glow_primary'   => '#6D28D9',
-		'senja_glass_glow_secondary' => '#7C3AED',
-		'senja_glass_opacity'        => 94,
-		'senja_glass_blur'           => 14,
+		'senja_glass_glow_primary'   => '#007AFF',
+		'senja_glass_glow_secondary' => '#EC4899',
+		'senja_glass_opacity'        => 78,
+		'senja_glass_blur'           => 22,
 		'senja_show_categories'      => true,
 		'senja_show_products'        => true,
 		'senja_show_product_sku'     => true,
@@ -57,6 +59,16 @@ function senja_store_sanitize_checkbox( $checked ) {
 }
 
 /**
+ * Sanitize hero slideshow autoplay interval (0 to 12 seconds, 0 = manual).
+ *
+ * @param mixed $value Input seconds.
+ * @return int
+ */
+function senja_store_sanitize_hero_autoplay( $value ) {
+	return min( 12, absint( $value ) );
+}
+
+/**
  * Sanitize a hex colour.
  *
  * @param string $color Input colour.
@@ -64,7 +76,7 @@ function senja_store_sanitize_checkbox( $checked ) {
  */
 function senja_store_sanitize_hex_color( $color ) {
 	$sanitized = sanitize_hex_color( $color );
-	return $sanitized ? $sanitized : '#5B21B6';
+	return $sanitized ? $sanitized : '#0066DC';
 }
 
 /**
@@ -79,14 +91,14 @@ function senja_store_sanitize_glass_color( $color ) {
 }
 
 /**
- * Sanitize the Liquid Glass secondary ambient colour (defaults to soft violet).
+ * Sanitize the Liquid Glass secondary ambient colour (defaults to soft rose).
  *
  * @param string $color Input colour.
  * @return string
  */
 function senja_store_sanitize_glass_secondary_color( $color ) {
 	$sanitized = sanitize_hex_color( $color );
-	return $sanitized ? $sanitized : '#7C3AED';
+	return $sanitized ? $sanitized : '#EC4899';
 }
 
 /**
@@ -97,46 +109,58 @@ function senja_store_sanitize_glass_secondary_color( $color ) {
 function senja_store_get_glass_presets() {
 	return array(
 		'senja'      => array(
-			'label' => __( 'Bright Violet Mist (White to 3% Purple)', 'senja-store' ),
+			'label' => __( 'Flash Crystal Glass (iOS Blue & Pastel Refraction)', 'senja-store' ),
 			'tint'  => '#FFFFFF',
-			'glow1' => '#6D28D9',
-			'glow2' => '#7C3AED',
-			'base'  => array( '#ffffff', '#fdfcff', '#faf8ff' ),
+			'glow1' => '#007AFF',
+			'glow2' => '#EC4899',
+			'glow3' => '#34D399',
+			'glow4' => '#38BDF8',
+			'base'  => '#edf0f5',
 		),
 		'ocean'      => array(
-			'label' => __( 'Ocean Mist (White to 3% Cobalt)', 'senja-store' ),
+			'label' => __( 'Arctic Sky Glass (Blue & Cyan)', 'senja-store' ),
 			'tint'  => '#FFFFFF',
 			'glow1' => '#0284C7',
-			'glow2' => '#0369A1',
-			'base'  => array( '#ffffff', '#fafdff', '#f4f9ff' ),
+			'glow2' => '#38BDF8',
+			'glow3' => '#22D3EE',
+			'glow4' => '#0EA5E9',
+			'base'  => '#eef4fa',
 		),
 		'rose'       => array(
-			'label' => __( 'Blossom Glass (White to 3% Rose)', 'senja-store' ),
+			'label' => __( 'Blossom Crystal Glass (Rose & Sky)', 'senja-store' ),
 			'tint'  => '#FFFFFF',
-			'glow1' => '#BE123C',
-			'glow2' => '#E11D48',
-			'base'  => array( '#ffffff', '#fffcfd', '#fff7f9' ),
+			'glow1' => '#EC4899',
+			'glow2' => '#FB7185',
+			'glow3' => '#38BDF8',
+			'glow4' => '#F472B6',
+			'base'  => '#f4eff4',
 		),
 		'terracotta' => array(
-			'label' => __( 'Warm Stone (White to 3% Amber)', 'senja-store' ),
+			'label' => __( 'Warm Horizon Glass (Amber & Rose)', 'senja-store' ),
 			'tint'  => '#FFFFFF',
-			'glow1' => '#B45309',
-			'glow2' => '#C2410C',
-			'base'  => array( '#ffffff', '#fffdf9', '#fdf9f3' ),
+			'glow1' => '#F59E0B',
+			'glow2' => '#FB923C',
+			'glow3' => '#F472B6',
+			'glow4' => '#38BDF8',
+			'base'  => '#f5f2ed',
 		),
 		'emerald'    => array(
-			'label' => __( 'Mineral Mint (White to 3% Teal)', 'senja-store' ),
+			'label' => __( 'Mint Breeze Glass (Emerald & Sky)', 'senja-store' ),
 			'tint'  => '#FFFFFF',
-			'glow1' => '#0F766E',
-			'glow2' => '#059669',
-			'base'  => array( '#ffffff', '#fafefd', '#f4fbf9' ),
+			'glow1' => '#10B981',
+			'glow2' => '#34D399',
+			'glow3' => '#38BDF8',
+			'glow4' => '#14B8A6',
+			'base'  => '#edf5f3',
 		),
 		'custom'     => array(
 			'label' => __( 'Custom Liquid Glass', 'senja-store' ),
 			'tint'  => '#FFFFFF',
-			'glow1' => '#6D28D9',
-			'glow2' => '#7C3AED',
-			'base'  => array( '#ffffff', '#fdfcff', '#faf8ff' ),
+			'glow1' => '#007AFF',
+			'glow2' => '#EC4899',
+			'glow3' => '#34D399',
+			'glow4' => '#38BDF8',
+			'base'  => '#edf0f5',
 		),
 	);
 }
@@ -470,6 +494,10 @@ function senja_store_scripts() {
 		'skuCopied'     => __( 'Copied SKU %s to clipboard.', 'senja-store' ),
 		/* translators: 1: current photo number, 2: total photo count. */
 		'slideStatus'   => __( 'Showing photo %1$d of %2$d', 'senja-store' ),
+		/* translators: 1: slide number, 2: total slides, 3: slide title. */
+		'heroStatus'    => __( 'Slide %1$d of %2$d: %3$s', 'senja-store' ),
+		'heroPause'     => __( 'Pause', 'senja-store' ),
+		'heroPlay'      => __( 'Play', 'senja-store' ),
 		'closeLightbox' => __( 'Close photo preview', 'senja-store' ),
 		'prevPhoto'     => __( 'Previous photo', 'senja-store' ),
 		'nextPhoto'     => __( 'Next photo', 'senja-store' ),
@@ -501,66 +529,67 @@ add_filter( 'query_vars', 'senja_store_register_query_vars' );
  * Output the primary colour and Liquid Glass tokens as inline CSS.
  */
 function senja_store_inline_css() {
-	$primary = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_primary_color', '#5B21B6' ) );
+	$primary = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_primary_color', '#0066DC' ) );
 	$preset  = senja_store_sanitize_glass_preset( senja_store_get_option( 'senja_glass_preset', 'senja' ) );
 	$presets = senja_store_get_glass_presets();
-	$opacity = senja_store_sanitize_glass_opacity( senja_store_get_option( 'senja_glass_opacity', 94 ) );
-	$blur    = senja_store_sanitize_glass_blur( senja_store_get_option( 'senja_glass_blur', 14 ) );
+	$opacity = senja_store_sanitize_glass_opacity( senja_store_get_option( 'senja_glass_opacity', 78 ) );
+	$blur    = senja_store_sanitize_glass_blur( senja_store_get_option( 'senja_glass_blur', 22 ) );
 
 	if ( 'senja' !== $preset && 'custom' !== $preset && isset( $presets[ $preset ] ) ) {
 		$tint_hex  = $presets[ $preset ]['tint'];
 		$glow1_hex = $presets[ $preset ]['glow1'];
 		$glow2_hex = $presets[ $preset ]['glow2'];
-		$base_grad = $presets[ $preset ]['base'];
+		$glow3_hex = $presets[ $preset ]['glow3'];
+		$glow4_hex = $presets[ $preset ]['glow4'];
+		$base_bg   = $presets[ $preset ]['base'];
 	} else {
 		$tint_hex  = senja_store_sanitize_glass_color( senja_store_get_option( 'senja_glass_tint_color', '#FFFFFF' ) );
-		$glow1_hex = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_glass_glow_primary', '#6D28D9' ) );
-		$glow2_hex = senja_store_sanitize_glass_secondary_color( senja_store_get_option( 'senja_glass_glow_secondary', '#7C3AED' ) );
-		$base_grad = $presets['senja']['base'];
+		$glow1_hex = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_glass_glow_primary', '#007AFF' ) );
+		$glow2_hex = senja_store_sanitize_glass_secondary_color( senja_store_get_option( 'senja_glass_glow_secondary', '#EC4899' ) );
+		$glow3_hex = $presets['senja']['glow3'];
+		$glow4_hex = $presets['senja']['glow4'];
+		$base_bg   = $presets['senja']['base'];
 	}
 
 	$tint_rgb  = senja_store_hex_to_rgb_string( $tint_hex, '#FFFFFF' );
-	$glow1_rgb = senja_store_hex_to_rgb_string( $glow1_hex, '#6D28D9' );
-	$glow2_rgb = senja_store_hex_to_rgb_string( $glow2_hex, '#7C3AED' );
+	$glow1_rgb = senja_store_hex_to_rgb_string( $glow1_hex, '#007AFF' );
+	$glow2_rgb = senja_store_hex_to_rgb_string( $glow2_hex, '#EC4899' );
+	$glow3_rgb = senja_store_hex_to_rgb_string( $glow3_hex, '#34D399' );
+	$glow4_rgb = senja_store_hex_to_rgb_string( $glow4_hex, '#38BDF8' );
 
-	$alpha_strong = round( $opacity / 100, 2 );
-	$alpha_base   = round( max( 0.75, ( $opacity - 6 ) / 100 ), 2 );
+	$alpha_hi   = round( $opacity / 100, 2 );
+	$alpha_mid  = round( max( 0.42, ( $opacity - 22 ) / 100 ), 2 );
+	$alpha_end  = round( max( 0.52, ( $opacity - 6 ) / 100 ), 2 );
+	$alpha_hdr  = round( max( 0.45, ( $opacity - 14 ) / 100 ), 2 );
 
 	$vars = array(
 		'--senja-primary:' . $primary,
 	);
-	if ( '#5b21b6' !== strtolower( $primary ) ) {
-		$vars[] = '--senja-primary-dark:' . senja_store_darken_hex_color( $primary, 0.82 );
+	if ( '#0066dc' !== strtolower( $primary ) ) {
+		$vars[] = '--senja-primary-dark:' . senja_store_darken_hex_color( $primary, 0.84 );
 		$vars[] = '--senja-accent:' . $primary;
-		$vars[] = '--senja-accent-2:' . senja_store_darken_hex_color( $primary, 0.88 );
+		$vars[] = '--senja-accent-2:' . senja_store_darken_hex_color( $primary, 0.84 );
 	}
 
 	$is_default_glass = (
 		'senja' === $preset
 		&& '#ffffff' === strtolower( $tint_hex )
-		&& '#6d28d9' === strtolower( $glow1_hex )
-		&& '#7c3aed' === strtolower( $glow2_hex )
-		&& 94 === $opacity
-		&& 14 === $blur
+		&& '#007aff' === strtolower( $glow1_hex )
+		&& '#ec4899' === strtolower( $glow2_hex )
+		&& 78 === $opacity
+		&& 22 === $blur
 	);
 	if ( ! $is_default_glass ) {
-		$vars[] = '--senja-glass-bg:rgba(' . $tint_rgb . ',' . $alpha_base . ')';
-		$vars[] = '--senja-glass-bg-strong:rgba(' . $tint_rgb . ',' . $alpha_strong . ')';
-		$vars[] = '--senja-glass-bg-soft:rgba(' . $glow1_rgb . ',0.03)';
-		$vars[] = '--senja-glass-tint-3:rgba(' . $glow1_rgb . ',0.03)';
-		$vars[] = '--senja-glass-pane:linear-gradient(180deg,rgba(' . $tint_rgb . ',' . $alpha_strong . ') 0%,rgba(' . $glow1_rgb . ',0.03) 100%)';
-		$vars[] = '--senja-glass-border:rgba(' . $glow1_rgb . ',0.14)';
-		$vars[] = '--senja-glass-border-soft:rgba(' . $glow1_rgb . ',0.1)';
-		$vars[] = '--senja-glass-blur:blur(' . $blur . 'px) saturate(140%)';
-		$vars[] = '--senja-glass-shadow:inset 0 1px 0 rgba(255,255,255,0.95)';
-		$vars[] = '--senja-glass-shadow-lg:inset 0 1px 0 rgba(255,255,255,0.98)';
-		$vars[] = '--senja-mesh-1:rgba(' . $glow1_rgb . ',0.03)';
-		$vars[] = '--senja-mesh-1-soft:rgba(' . $glow1_rgb . ',0.03)';
-		$vars[] = '--senja-mesh-2:rgba(' . $glow2_rgb . ',0.03)';
-		$vars[] = '--senja-mesh-2-soft:rgba(' . $glow2_rgb . ',0.03)';
-		$vars[] = '--senja-mesh-base-start:' . $base_grad[0];
-		$vars[] = '--senja-mesh-base-mid:' . $base_grad[1];
-		$vars[] = '--senja-mesh-base-end:' . $base_grad[2];
+		$vars[] = '--senja-bg:' . $base_bg;
+		$vars[] = '--senja-glass-bg:rgba(' . $tint_rgb . ',' . $alpha_mid . ')';
+		$vars[] = '--senja-glass-bg-strong:rgba(' . $tint_rgb . ',' . $alpha_hi . ')';
+		$vars[] = '--senja-glass-bg-header:rgba(' . $tint_rgb . ',' . $alpha_hdr . ')';
+		$vars[] = '--senja-glass-pane:linear-gradient(148deg,rgba(' . $tint_rgb . ',' . $alpha_hi . ') 0%,rgba(' . $tint_rgb . ',' . $alpha_mid . ') 58%,rgba(' . $tint_rgb . ',' . $alpha_end . ') 100%)';
+		$vars[] = '--senja-glass-blur:blur(' . $blur . 'px) saturate(195%) brightness(1.04)';
+		$vars[] = '--senja-mesh-1:rgba(' . $glow1_rgb . ',0.14)';
+		$vars[] = '--senja-mesh-2:rgba(' . $glow2_rgb . ',0.10)';
+		$vars[] = '--senja-mesh-3:rgba(' . $glow3_rgb . ',0.10)';
+		$vars[] = '--senja-mesh-4:rgba(' . $glow4_rgb . ',0.12)';
 	}
 
 	wp_add_inline_style( 'senja-store-style', ':root{' . implode( ';', $vars ) . ';}' );
