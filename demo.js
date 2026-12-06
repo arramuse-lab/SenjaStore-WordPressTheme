@@ -797,8 +797,12 @@
 		}
 		var swatch = e.target.closest('.demo-swatch');
 		if (swatch) {
-			document.documentElement.style.setProperty('--senja-primary', swatch.getAttribute('data-primary'));
-			document.documentElement.style.setProperty('--senja-primary-dark', swatch.getAttribute('data-dark'));
+			var pCol = swatch.getAttribute('data-primary');
+			var pDark = swatch.getAttribute('data-dark');
+			document.documentElement.style.setProperty('--senja-primary', pCol);
+			document.documentElement.style.setProperty('--senja-primary-dark', pDark);
+			document.documentElement.style.setProperty('--senja-accent', pCol);
+			document.documentElement.style.setProperty('--senja-accent-2', pDark);
 			document.querySelectorAll('.demo-swatch').forEach(function (s) { s.classList.remove('is-active'); });
 			swatch.classList.add('is-active');
 			showToast('Warna tema diubah ke ' + swatch.getAttribute('aria-label'));
@@ -807,25 +811,29 @@
 		var glassSwatch = e.target.closest('.demo-glass-swatch');
 		if (glassSwatch) {
 			var GLASS_PRESETS = {
-				senja: { tint: '255,255,255', g1: '15,118,110', g2: '245,158,11', b: ['#eef6f3', '#f8faf9', '#fdf6e8'] },
-				ocean: { tint: '240,249,255', g1: '2,132,199', g2: '6,182,212', b: ['#e0f2fe', '#f8fafc', '#ecfeff'] },
-				rose: { tint: '255,245,247', g1: '225,29,72', g2: '251,146,60', b: ['#ffe4e6', '#fffbfb', '#ffedd5'] },
-				terracotta: { tint: '255,251,245', g1: '154,52,18', g2: '217,119,6', b: ['#fef3c7', '#fffbf7', '#ffedd5'] },
-				emerald: { tint: '240,253,244', g1: '5,150,105', g2: '20,184,166', b: ['#d1fae5', '#f7fdf9', '#ccfbf1'] }
+				senja: { tint: '255,255,255', g1: '109,40,217', g2: '124,58,237', b: ['#ffffff', '#fdfcff', '#faf8ff'] },
+				ocean: { tint: '255,255,255', g1: '2,132,199', g2: '14,165,233', b: ['#ffffff', '#fafdff', '#f5faff'] },
+				rose: { tint: '255,255,255', g1: '190,24,93', g2: '225,29,72', b: ['#ffffff', '#fffcfd', '#fff7fa'] },
+				terracotta: { tint: '255,255,255', g1: '180,83,9', g2: '194,65,12', b: ['#ffffff', '#fffdfb', '#fffaf5'] },
+				emerald: { tint: '255,255,255', g1: '15,118,110', g2: '13,148,136', b: ['#ffffff', '#fafefd', '#f5fcfb'] }
 			};
 			var presetKey = glassSwatch.getAttribute('data-glass');
 			var preset = GLASS_PRESETS[presetKey];
 			if (preset) {
 				var root = document.documentElement.style;
-				root.setProperty('--senja-glass-bg', 'rgba(' + preset.tint + ',0.62)');
-				root.setProperty('--senja-glass-bg-strong', 'rgba(' + preset.tint + ',0.74)');
-				root.setProperty('--senja-glass-bg-soft', 'rgba(' + preset.tint + ',0.48)');
-				root.setProperty('--senja-glass-shadow', '0 8px 32px rgba(' + preset.g1 + ',0.12),inset 0 1px 0 rgba(255,255,255,0.75)');
-				root.setProperty('--senja-glass-shadow-lg', '0 20px 48px rgba(' + preset.g1 + ',0.16),inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -1px 0 rgba(255,255,255,0.25)');
-				root.setProperty('--senja-mesh-1', 'rgba(' + preset.g1 + ',0.38)');
-				root.setProperty('--senja-mesh-1-soft', 'rgba(' + preset.g1 + ',0.24)');
-				root.setProperty('--senja-mesh-2', 'rgba(' + preset.g2 + ',0.34)');
-				root.setProperty('--senja-mesh-2-soft', 'rgba(' + preset.g2 + ',0.22)');
+				root.setProperty('--senja-glass-bg', 'rgba(' + preset.tint + ',0.9)');
+				root.setProperty('--senja-glass-bg-strong', 'rgba(' + preset.tint + ',0.95)');
+				root.setProperty('--senja-glass-bg-soft', 'rgba(' + preset.g1 + ',0.03)');
+				root.setProperty('--senja-glass-tint-3', 'rgba(' + preset.g1 + ',0.03)');
+				root.setProperty('--senja-glass-pane', 'linear-gradient(180deg, rgba(' + preset.tint + ',0.96) 0%, rgba(' + preset.g1 + ',0.03) 100%)');
+				root.setProperty('--senja-glass-border', 'rgba(' + preset.g1 + ',0.14)');
+				root.setProperty('--senja-glass-border-soft', 'rgba(' + preset.g1 + ',0.1)');
+				root.setProperty('--senja-glass-shadow', 'inset 0 1px 0 rgba(255,255,255,0.95)');
+				root.setProperty('--senja-glass-shadow-lg', 'inset 0 1px 0 rgba(255,255,255,0.98)');
+				root.setProperty('--senja-mesh-1', 'rgba(' + preset.g1 + ',0.03)');
+				root.setProperty('--senja-mesh-1-soft', 'rgba(' + preset.g1 + ',0.03)');
+				root.setProperty('--senja-mesh-2', 'rgba(' + preset.g2 + ',0.03)');
+				root.setProperty('--senja-mesh-2-soft', 'rgba(' + preset.g2 + ',0.03)');
 				root.setProperty('--senja-mesh-base-start', preset.b[0]);
 				root.setProperty('--senja-mesh-base-mid', preset.b[1]);
 				root.setProperty('--senja-mesh-base-end', preset.b[2]);
