@@ -132,7 +132,7 @@ function senja_store_render_onboarding_notice() {
 	<div class="notice notice-info">
 		<p>
 			<strong><?php esc_html_e( 'Welcome to Senja Store!', 'senja-store' ); ?></strong>
-			<?php esc_html_e( 'Customize your Liquid Glass colours and interactive Product SKU display in the Customizer. For meta tags, Schema.org JSON-LD, and SKU search, activate Senja Store Companion or any WordPress.org SEO plugin.', 'senja-store' ); ?>
+			<?php esc_html_e( 'Customize your Liquid Glass colours and interactive Product SKU display in the Customizer. For meta tags, Schema.org JSON-LD, and SKU search, activate Digitaluna SEO Commerce or any WordPress.org SEO plugin.', 'senja-store' ); ?>
 		</p>
 		<p>
 			<a class="button button-primary" href="<?php echo esc_url( $customize_url ); ?>"><?php esc_html_e( 'Open Customizer', 'senja-store' ); ?></a>
@@ -143,7 +143,7 @@ function senja_store_render_onboarding_notice() {
 					'activate-plugin_' . $status['companion_file']
 				);
 				?>
-				<a class="button button-secondary" href="<?php echo esc_url( $activate_url ); ?>"><?php esc_html_e( 'Activate Senja Store Companion', 'senja-store' ); ?></a>
+				<a class="button button-secondary" href="<?php echo esc_url( $activate_url ); ?>"><?php esc_html_e( 'Activate Digitaluna SEO Commerce', 'senja-store' ); ?></a>
 			<?php elseif ( current_user_can( 'install_plugins' ) ) : ?>
 				<a class="button button-secondary" href="<?php echo esc_url( $seo_search ); ?>"><?php esc_html_e( 'Browse SEO Plugins on WordPress.org', 'senja-store' ); ?></a>
 			<?php endif; ?>

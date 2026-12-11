@@ -384,7 +384,7 @@ msgid "Welcome to Senja Store!"
 msgstr ""
 
 #: inc/admin-notice.php:135
-msgid "Customize your Liquid Glass colours and interactive Product SKU display in the Customizer. For meta tags, Schema.org JSON-LD, and SKU search, activate Senja Store Companion or any WordPress.org SEO plugin."
+msgid "Customize your Liquid Glass colours and interactive Product SKU display in the Customizer. For meta tags, Schema.org JSON-LD, and SKU search, activate Digitaluna SEO Commerce or any WordPress.org SEO plugin."
 msgstr ""
 
 #: inc/admin-notice.php:138
@@ -392,7 +392,7 @@ msgid "Open Customizer"
 msgstr ""
 
 #: inc/admin-notice.php:146
-msgid "Activate Senja Store Companion"
+msgid "Activate Digitaluna SEO Commerce"
 msgstr ""
 
 #: inc/admin-notice.php:148
