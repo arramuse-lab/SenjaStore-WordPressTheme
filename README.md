@@ -69,12 +69,12 @@ Customize the entire storefront palette live under **Appearance → Customize �
 
 ## Optional Companion Plugin — Digitaluna SEO Commerce (`companion-for-senja-store`)
 
-To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines (0 REQUIRED, 0 WARNING, 0 RECOMMENDED in `Theme Check`), site-functionality SEO features now live in the standalone **[Digitaluna SEO Commerce](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce)** plugin (WordPress.org slug: [`companion-for-senja-store`](https://wordpress.org/plugins/companion-for-senja-store/)):
+To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines (0 REQUIRED, 0 WARNING, 0 RECOMMENDED in `Theme Check`), ecommerce on-page SEO features live in the standalone **[Digitaluna SEO Commerce](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce)** plugin (`v1.2.0`, WordPress.org slug: [`companion-for-senja-store`](https://wordpress.org/plugins/companion-for-senja-store/)):
 
-- **Connected Technical SEO & Schema.org `@graph` JSON-LD:** Meta descriptions, non-singular canonicals, `wp_robots` (`noindex, follow` on search & 404), Open Graph / Twitter Cards, Schema.org `@graph` (`Organization`/`OnlineStore`, `WebSite`, `BreadcrumbList`, `BlogPosting`, `WebPage`, `CollectionPage`), and **5-Plugin Auto-Yield** (Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework).
-- **WooCommerce Product SKU Search & Variant Schema (`includes/sku-search.php`):** Enables searching WooCommerce products and variations directly by SKU (`?s=SNJ-CND-200`) using native WooCommerce data stores, and enriches WooCommerce JSON-LD with `sku`, `mpn`, `hasVariant` variation offers, `itemCondition`, and `MerchantReturnPolicy` for Google Rich Results.
-- **Module Switches & Example Content Importer (`Appearance → Digitaluna SEO Commerce`):** Turn individual modules (SEO, Product SKU Search, Agentic Browsing, Head Cleanup) on/off and upload/import `.json` content examples (including product SKUs) with duplicate protection.
-- **Agentic Browsing & Head Cleanup:** Dynamic `/llms.txt` (including product SKUs, yielding to physical files), `/.well-known/ard.json`, Declarative & Imperative WebMCP, and WordPress 6.4+ aware head/emoji cleanup.
+- **Product & Category On-Page SEO:** Per-product and per-category SEO metaboxes with live Desktop/Mobile SERP preview, 0–100 Ecommerce SEO Score, cross-entity Keyword Cannibalization warnings, smart tag templates, and page-1 Bottom Category SEO Copy.
+- **Google Merchant Listings & `ProductGroup` Variant Schema:** `ProductGroup` (`productGroupID`, `variesBy`, `hasVariant`), Brand/SKU/MPN/GTIN, strikethrough sale pricing, configurable `OfferShippingDetails` & `MerchantReturnPolicy`, `CollectionPage` + `ItemList`, and **5-Plugin SEO Auto-Yield**.
+- **Faceted Navigation, Stock, Sitemap & Image ALT Controls:** Filter/sort parameter hygiene, empty category auto-`noindex`, out-of-stock lifecycle & 301 discontinued redirects, Core XML Sitemap alignment, and Product Image Auto-ALT fallback.
+- **Native WooCommerce SKU Search & Agentic Commerce:** Zero-SQL SKU search (`?s=SNJ-CND-200`), dynamic `/llms.txt`, `/.well-known/ard.json`, and WebMCP support.
 
 ## Installation
 
@@ -84,9 +84,9 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and interactive Product SKU display.
 
 ### 2. Install Digitaluna SEO Commerce (Optional)
-1. Install directly from [WordPress.org (`companion-for-senja-store`)](https://wordpress.org/plugins/companion-for-senja-store/), or download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.1.1/companion-for-senja-store.zip) from the [Digitaluna SEO Commerce repository](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/latest).
+1. Install directly from [WordPress.org (`companion-for-senja-store`)](https://wordpress.org/plugins/companion-for-senja-store/), or download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.2.0/companion-for-senja-store.zip) from the [Digitaluna SEO Commerce v1.2.0 release](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/latest).
 2. In WordPress Admin, go to **Plugins → Add New Plugin → Upload Plugin**, upload `companion-for-senja-store.zip`, and activate it.
-3. Visit **Appearance → Digitaluna SEO Commerce** to import starter content and toggle SEO, Product SKU Search, Agentic Browsing, or head cleanup modules.
+3. Open **SEO Commerce** in the WordPress Admin sidebar to configure Title & Meta templates, Merchant Schema, Crawl/Facet/Stock controls, and active modules.
 
 ## Repository Branches
 
