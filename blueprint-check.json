@@ -28,7 +28,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/v1.1.1/companion-for-senja-store.zip"
+        "url": "https://raw.githubusercontent.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/v1.2.0/companion-for-senja-store.zip"
       },
       "options": {
         "activate": true
