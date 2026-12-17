@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="primary" class="site-main" tabindex="-1">
+<main id="primary" class="site-main">
 	<div class="senja-content-wrap">
 		<div class="site-content">
 			<div id="primary-content">
