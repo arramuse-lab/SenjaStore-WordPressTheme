@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.2.2' );
+define( 'SENJA_STORE_VERSION', '1.2.3' );
 
 /**
  * Get a theme option with a default value.
@@ -37,6 +37,7 @@ function senja_store_get_option( $key, $fallback = '' ) {
 		'senja_show_promos'          => true,
 		'senja_show_trust'           => true,
 		'senja_show_blog'            => true,
+		'senja_show_footer_credit'   => true,
 		'senja_announcement_text'    => '',
 	);
 	if ( isset( $defaults[ $key ] ) ) {

@@ -6,12 +6,54 @@
 (function () {
 	'use strict';
 
-	// Mobile menu and search dropdown toggles (mutually exclusive).
+	// Mobile menu and search dropdown toggles (mutually exclusive) with keyboard focus trap.
 	var header = document.getElementById('masthead');
 	var toggle = document.querySelector('.senja-menu-toggle');
 	var nav = document.querySelector('.main-navigation');
 	var searchToggle = document.querySelector('.senja-search-toggle');
 	var searchWrap = document.getElementById('senja-header-search') || document.querySelector('.senja-header-search');
+	var focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+	function isVisible(el) {
+		return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+	}
+
+	function getFocusable(container) {
+		if (!container) {
+			return [];
+		}
+		return Array.prototype.slice.call(container.querySelectorAll(focusableSelector)).filter(isVisible);
+	}
+
+	function trapCycle(event, closeBtn, container) {
+		var items = getFocusable(container);
+		if (!items.length) {
+			event.preventDefault();
+			closeBtn.focus();
+			return;
+		}
+		var firstItem = items[0];
+		var lastItem = items[items.length - 1];
+		var active = document.activeElement;
+
+		if (event.shiftKey) {
+			if (active === firstItem) {
+				event.preventDefault();
+				closeBtn.focus();
+			} else if (active === closeBtn || !container.contains(active)) {
+				event.preventDefault();
+				lastItem.focus();
+			}
+		} else {
+			if (active === lastItem) {
+				event.preventDefault();
+				closeBtn.focus();
+			} else if (active === closeBtn || !container.contains(active)) {
+				event.preventDefault();
+				firstItem.focus();
+			}
+		}
+	}
 
 	function closeMenu() {
 		if (toggle && nav && nav.classList.contains('toggled')) {
@@ -34,6 +76,23 @@
 			toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
 			nav.classList.toggle('toggled', willOpen);
 		});
+
+		// Desktop keyboard submenu support (.is-focused on ancestor menu items).
+		nav.addEventListener('focusin', function (event) {
+			var item = event.target.closest('li');
+			while (item && nav.contains(item)) {
+				item.classList.add('is-focused');
+				item = item.parentElement ? item.parentElement.closest('li') : null;
+			}
+		});
+		nav.addEventListener('focusout', function (event) {
+			var next = event.relatedTarget;
+			Array.prototype.slice.call(nav.querySelectorAll('li.is-focused')).forEach(function (li) {
+				if (!next || !li.contains(next)) {
+					li.classList.remove('is-focused');
+				}
+			});
+		});
 	}
 
 	if (searchToggle && searchWrap) {
@@ -52,6 +111,17 @@
 	}
 
 	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Tab' || event.keyCode === 9) {
+			if (toggle && nav && nav.classList.contains('toggled') && isVisible(toggle)) {
+				trapCycle(event, toggle, nav);
+				return;
+			}
+			if (searchToggle && searchWrap && searchWrap.classList.contains('is-open') && isVisible(searchToggle)) {
+				trapCycle(event, searchToggle, searchWrap);
+				return;
+			}
+		}
+
 		if (event.key !== 'Escape') {
 			return;
 		}
@@ -66,6 +136,30 @@
 			if (toggle) {
 				toggle.focus();
 			}
+		}
+	});
+
+	// Close open mobile menu or search automatically if focus moves outside via non-Tab navigation.
+	document.addEventListener('focusin', function (event) {
+		var target = event.target;
+		if (toggle && nav && nav.classList.contains('toggled') && isVisible(toggle)) {
+			if (target !== toggle && !toggle.contains(target) && !nav.contains(target)) {
+				closeMenu();
+			}
+		}
+		if (searchToggle && searchWrap && searchWrap.classList.contains('is-open') && isVisible(searchToggle)) {
+			if (target !== searchToggle && !searchToggle.contains(target) && !searchWrap.contains(target)) {
+				closeSearch();
+			}
+		}
+	});
+
+	window.addEventListener('resize', function () {
+		if (toggle && !isVisible(toggle)) {
+			closeMenu();
+		}
+		if (searchToggle && !isVisible(searchToggle)) {
+			closeSearch();
 		}
 	});
 
