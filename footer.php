@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							sprintf(
 								/* translators: %s: Theme author link. */
 								__( 'WordPress Theme by %s', 'senja-store' ),
-								'<a href="' . esc_url( 'https://www.digitaluna.co.id/' ) . '">' . esc_html( 'Digitaluna' ) . '</a>'
+								'<a href="' . esc_url( 'https://www.digitaluna.co.id/' ) . '">' . esc_html( 'Komara' ) . '</a>'
 							),
 							array(
 								'a' => array(

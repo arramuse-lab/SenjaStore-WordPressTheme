@@ -38,7 +38,7 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 == Changelog ==
 
 = 1.2.4 =
-* Updated theme Author to Digitaluna, `Author URI` to `https://www.digitaluna.co.id/`, and footer credit to "WordPress Theme by Digitaluna".
+* Updated theme `Author URI` and footer credit link ("WordPress Theme by Komara") to `https://www.digitaluna.co.id/`.
 
 = 1.2.3 =
 * Fixed mobile menu and mobile search keyboard navigation by trapping Tab and Shift+Tab focus between menu items and the close toggle button, and auto-closing on outside focus.
