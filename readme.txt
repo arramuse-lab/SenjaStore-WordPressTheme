@@ -3,7 +3,7 @@ Contributors: arramuse
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
@@ -37,15 +37,13 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 
 == Changelog ==
 
-= 1.2.4 =
-* Updated theme `Author URI` and footer credit link ("WordPress Theme by Komara") to `https://www.digitaluna.co.id/`.
-* Fixed skip-to-content link visibility on keyboard focus, improved footer keyboard focus outline contrast, fixed Liquid Glass block-style CSS variables/backdrop-filter, and hardened overflow wrapping for hero, promo, submenu, and `<pre>` elements.
-
 = 1.2.3 =
 * Fixed mobile menu and mobile search keyboard navigation by trapping Tab and Shift+Tab focus between menu items and the close toggle button, and auto-closing on outside focus.
-* Updated footer credit with an optional Customizer visibility toggle (`Show footer theme credit`).
+* Fixed skip-to-content link visibility on keyboard focus and improved footer keyboard focus outline contrast.
+* Updated `Author URI` and footer credit link ("WordPress Theme by Komara") to `https://www.digitaluna.co.id/`, with an optional Customizer visibility toggle (`Show footer theme credit`).
 * Added required `Stable tag` header to `readme.txt`.
-* Fixed long unbroken title overflow across post/page headings, cards, grids, breadcrumbs, widgets, comments, and post navigation.
+* Fixed long unbroken title overflow across post/page headings, cards, grids, hero, promos, desktop submenus, breadcrumbs, widgets, comments, post navigation, and `<pre>` blocks.
+* Fixed Liquid Glass block-style CSS variables and `backdrop-filter`.
 
 = 1.2.2 =
 * Added "Developer by : Komara" author link (`https://github.com/arramuse-lab`) in the footer alongside the site copyright.
