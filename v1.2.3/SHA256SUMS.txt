@@ -1,2 +1,1 @@
-63da9854a8f1bd3fd35510b0e8301387098d622657b11df306b3b87fff49d103  senja-store.zip
-b1f6f883cf7692446aaf6c645a6e003621347f46cb56c5d9fffcd588cf236ac4  companion-for-senja-store.zip
+9bd8f0ad88af75b5f2190d502d95e863a417ae4185f2e8aecf552123ec5e0c67  senja-store.zip
