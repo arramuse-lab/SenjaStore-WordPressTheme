@@ -54,7 +54,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/download/v1.2.4/senja-store.zip) from the [v1.2.4 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.4/senja-store.zip) from the [v1.2.4 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and homepage sections.
 
