@@ -5,7 +5,7 @@
 - 🌐 **Live Demo (GitHub Pages):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
 - 🧪 **Live WordPress Playground (WP Admin + Customizer):** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json
 - 🛒 **Live WordPress + WooCommerce Playground:** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json
-- 📦 **Latest Release (`v1.2.3`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3
+- 📦 **Latest Release (`v1.2.4`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4
 
 <img alt="Senja WordPress theme" src="demo.png">
 
@@ -13,7 +13,7 @@
 
 **Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm sunset tones and customizable **Liquid Glass** frosted surfaces. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
 
-## What’s Included in v1.2.3
+## What’s Included in v1.2.4
 
 ### Liquid Glass & Customizer Controls
 Customize the entire storefront palette live under **Appearance → Customize → Home Sections → Colours & Liquid Glass**:
@@ -54,7 +54,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.2/senja-store.zip) from the [v1.2.2 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.2) (or package the latest `v1.2.4` source directly from `main`).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/download/v1.2.4/senja-store.zip) from the [v1.2.4 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and homepage sections.
 

@@ -130,6 +130,8 @@ p { margin: 0 0 1em; }
 a { color: var(--senja-primary-dark); text-decoration: none; }
 a:hover, a:focus { color: var(--senja-primary); text-decoration: underline; }
 img { max-width: 100%; height: auto; }
+pre { max-width: 100%; overflow-x: auto; }
+table { max-width: 100%; }
 ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 button, input, select, textarea { font: inherit; color: inherit; }
 input[type="search"], input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="tel"], textarea, select {
@@ -173,18 +175,23 @@ input[type="submit"]:hover, button[type="submit"]:hover, .button:hover, .senja-b
 .screen-reader-text {
 	border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%);
 	height: 1px; margin: -1px; overflow: hidden; padding: 0;
-	position: absolute; width: 1px; word-wrap: normal;
+	position: absolute; width: 1px; word-wrap: normal !important;
 }
-.skip-link {
-	position: absolute; left: 1rem; top: -100px; z-index: 100000;
+.screen-reader-text:focus,
+.skip-link:focus {
 	background: var(--senja-primary); color: #fff !important;
-	padding: 0.7em 1.2em; border-radius: 0 0 10px 10px; font-weight: 700;
+	clip: auto !important; clip-path: none; display: block;
+	height: auto; left: 1rem; margin: 0; overflow: visible;
+	padding: 0.7em 1.2em; text-decoration: none; top: 0;
+	width: auto; z-index: 100000; border-radius: 0 0 10px 10px; font-weight: 700;
 }
-.skip-link:focus { top: 0; text-decoration: none; }
+.admin-bar .skip-link:focus { top: 32px; }
+@media (max-width: 782px) { .admin-bar .skip-link:focus { top: 46px; } }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 	outline: 3px solid var(--senja-primary);
 	outline-offset: 2px;
 }
+.skip-link:focus-visible { outline-color: #fde68a; }
 .main-navigation a:focus-visible, .senja-category-pills a:focus-visible { outline-color: var(--senja-accent); }
 
 /* ---------- Layout ---------- */
@@ -200,7 +207,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- Breadcrumbs ---------- */
 .senja-breadcrumbs { margin: 0 0 1.25rem; font-size: 0.875rem; color: var(--senja-muted); min-width: 0; word-wrap: break-word; overflow-wrap: anywhere; }
 .senja-breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-.senja-breadcrumbs li { min-width: 0; word-wrap: break-word; overflow-wrap: anywhere; }
+.senja-breadcrumbs li { min-width: 0; max-width: 100%; word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }
 .senja-breadcrumbs li + li::before { content: "/"; margin-right: 0.45rem; color: var(--senja-muted); }
 .senja-breadcrumbs a { color: var(--senja-primary-dark); font-weight: 600; }
 
@@ -228,7 +235,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 	display: flex; align-items: center; gap: 1.5rem;
 	max-width: 1280px; margin: 0 auto; padding: 0.9rem 20px; flex-wrap: wrap;
 }
-.site-branding { display: flex; align-items: center; gap: 0.7rem; flex: 0 1 auto; min-width: 0; }
+.site-branding { display: flex; align-items: center; gap: 0.7rem; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .site-branding-text { min-width: 0; }
 .site-branding .custom-logo { max-height: 48px; width: auto; }
 .site-title { font-family: var(--senja-font-heading); font-size: 1.7rem; font-weight: 700; margin: 0; line-height: 1.15; word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }
@@ -285,7 +292,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .main-navigation a:hover, .main-navigation a:focus { color: var(--senja-primary-dark); text-decoration: none; }
 .main-navigation .current-menu-item > a, .main-navigation .current_page_item > a { color: var(--senja-primary-dark); box-shadow: inset 0 -3px 0 var(--senja-accent); }
 .main-navigation ul ul {
-	display: none; position: absolute; left: 0; top: 100%; min-width: 220px;
+	display: none; position: absolute; left: 0; top: 100%; min-width: 220px; max-width: 300px;
 	background: rgba(255, 255, 255, 0.94);
 	border: 1px solid var(--senja-glass-border); border-radius: 20px;
 	box-shadow: var(--senja-glass-shadow-lg); z-index: 999; flex-direction: column; padding: 0.4rem;
@@ -334,10 +341,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 	content: ""; position: absolute; inset: 0; pointer-events: none;
 	background: radial-gradient(560px 180px at 18% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
 }
-.senja-hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; padding: 3rem; }
+.senja-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: center; padding: 3rem; }
+.senja-hero-inner > * { min-width: 0; }
 .senja-hero-eyebrow { color: #9a3412; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; margin: 0 0 0.8em; }
 .senja-hero h1, .senja-hero .senja-hero-title { color: var(--senja-ink); font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 0 0 0.5em; }
-.senja-hero p { color: #1f2937; font-size: 1.1rem; }
+.senja-hero p { color: #1f2937; font-size: 1.1rem; word-wrap: break-word; overflow-wrap: anywhere; }
 .senja-hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
 .senja-hero-visual {
 	border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3;
@@ -351,17 +359,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .senja-section { margin: 0 0 3rem; }
 .senja-section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 .senja-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+.senja-section-head > * { min-width: 0; max-width: 100%; }
 .senja-section-head h2 { margin: 0; font-size: 1.7rem; }
 .senja-section-head a { font-weight: 700; font-size: 0.95rem; }
 
 /* ---------- Promo cards: glass, asymmetric 2-col ---------- */
-.senja-promos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.4rem; }
+.senja-promos { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.4rem; }
 .senja-promo {
-	position: relative; overflow: hidden;
+	position: relative; overflow: hidden; min-width: 0;
 	border: 1px solid var(--senja-glass-border);
 	border-radius: var(--senja-radius-lg); padding: 2rem; min-height: 220px;
 	display: flex; flex-direction: column; justify-content: flex-end; color: var(--senja-ink);
 	box-shadow: var(--senja-glass-shadow-lg);
+	word-wrap: break-word; overflow-wrap: anywhere;
 }
 .senja-promo::before {
 	content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -443,7 +453,7 @@ ul.products li.product,
 
 /* ---------- Blog / posts ---------- */
 .senja-post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
-.senja-post-grid article, article.post, article.page {
+.senja-post-grid article, article.post, article.page, article.hentry {
 	min-width: 0;
 	background: var(--senja-glass-bg-strong);
 	border: 1px solid var(--senja-glass-border);
@@ -452,7 +462,7 @@ ul.products li.product,
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 }
-article.post, article.page { margin-bottom: 2.5rem; padding: 1.4rem; }
+article.post, article.page, article.hentry { margin-bottom: 2.5rem; padding: 1.4rem; }
 .senja-post-grid article { margin-bottom: 0; padding: 1.2rem; }
 .entry-header, .page-header { margin-bottom: 1rem; min-width: 0; }
 .entry-title, .page-title, .comments-title { word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }
@@ -524,7 +534,9 @@ article.post, article.page { margin-bottom: 2.5rem; padding: 1.4rem; }
 .site-footer .widget-title { color: #fff; }
 .site-footer a { color: #fde68a; }
 .site-footer a:hover { color: #fff; }
+.site-footer a:focus-visible, .site-footer button:focus-visible, .site-footer input:focus-visible { outline-color: #fde68a; }
 .senja-footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.2); padding: 1.2rem 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; }
+.senja-footer-bottom .site-info { min-width: 0; max-width: 100%; word-wrap: break-word; overflow-wrap: anywhere; }
 .senja-footer-bottom .footer-menu ul { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; flex-wrap: wrap; }
 
 /* ---------- 404 / search ---------- */
@@ -533,6 +545,7 @@ article.post, article.page { margin-bottom: 2.5rem; padding: 1.4rem; }
 	background: var(--senja-glass-bg-strong);
 	border: 1px solid var(--senja-glass-border); border-radius: var(--senja-radius-lg);
 	box-shadow: var(--senja-glass-shadow-lg);
+	word-wrap: break-word; overflow-wrap: anywhere;
 }
 .senja-not-found h1 { font-size: 3rem; }
 
@@ -567,7 +580,7 @@ article.post, article.page { margin-bottom: 2.5rem; padding: 1.4rem; }
 	.main-navigation { display: none; }
 	.main-navigation.toggled { display: block; max-height: calc(100vh - 4.5rem); max-height: calc(100dvh - 4.5rem); overflow-y: auto; }
 	.main-navigation ul { flex-direction: column; padding: 0.35rem 0; }
-	.main-navigation ul ul { position: static; display: none; box-shadow: none; border: 0; background: transparent; padding: 0 0 0 1rem; }
+	.main-navigation ul ul { position: static; display: none; min-width: 0; max-width: none; box-shadow: none; border: 0; background: transparent; padding: 0 0 0 1rem; }
 	.main-navigation.toggled ul ul { display: flex; }
 	.senja-category-pills { padding: 0.5rem 0; }
 	.senja-category-pills .senja-container { padding: 0 14px; }
@@ -604,9 +617,9 @@ article.post, article.page { margin-bottom: 2.5rem; padding: 1.4rem; }
 
 /* ---------- Optional Custom Header & Block Styles ---------- */
 .senja-custom-header { padding: 1rem 0 0; }
-.senja-custom-header-img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: var(--senja-radius); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: var(--senja-shadow-md); }
-.is-style-senja-liquid-glass { background: rgba(var(--senja-glass-rgb, 255, 255, 255), var(--senja-glass-alpha, 0.74)); backdrop-filter: blur(var(--senja-glass-blur, 14px)); -webkit-backdrop-filter: blur(var(--senja-glass-blur, 14px)); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: var(--senja-radius); padding: 1.5rem; box-shadow: var(--senja-shadow-md); }
-.wp-block-button.is-style-senja-glass-outline .wp-block-button__link { background: rgba(var(--senja-glass-rgb, 255, 255, 255), var(--senja-glass-alpha, 0.74)); backdrop-filter: blur(var(--senja-glass-blur, 14px)); -webkit-backdrop-filter: blur(var(--senja-glass-blur, 14px)); color: var(--senja-primary-dark); border: 1.5px solid var(--senja-primary); border-radius: 999px; font-weight: 700; }
+.senja-custom-header-img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: var(--senja-radius); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: var(--senja-glass-shadow); }
+.is-style-senja-liquid-glass { background: var(--senja-glass-bg-strong); backdrop-filter: var(--senja-glass-blur); -webkit-backdrop-filter: var(--senja-glass-blur); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: var(--senja-radius); padding: 1.5rem; box-shadow: var(--senja-glass-shadow); }
+.wp-block-button.is-style-senja-glass-outline .wp-block-button__link { background: var(--senja-glass-bg-strong); backdrop-filter: var(--senja-glass-blur); -webkit-backdrop-filter: var(--senja-glass-blur); color: var(--senja-primary-dark); border: 1.5px solid var(--senja-primary); border-radius: 999px; font-weight: 700; }
 .wp-block-button.is-style-senja-glass-outline .wp-block-button__link:hover { background: var(--senja-primary); color: #ffffff; }
 
 @media (prefers-reduced-motion: reduce) {

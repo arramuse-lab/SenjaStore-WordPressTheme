@@ -39,6 +39,7 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 
 = 1.2.4 =
 * Updated theme `Author URI` and footer credit link ("WordPress Theme by Komara") to `https://www.digitaluna.co.id/`.
+* Fixed skip-to-content link visibility on keyboard focus, improved footer keyboard focus outline contrast, fixed Liquid Glass block-style CSS variables/backdrop-filter, and hardened overflow wrapping for hero, promo, submenu, and `<pre>` elements.
 
 = 1.2.3 =
 * Fixed mobile menu and mobile search keyboard navigation by trapping Tab and Shift+Tab focus between menu items and the close toggle button, and auto-closing on outside focus.
