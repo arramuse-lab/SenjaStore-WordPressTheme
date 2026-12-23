@@ -3,7 +3,7 @@ Contributors: arramuse
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
@@ -37,9 +37,12 @@ Go to Appearance > Customize > Home Sections. Each section (hero, categories, fe
 
 == Changelog ==
 
+= 1.2.4 =
+* Updated theme Author to Digitaluna, `Author URI` to `https://www.digitaluna.co.id/`, and footer credit to "WordPress Theme by Digitaluna".
+
 = 1.2.3 =
 * Fixed mobile menu and mobile search keyboard navigation by trapping Tab and Shift+Tab focus between menu items and the close toggle button, and auto-closing on outside focus.
-* Updated footer credit to "WordPress Theme by Komara" (`https://www.digitaluna.co.id/`, matching `Author URI`) with an optional Customizer visibility toggle.
+* Updated footer credit with an optional Customizer visibility toggle (`Show footer theme credit`).
 * Added required `Stable tag` header to `readme.txt`.
 * Fixed long unbroken title overflow across post/page headings, cards, grids, breadcrumbs, widgets, comments, and post navigation.
 

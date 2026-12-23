@@ -54,7 +54,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.3/senja-store.zip) from the [v1.2.3 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.2/senja-store.zip) from the [v1.2.2 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.2) (or package the latest `v1.2.4` source directly from `main`).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and homepage sections.
 
@@ -67,7 +67,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 
 | Branch | Contents |
 | --- | --- |
-| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.2.3`) |
+| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.2.4`) |
 | [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `senja-store-companion` plugin (`v1.0.0`) |
 | [`releases`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/releases) | Pre-packaged `.zip` downloads and `SHA256SUMS.txt` |
 | [`gh-pages`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/gh-pages) | Live static storefront demo and WordPress Playground blueprints |
