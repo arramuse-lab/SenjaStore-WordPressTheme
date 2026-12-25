@@ -3,7 +3,14 @@
 Pre-packaged, ready-to-upload WordPress `.zip` archives kept separate from `main` so the main theme branch remains 100% clean for WordPress.org Theme Directory compliance and WordPress Playground.
 
 
-## v1.2.3 (WordPress.org Theme Review — Latest)
+## v1.2.4 (Latest)
+
+| Package | Version | Purpose | Direct Download |
+| --- | --- | --- | --- |
+| `senja-store.zip` | 1.2.4 | WordPress.org-compliant theme (`senja-store/`, all reviewer recommendations addressed) | [Download `senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.4/senja-store.zip) |
+| `SHA256SUMS.txt` | 1.2.4 | SHA-256 verification checksums | [View `SHA256SUMS.txt`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.4/SHA256SUMS.txt) |
+
+## v1.2.3 (WordPress.org Initial Live Approval)
 
 | Package | Version | Purpose | Direct Download |
 | --- | --- | --- | --- |
