@@ -22,12 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'senja-store' ); ?></a>
 
 <?php
-$senja_store_announcement = senja_store_get_option( 'senja_announcement_text', '' );
-if ( '' === $senja_store_announcement ) {
-	$senja_store_announcement = __( 'Free shipping on orders over $50', 'senja-store' );
-}
-$senja_has_primary_menu  = has_nav_menu( 'primary' );
-$senja_use_site_title_h1 = false;
+$senja_store_announcement = trim( (string) senja_store_get_option( 'senja_announcement_text', '' ) );
+$senja_has_primary_menu   = has_nav_menu( 'primary' );
+$senja_use_site_title_h1  = false;
 if ( is_front_page() && ( is_paged() || ! senja_store_get_option( 'senja_hero_show', true ) ) ) {
 	if ( is_home() ) {
 		$senja_use_site_title_h1 = true;
@@ -38,7 +35,9 @@ if ( is_front_page() && ( is_paged() || ! senja_store_get_option( 'senja_hero_sh
 	}
 }
 ?>
-<div class="senja-announcement"><p><?php echo esc_html( $senja_store_announcement ); ?></p></div>
+<?php if ( '' !== $senja_store_announcement ) : ?>
+	<div class="senja-announcement"><p><?php echo esc_html( $senja_store_announcement ); ?></p></div>
+<?php endif; ?>
 
 <header id="masthead" class="site-header">
 	<div class="senja-header-inner">

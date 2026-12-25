@@ -2,10 +2,10 @@
 
 **Showcase your best products in a storefront that feels like golden hour.**
 
-- 🌐 **Live Demo (GitHub Pages):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
+- 🌐 **Theme Homepage:** https://www.digitaluna.co.id/senja-store/
 - 🧪 **Live WordPress Playground (WP Admin + Customizer):** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json
 - 🛒 **Live WordPress + WooCommerce Playground:** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json
-- 📦 **Latest Release (`v1.2.3`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3
+- 📦 **Latest Release (`v1.2.4`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4
 
 <img alt="Senja WordPress theme" src="demo.png">
 
@@ -13,7 +13,7 @@
 
 **Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm sunset tones and customizable **Liquid Glass** frosted surfaces. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
 
-## What’s Included in v1.2.3
+## What’s Included in v1.2.4
 
 ### Liquid Glass & Customizer Controls
 Customize the entire storefront palette live under **Appearance → Customize → Home Sections → Colours & Liquid Glass**:
@@ -25,7 +25,7 @@ Customize the entire storefront palette live under **Appearance → Customize �
   - **Forest Dew** (Emerald `#059669` & Mint `#14B8A6`)
   - **Custom Liquid Glass** (full colour control)
 - **Fine-Grained Glass Tuning:** Frosted surface tint colour, ambient glow 1 & 2 colours, surface opacity slider (`45%–95%`), and backdrop blur slider (`0–28px`).
-- **Brand & Storefront Controls:** Primary accent colour (with auto-derived darker hover shade), top announcement bar text, editable Hero copy/CTA, and individual visibility toggles for Categories, Featured Products, Promo Cards, Trust Bar, and Latest Posts.
+- **Brand & Storefront Controls:** Primary accent colour (with auto-derived darker hover shade), optional top announcement bar (hidden automatically when empty), editable Hero copy/CTA/image (with static front page featured image fallback), and individual visibility toggles for Categories, Featured Products, Promo Cards, Trust Bar, Latest Posts, and footer theme credit.
 
 ### Mobile-First Compact Navigation
 - **Single-Row Sticky Mobile Header:** Compact bar featuring brand logo + icon triggers for Search dropdown, Account, Cart (with live AJAX count badge), and Menu toggle.
@@ -38,7 +38,7 @@ Customize the entire storefront palette live under **Appearance → Customize �
 - **Native WordPress Support:** Built-in `starter-content`, `wp-block-styles`, `editor-styles` (`assets/css/editor-style.css`), `theme.json`, semantic presentational breadcrumbs (`inc/breadcrumbs.php`), child theme friendliness, and 3 bundled block patterns (`Hero`, `Promo Cards`, `Trust Bar`).
 
 ### Performance, Core Web Vitals & Accessibility
-- **Self-Hosted Variable Fonts:** Local `Fraunces` and `Plus Jakarta Sans` WOFF2 fonts (SIL OFL 1.1) with `font-display: optional` and preload — zero third-party font requests, 0 CLS, GDPR-ready.
+- **Self-Hosted Variable Fonts:** Local `Fraunces` and `Plus Jakarta Sans` WOFF2 fonts (SIL OFL 1.1 with bundled `OFL.txt` license files) with `font-display: optional` and preload — zero third-party font requests, 0 CLS, GDPR-ready.
 - **Optimized Delivery:** LCP hero/featured image preloading with `fetchpriority="high"`, WebP `<picture>` with JPEG fallback, minified CSS/JS loaded with native `defer`, `content-visibility: auto` for offscreen sections, GPU-composited ambient mesh, and zero jQuery.
 - **Accessible by Default:** WCAG AA colour contrast, skip-to-content link, semantic landmarks, ARIA states on interactive controls, and keyboard focus management.
 
@@ -54,7 +54,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.3/senja-store.zip) from the [v1.2.3 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.3).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.4/senja-store.zip) from the [v1.2.4 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and homepage sections.
 
@@ -67,7 +67,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 
 | Branch | Contents |
 | --- | --- |
-| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.2.3`) |
+| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.2.4`) |
 | [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `senja-store-companion` plugin (`v1.0.0`) |
 | [`releases`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/releases) | Pre-packaged `.zip` downloads and `SHA256SUMS.txt` |
 | [`gh-pages`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/gh-pages) | Live static storefront demo and WordPress Playground blueprints |

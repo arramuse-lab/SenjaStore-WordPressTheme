@@ -3,7 +3,7 @@ Contributors: arramuse
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
@@ -12,9 +12,9 @@ Senja Store is a clean, fast WooCommerce storefront theme with a customisable ho
 
 == Description ==
 
-Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product sliders and a trust bar. It works without WooCommerce too.
+Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product grids and a trust bar. It works without WooCommerce too.
 
-The homepage has a left-aligned hero, a category pill row, featured products, two promo cards in an asymmetric layout, a trust bar and the latest posts. Colours, hero text and each home section can be changed from the Customizer. The theme is fully translatable, keyboard accessible, and responsive from mobile to desktop.
+The homepage has a left-aligned hero, a category pill row, featured products, two promo cards in an asymmetric layout, a trust bar and the latest posts. Colours, hero text, hero image and each home section can be changed from the Customizer. The theme is fully translatable, keyboard accessible, and responsive from mobile to desktop.
 
 AI assistance disclosure:  The draft was reviewed and edited by a human before submission.
 
@@ -23,19 +23,28 @@ AI assistance disclosure:  The draft was reviewed and edited by a human before s
 1. In your admin panel, go to Appearance > Themes and click the Add New button.
 2. Click Upload Theme and Choose File, then select the theme's .zip file. Click Install Now.
 3. Click Activate to use your new theme right away.
-4. Go to Appearance > Customize to set the hero text, colours and home sections.
+4. Go to Appearance > Customize to set the hero text, hero image, colours and home sections.
 
 == Frequently Asked Questions ==
 
 = Does Senja Store work without WooCommerce? =
 
-Yes. Without WooCommerce the shop sections show placeholder product cards, and the blog, pages and Customizer still work normally. Install WooCommerce from WordPress.org to show real products.
+Yes. Without WooCommerce, visitors see a clean blog and editorial layout with real post categories and a neutral search bar, while site administrators see an optional storefront preview. Install WooCommerce from WordPress.org to show real products.
 
 = How do I change the homepage sections? =
 
-Go to Appearance > Customize > Home Sections. Each section (hero, categories, featured products, promos, trust bar, blog) can be shown or hidden, and the hero title, subtitle and button can be edited.
+Go to Appearance > Customize > Home Sections. Each section (hero, categories, featured products, promos, trust bar, blog) can be shown or hidden, and the hero title, subtitle, button, and image can be edited.
 
 == Changelog ==
+
+= 1.2.4 =
+* Added a Customizer **Hero image** media control (`Appearance > Customize > Home Sections > Hero`) with automatic fallback to the static front page featured image, and replaced the bundled placeholder artwork with a neutral Liquid Glass illustration without theme-name text.
+* Hidden the announcement bar automatically whenever **Announcement bar text** is empty (no forced default shipping text).
+* Restricted WooCommerce sample product/storefront placeholders and installation notice to users with the `install_plugins` capability, replaced non-WooCommerce category pills with real post categories (hidden when empty), removed dead homepage links, and switched the search field to a neutral `Search…` placeholder when WooCommerce is inactive.
+* Updated `search.php` to render all post types (including pages) as summary cards (`<h2>` linked title + excerpt) so search result pages keep a single `<h1>`.
+* Bundled the SIL Open Font License 1.1 text files (`assets/fonts/fraunces-OFL.txt` and `assets/fonts/plus-jakarta-sans-OFL.txt`) alongside the self-hosted fonts.
+* Removed unused `.senja-slider-wrap` / `.senja-slider-btn` CSS and JS and updated descriptions to reference product grids.
+* Updated `Theme URI` to `https://www.digitaluna.co.id/senja-store/`.
 
 = 1.2.3 =
 * Fixed mobile menu and mobile search keyboard navigation by trapping Tab and Shift+Tab focus between menu items and the close toggle button, and auto-closing on outside focus.
@@ -99,6 +108,6 @@ Senja Store is an original work by Komara, inspired by general storefront patter
 
 == Resources ==
 
-* Fraunces font (assets/fonts/fraunces-latin.woff2): Copyright 2020 The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1, https://github.com/undercasetype/Fraunces
-* Plus Jakarta Sans font (assets/fonts/plus-jakarta-sans-latin.woff2): Copyright 2020 The Plus Jakarta Sans Project Authors (Tokotype), SIL Open Font License 1.1, https://github.com/tokotype/PlusJakartaSans
+* Fraunces font (assets/fonts/fraunces-latin.woff2, license text in assets/fonts/fraunces-OFL.txt): Copyright 2018 The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1, https://github.com/undercasetype/Fraunces
+* Plus Jakarta Sans font (assets/fonts/plus-jakarta-sans-latin.woff2, license text in assets/fonts/plus-jakarta-sans-OFL.txt): Copyright 2020 The Plus Jakarta Sans Project Authors (Tokotype), SIL Open Font License 1.1, https://github.com/tokotype/PlusJakartaSans
 * Placeholder images (assets/images/placeholder.jpg, assets/images/placeholder.webp): Copyright 2026 Komara, original work bundled with the theme, GNU General Public License v2 or later.

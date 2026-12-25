@@ -37,6 +37,24 @@ add_action( 'wp_head', 'senja_store_preload_local_fonts', 1 );
  */
 function senja_store_preload_lcp_image() {
 	if ( is_front_page() && ! is_paged() && senja_store_get_option( 'senja_hero_show', true ) ) {
+		$hero_image_id = senja_store_get_hero_image_id();
+		if ( $hero_image_id > 0 ) {
+			$src = wp_get_attachment_image_url( $hero_image_id, 'large' );
+			if ( $src ) {
+				$srcset = wp_get_attachment_image_srcset( $hero_image_id, 'large' );
+				$sizes  = wp_get_attachment_image_sizes( $hero_image_id, 'large' );
+				echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '"';
+				if ( $srcset ) {
+					echo ' imagesrcset="' . esc_attr( $srcset ) . '"';
+				}
+				if ( $sizes ) {
+					echo ' imagesizes="' . esc_attr( $sizes ) . '"';
+				}
+				echo ' fetchpriority="high">' . "\n";
+				return;
+			}
+		}
+
 		$webp_path = get_template_directory() . '/assets/images/placeholder.webp';
 		if ( file_exists( $webp_path ) ) {
 			printf(
@@ -92,6 +110,29 @@ function senja_store_attachment_image_attributes( $attr ) {
 	return $attr;
 }
 add_filter( 'wp_get_attachment_image_attributes', 'senja_store_attachment_image_attributes' );
+
+/**
+ * Render the hero image (Customizer selection, front page featured image, or neutral placeholder).
+ *
+ * @param string $fallback_alt Fallback alt text when using the placeholder or an image without alt text.
+ */
+function senja_store_hero_image( $fallback_alt ) {
+	$hero_image_id = senja_store_get_hero_image_id();
+	if ( $hero_image_id > 0 ) {
+		$attrs = array(
+			'loading'       => 'eager',
+			'decoding'      => 'async',
+			'fetchpriority' => 'high',
+		);
+		$existing_alt = trim( (string) get_post_meta( $hero_image_id, '_wp_attachment_image_alt', true ) );
+		if ( '' === $existing_alt ) {
+			$attrs['alt'] = $fallback_alt;
+		}
+		echo wp_get_attachment_image( $hero_image_id, 'large', false, $attrs );
+		return;
+	}
+	senja_store_placeholder_picture( $fallback_alt, true );
+}
 
 /**
  * Render an optimized placeholder picture element (WebP with JPEG fallback).

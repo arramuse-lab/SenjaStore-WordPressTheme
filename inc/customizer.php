@@ -109,6 +109,25 @@ function senja_store_customize_register( $wp_customize ) {
 			'type'    => 'url',
 		)
 	);
+	$wp_customize->add_setting(
+		'senja_hero_image',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'senja_hero_image',
+			array(
+				'label'       => esc_html__( 'Hero image', 'senja-store' ),
+				'description' => esc_html__( 'Select a custom hero image. If empty, the static front page featured image is used when available.', 'senja-store' ),
+				'section'     => 'senja_hero_section',
+				'mime_type'   => 'image',
+			)
+		)
+	);
 
 	// Colours & Liquid Glass.
 	$wp_customize->add_section(
@@ -267,9 +286,10 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'senja_announcement_text',
 		array(
-			'label'   => esc_html__( 'Announcement bar text', 'senja-store' ),
-			'section' => 'senja_colours_section',
-			'type'    => 'text',
+			'label'       => esc_html__( 'Announcement bar text', 'senja-store' ),
+			'description' => esc_html__( 'Leave empty to hide the announcement bar.', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'text',
 		)
 	);
 

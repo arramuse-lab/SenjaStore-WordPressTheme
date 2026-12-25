@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SENJA_STORE_VERSION', '1.2.3' );
+define( 'SENJA_STORE_VERSION', '1.2.4' );
 
 /**
  * Get a theme option with a default value.
@@ -25,6 +25,7 @@ function senja_store_get_option( $key, $fallback = '' ) {
 		'senja_hero_subtitle'        => '',
 		'senja_hero_button_text'     => '',
 		'senja_hero_button_url'      => '',
+		'senja_hero_image'           => 0,
 		'senja_primary_color'        => '#0F766E',
 		'senja_glass_preset'         => 'senja',
 		'senja_glass_tint_color'     => '#FFFFFF',
@@ -44,6 +45,28 @@ function senja_store_get_option( $key, $fallback = '' ) {
 		$fallback = $defaults[ $key ];
 	}
 	return get_theme_mod( $key, $fallback );
+}
+
+/**
+ * Resolve the hero image attachment ID from the Customizer or static front page featured image.
+ *
+ * @return int Attachment ID, or 0 if no custom image is set.
+ */
+function senja_store_get_hero_image_id() {
+	$hero_image_id = absint( senja_store_get_option( 'senja_hero_image', 0 ) );
+	if ( $hero_image_id > 0 && wp_attachment_is_image( $hero_image_id ) ) {
+		return $hero_image_id;
+	}
+	if ( 'page' === get_option( 'show_on_front' ) ) {
+		$front_id = (int) get_option( 'page_on_front' );
+		if ( $front_id > 0 && has_post_thumbnail( $front_id ) ) {
+			$thumb_id = (int) get_post_thumbnail_id( $front_id );
+			if ( $thumb_id > 0 && wp_attachment_is_image( $thumb_id ) ) {
+				return $thumb_id;
+			}
+		}
+	}
+	return 0;
 }
 
 /**
@@ -279,11 +302,10 @@ function senja_store_setup() {
 				'blog',
 			),
 			'theme_mods' => array(
-				'senja_hero_title'        => __( 'Everyday essentials, beautifully made', 'senja-store' ),
-				'senja_hero_subtitle'     => __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' ),
-				'senja_hero_button_text'  => __( 'Shop Now', 'senja-store' ),
-				'senja_announcement_text' => __( 'Free shipping on orders over $50', 'senja-store' ),
-				'senja_glass_preset'      => 'senja',
+				'senja_hero_title'       => __( 'Everyday essentials, beautifully made', 'senja-store' ),
+				'senja_hero_subtitle'    => __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' ),
+				'senja_hero_button_text' => __( 'Shop Now', 'senja-store' ),
+				'senja_glass_preset'     => 'senja',
 			),
 			'nav_menus'  => array(
 				'primary' => array(

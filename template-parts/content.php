@@ -71,7 +71,14 @@ $senja_is_singular_view = empty( $args['is_card'] )
 		?>
 	</div>
 
-	<footer class="entry-footer">
-		<?php senja_store_entry_footer(); ?>
-	</footer>
+	<?php
+	ob_start();
+	senja_store_entry_footer();
+	$senja_entry_footer = trim( (string) ob_get_clean() );
+	if ( '' !== $senja_entry_footer ) :
+		?>
+		<footer class="entry-footer">
+			<?php echo $senja_entry_footer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in senja_store_entry_footer(). ?>
+		</footer>
+	<?php endif; ?>
 </article>

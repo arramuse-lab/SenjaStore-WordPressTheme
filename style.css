@@ -1,10 +1,10 @@
 /*
 Theme Name: Senja Store
-Theme URI: https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
+Theme URI: https://www.digitaluna.co.id/senja-store/
 Author: Komara
 Author URI: https://www.digitaluna.co.id/
-Description: Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product sliders and a trust bar. It works without WooCommerce too.
-Version: 1.2.3
+Description: Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product grids and a trust bar. It works without WooCommerce too.
+Version: 1.2.4
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -427,15 +427,6 @@ ul.products li.product,
 	font-size: 0.75rem; font-weight: 700; padding: 0.3em 0.8em; min-height: 0; line-height: 1.4;
 }
 .woocommerce ul.products li.product .star-rating { color: var(--senja-accent); margin: 0 auto 0.6rem; }
-.senja-slider-wrap { position: relative; }
-.senja-slider-btn {
-	position: absolute; top: 42%; z-index: 5; width: 44px; height: 44px; border-radius: 50%;
-	background: rgba(255, 255, 255, 0.88);
-	border: 1px solid var(--senja-glass-border);
-	box-shadow: var(--senja-glass-shadow); cursor: pointer; font-size: 1.2rem; line-height: 1;
-}
-.senja-slider-btn--prev { left: -12px; }
-.senja-slider-btn--next { right: -12px; }
 
 /* ---------- Trust bar: glass panel ---------- */
 .senja-trust {
