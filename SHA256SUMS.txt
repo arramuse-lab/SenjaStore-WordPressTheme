@@ -1,0 +1,1 @@
+28fc24601dcf4488c11288660d1ebbcad31fb4cf94add309504cc3e749396c5f  v1.3.0/senja-store.zip
