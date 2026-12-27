@@ -3,18 +3,18 @@ Contributors: arramuse
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
 
-Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage and trust bar.
+Senja Store is a fast, SEO-ready WooCommerce storefront theme with colour pickers, corner radius presets, and optional Liquid Glass surfaces.
 
 == Description ==
 
-Senja Store is a clean, fast WooCommerce storefront theme with a customisable homepage, category navigation, product grids and a trust bar. It works without WooCommerce too.
+Senja Store is a fast, SEO-ready WooCommerce storefront theme with curated colour palettes, primary/accent/canvas colour pickers, global rounded corner presets, optional Liquid Glass frosted surfaces (toggleable to solid editorial mode for maximum Core Web Vitals speed), product specification and FAQ block patterns, and a local store info pattern. It works seamlessly with or without WooCommerce.
 
-The homepage has a left-aligned hero, a category pill row, featured products, two promo cards in an asymmetric layout, a trust bar and the latest posts. Colours, hero text, hero image and each home section can be changed from the Customizer. The theme is fully translatable, keyboard accessible, and responsive from mobile to desktop.
+The homepage has a left-aligned hero, a category pill row, featured products, two promo cards in an asymmetric layout, a monochrome-icon trust bar, and the latest posts. Colours, corner roundness, Liquid Glass toggle, hero text, hero image, and each home section can be previewed live in the Customizer. The theme is fully translatable, keyboard accessible, and responsive from mobile to desktop.
 
 AI assistance disclosure:  The draft was reviewed and edited by a human before submission.
 
@@ -23,7 +23,7 @@ AI assistance disclosure:  The draft was reviewed and edited by a human before s
 1. In your admin panel, go to Appearance > Themes and click the Add New button.
 2. Click Upload Theme and Choose File, then select the theme's .zip file. Click Install Now.
 3. Click Activate to use your new theme right away.
-4. Go to Appearance > Customize to set the hero text, hero image, colours and home sections.
+4. Go to Appearance > Customize > Home Sections to configure colours, corner roundness, Liquid Glass mode, hero content, and sections.
 
 == Frequently Asked Questions ==
 
@@ -31,11 +31,20 @@ AI assistance disclosure:  The draft was reviewed and edited by a human before s
 
 Yes. Without WooCommerce, visitors see a clean blog and editorial layout with real post categories and a neutral search bar, while site administrators see an optional storefront preview. Install WooCommerce from WordPress.org to show real products.
 
-= How do I change the homepage sections? =
+= How do I change the homepage sections, colours, rounded corners, or Liquid Glass? =
 
-Go to Appearance > Customize > Home Sections. Each section (hero, categories, featured products, promos, trust bar, blog) can be shown or hidden, and the hero title, subtitle, button, and image can be edited.
+Go to Appearance > Customize > Home Sections. Under Colours, Corners & Liquid Glass you can pick a colour palette or custom primary/accent/canvas colours, choose corner roundness (Sharp, Subtle, Balanced, Soft, or Pill), and toggle Liquid Glass surfaces ON or OFF with instant live preview.
 
 == Changelog ==
+
+= 1.3.0 =
+* Added **Colour Palette Presets** (Senja Teal & Amber, Terracotta Clay, Slate Editorial, Forest Olive, Indigo Ink, Custom) plus dedicated **Accent colour** and **Canvas background colour** pickers under `Appearance > Customize > Home Sections > Colours, Corners & Liquid Glass`.
+* Added **Rounded Theme Picker** (`Corner roundness`: Sharp `0px`, Subtle `8px`, Balanced `14px`, Soft `20px`, Pill `28px`) controlling cards, hero panels, buttons, inputs, pills, and thumbnails globally.
+* Added master **Enable Liquid Glass surfaces** toggle (`senja_glass_enabled`) so stores can switch cleanly between translucent Liquid Glass and crisp solid editorial surfaces (`body.senja-solid-surface`) with zero `backdrop-filter` overhead.
+* Added vanilla JavaScript Customizer live preview (`assets/js/customizer-preview.min.js`) with zero jQuery for instant colour, corner radius, and Liquid Glass previews.
+* Replaced header and trust-bar emoji/Unicode characters with crisp monochrome inline SVG icons (`senja_store_icon()`) and tightened trust-bar microcopy.
+* Added 3 presentational e-commerce SEO block patterns: **Product Specifications** (`senja-store/product-specs`), **Product & Shipping FAQ** (`senja-store/product-faq`), and **Local Store & Pickup Info** (`senja-store/local-store-info`), plus WooCommerce single-product stock badge, variation table, specification table, and FAQ disclosure styles.
+* Added `senja_store_after_hero` and `senja_store_before_product_grid` hooks in `front-page.php`.
 
 = 1.2.4 =
 * Added a Customizer **Hero image** media control (`Appearance > Customize > Home Sections > Hero`) with automatic fallback to the static front page featured image, and replaced the bundled placeholder artwork with a neutral Liquid Glass illustration without theme-name text.

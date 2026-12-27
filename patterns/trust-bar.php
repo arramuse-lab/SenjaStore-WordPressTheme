@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<h3 class="wp-block-heading"><?php echo esc_html__( 'Fast Delivery', 'senja-store' ); ?></h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p><?php echo esc_html__( 'Free shipping on orders over $50', 'senja-store' ); ?></p>
+			<p><?php echo esc_html__( 'Same-day dispatch for orders placed before 2 PM', 'senja-store' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
@@ -31,27 +31,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<h3 class="wp-block-heading"><?php echo esc_html__( 'Secure Payments', 'senja-store' ); ?></h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p><?php echo esc_html__( 'Encrypted checkout you can trust', 'senja-store' ); ?></p>
+			<p><?php echo esc_html__( 'Encrypted checkout with card, bank transfer & wallet', 'senja-store' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:heading {"level":3} -->
-			<h3 class="wp-block-heading"><?php echo esc_html__( 'Easy Returns', 'senja-store' ); ?></h3>
+			<h3 class="wp-block-heading"><?php echo esc_html__( '30-Day Returns', 'senja-store' ); ?></h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p><?php echo esc_html__( '30-day hassle-free returns', 'senja-store' ); ?></p>
+			<p><?php echo esc_html__( 'Straightforward exchanges and refunds within 30 days', 'senja-store' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:heading {"level":3} -->
-			<h3 class="wp-block-heading"><?php echo esc_html__( 'Helpful Support', 'senja-store' ); ?></h3>
+			<h3 class="wp-block-heading"><?php echo esc_html__( 'Responsive Support', 'senja-store' ); ?></h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p><?php echo esc_html__( 'We are here to help, every day', 'senja-store' ); ?></p>
+			<p><?php echo esc_html__( 'Direct help from our team, Monday to Saturday', 'senja-store' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

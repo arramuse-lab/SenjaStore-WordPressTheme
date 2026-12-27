@@ -73,9 +73,11 @@ get_header();
 					</div>
 				</div>
 			</section>
+			<?php do_action( 'senja_store_after_hero' ); ?>
 		<?php endif; ?>
 
 		<?php if ( ! $senja_is_paged && $senja_show_products && $senja_show_shop_preview ) : ?>
+			<?php do_action( 'senja_store_before_product_grid' ); ?>
 			<section id="senja-featured-products" class="senja-section" aria-label="<?php esc_attr_e( 'Featured products', 'senja-store' ); ?>">
 				<div class="senja-section-head">
 					<h2><?php esc_html_e( 'Featured Products', 'senja-store' ); ?></h2>
@@ -140,24 +142,24 @@ get_header();
 				<h2 class="screen-reader-text"><?php esc_html_e( 'Why shop with us', 'senja-store' ); ?></h2>
 				<div class="senja-trust">
 					<div class="senja-trust-item">
-						<span class="senja-trust-icon" aria-hidden="true">&#128666;</span>
+						<span class="senja-trust-icon" aria-hidden="true"><?php echo senja_store_icon( 'truck', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static inline SVG helper. ?></span>
 						<h3><?php esc_html_e( 'Fast Delivery', 'senja-store' ); ?></h3>
-						<p><?php esc_html_e( 'Reliable shipping straight to your door', 'senja-store' ); ?></p>
+						<p><?php esc_html_e( 'Same-day dispatch for orders placed before 2 PM', 'senja-store' ); ?></p>
 					</div>
 					<div class="senja-trust-item">
-						<span class="senja-trust-icon" aria-hidden="true">&#128272;</span>
+						<span class="senja-trust-icon" aria-hidden="true"><?php echo senja_store_icon( 'shield-check', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static inline SVG helper. ?></span>
 						<h3><?php esc_html_e( 'Secure Payments', 'senja-store' ); ?></h3>
-						<p><?php esc_html_e( 'Encrypted checkout you can trust', 'senja-store' ); ?></p>
+						<p><?php esc_html_e( 'Encrypted checkout with card, bank transfer & wallet', 'senja-store' ); ?></p>
 					</div>
 					<div class="senja-trust-item">
-						<span class="senja-trust-icon" aria-hidden="true">&#8635;</span>
-						<h3><?php esc_html_e( 'Easy Returns', 'senja-store' ); ?></h3>
-						<p><?php esc_html_e( '30-day hassle-free returns', 'senja-store' ); ?></p>
+						<span class="senja-trust-icon" aria-hidden="true"><?php echo senja_store_icon( 'rotate-ccw', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static inline SVG helper. ?></span>
+						<h3><?php esc_html_e( '30-Day Returns', 'senja-store' ); ?></h3>
+						<p><?php esc_html_e( 'Straightforward exchanges and refunds within 30 days', 'senja-store' ); ?></p>
 					</div>
 					<div class="senja-trust-item">
-						<span class="senja-trust-icon" aria-hidden="true">&#9742;</span>
-						<h3><?php esc_html_e( 'Helpful Support', 'senja-store' ); ?></h3>
-						<p><?php esc_html_e( 'We are here to help, every day', 'senja-store' ); ?></p>
+						<span class="senja-trust-icon" aria-hidden="true"><?php echo senja_store_icon( 'message-circle', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static inline SVG helper. ?></span>
+						<h3><?php esc_html_e( 'Responsive Support', 'senja-store' ); ?></h3>
+						<p><?php esc_html_e( 'Direct help from our team, Monday to Saturday', 'senja-store' ); ?></p>
 					</div>
 				</div>
 			</section>

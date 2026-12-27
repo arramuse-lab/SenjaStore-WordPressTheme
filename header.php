@@ -78,7 +78,7 @@ if ( is_front_page() && ( is_paged() || ! senja_store_get_option( 'senja_hero_sh
 				if ( $senja_account_url ) :
 					?>
 					<a href="<?php echo esc_url( $senja_account_url ); ?>" aria-label="<?php esc_attr_e( 'My account', 'senja-store' ); ?>">
-						<span aria-hidden="true">&#128100;</span>
+						<?php echo senja_store_icon( 'user', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static inline SVG helper. ?>
 					</a>
 				<?php endif; ?>
 				<?php
@@ -86,7 +86,7 @@ if ( is_front_page() && ( is_paged() || ! senja_store_get_option( 'senja_hero_sh
 				if ( $senja_cart_url ) :
 					?>
 					<a href="<?php echo esc_url( $senja_cart_url ); ?>">
-						<span aria-hidden="true">&#128722;</span>
+						<?php echo senja_store_icon( 'shopping-bag', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static inline SVG helper. ?>
 						<span class="screen-reader-text"><?php esc_html_e( 'View cart, items:', 'senja-store' ); ?> </span>
 						<?php $senja_store_cart_count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0; ?>
 						<span class="senja-cart-count"><?php echo esc_html( $senja_store_cart_count ); ?></span>

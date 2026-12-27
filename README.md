@@ -5,69 +5,51 @@
 - 🌐 **Theme Homepage:** https://www.digitaluna.co.id/senja-store/
 - 🧪 **Live WordPress Playground (WP Admin + Customizer):** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json
 - 🛒 **Live WordPress + WooCommerce Playground:** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json
-- 📦 **Latest Release (`v1.2.4`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4
+- 📦 **Latest Release (`v1.3.0`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.0
 
 <img alt="Senja WordPress theme" src="demo.png">
 
 ## Theme Description
 
-**Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm sunset tones and customizable **Liquid Glass** frosted surfaces. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, modular homepage sections, and self-hosted variable typography with zero jQuery overhead.
+**Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm editorial typography, live **Color Picker** & **Rounded Corner** theme settings, and an optional **Liquid Glass** surface mode. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, monochrome SVG icons, SEO-friendly storefront block patterns, and self-hosted variable typography with zero jQuery overhead.
 
-## What’s Included in v1.2.4
+## What’s Included in v1.3.0
 
-### Liquid Glass & Customizer Controls
-Customize the entire storefront palette live under **Appearance → Customize → Home Sections → Colours & Liquid Glass**:
-- **6 Curated Liquid Glass Presets:**
-  - **Senja** (Teal `#0F766E` & Amber `#F59E0B`)
-  - **Ocean Mist** (Cobalt `#0284C7` & Cyan `#06B6D4`)
-  - **Blossom Glass** (Rose `#E11D48` & Peach `#FB923C`)
-  - **Twilight Glass** (Violet `#7C3AED` & Indigo `#6366F1`)
-  - **Forest Dew** (Emerald `#059669` & Mint `#14B8A6`)
-  - **Custom Liquid Glass** (full colour control)
-- **Fine-Grained Glass Tuning:** Frosted surface tint colour, ambient glow 1 & 2 colours, surface opacity slider (`45%–95%`), and backdrop blur slider (`0–28px`).
-- **Brand & Storefront Controls:** Primary accent colour (with auto-derived darker hover shade), optional top announcement bar (hidden automatically when empty), editable Hero copy/CTA/image (with static front page featured image fallback), and individual visibility toggles for Categories, Featured Products, Promo Cards, Trust Bar, Latest Posts, and footer theme credit.
+### Color Picker, Rounded Corners & Liquid Glass Theme Settings
+Customize the entire storefront live (instant `postMessage` preview, zero jQuery) under **Appearance → Customize → Home Sections → Colours, Corners & Liquid Glass**:
+- **Curated Colour Palettes + Full Color Pickers:** Choose from 6 palettes (*Senja Teal & Amber*, *Terracotta Clay*, *Slate Editorial*, *Forest Olive*, *Indigo Ink*, or *Custom*) plus individual **Primary**, **Accent**, and **Canvas Background** colour pickers with auto-derived dark hover & footer shades.
+- **Rounded Theme Picker (`Corner roundness`):** Switch global radii across cards, hero panels, buttons, inputs, pills, and thumbnails between **Sharp (`0px`)**, **Subtle (`8px`)**, **Balanced (`14px`)**, **Soft (`20px`)**, and **Pill (`28px`)**.
+- **Liquid Glass Master Toggle & Presets:** Toggle **Enable Liquid Glass surfaces** ON for frosted glass + ambient gradient mesh (with 6 glass presets, tint, glow 1 & 2, opacity `45%–95%`, and blur `0–28px`) or OFF for crisp solid editorial surfaces with zero `backdrop-filter` overhead and peak Core Web Vitals.
 
-### Mobile-First Compact Navigation
-- **Single-Row Sticky Mobile Header:** Compact bar featuring brand logo + icon triggers for Search dropdown, Account, Cart (with live AJAX count badge), and Menu toggle.
-- **Collapsible Search Dropdown:** Smooth expandable search panel with Escape key and outside-click dismissal, keeping mobile viewports uncluttered.
-- **Separated Category Pills:** Category navigation sits cleanly below the sticky header for distraction-free scrolling.
-
-### Storefront, WooCommerce & WordPress Block Readiness
-- **Standalone or WooCommerce:** Works cleanly out of the box with or without WooCommerce (includes product gallery zoom, lightbox, slider, AJAX cart fragments, and semantic CSS Grid storefront wrappers).
-- **Reading Settings & Pagination:** `front-page.php` honors **Settings → Reading** with full main-query pagination when configured to display latest posts.
-- **Native WordPress Support:** Built-in `starter-content`, `wp-block-styles`, `editor-styles` (`assets/css/editor-style.css`), `theme.json`, semantic presentational breadcrumbs (`inc/breadcrumbs.php`), child theme friendliness, and 3 bundled block patterns (`Hero`, `Promo Cards`, `Trust Bar`).
+### E-Commerce SEO Core Pillars & Block Patterns
+Designed to pair cleanly with WooCommerce and the companion SEO plugin (`Digitaluna-SEO-Commerce`) while keeping the theme 100% WordPress.org Theme Directory compliant:
+- **6 Bundled Block Patterns:** `Hero`, `Promo Cards`, `Trust Bar`, **Product Specifications** (`senja-store/product-specs`), **Product & Shipping FAQ** (`senja-store/product-faq`), and **Local Store & Pickup Info** (`senja-store/local-store-info`).
+- **On-Screen Storefront Clarity:** Styled WooCommerce single-product pricing, sale strikethroughs, in-stock/out-of-stock badges, variation tables, specification tables, and accessible `<details>` FAQ accordions that match Merchant Listings / Product Schema output.
+- **Monochrome Inline SVGs:** Unified 24×24 SVG icon set (`senja_store_icon()`) replacing mixed emoji/Unicode icons across header and trust bar.
 
 ### Performance, Core Web Vitals & Accessibility
 - **Self-Hosted Variable Fonts:** Local `Fraunces` and `Plus Jakarta Sans` WOFF2 fonts (SIL OFL 1.1 with bundled `OFL.txt` license files) with `font-display: optional` and preload — zero third-party font requests, 0 CLS, GDPR-ready.
-- **Optimized Delivery:** LCP hero/featured image preloading with `fetchpriority="high"`, WebP `<picture>` with JPEG fallback, minified CSS/JS loaded with native `defer`, `content-visibility: auto` for offscreen sections, GPU-composited ambient mesh, and zero jQuery.
-- **Accessible by Default:** WCAG AA colour contrast, skip-to-content link, semantic landmarks, ARIA states on interactive controls, and keyboard focus management.
+- **Optimized Delivery:** LCP hero/featured image preloading with `fetchpriority="high"`, WebP `<picture>` with JPEG fallback, minified CSS/JS loaded with native `defer`, `content-visibility: auto` for offscreen sections, and zero jQuery.
+- **Accessible by Default:** WCAG AA colour contrast, skip-to-content link, semantic landmarks, single `<h1>` per view, mobile menu focus trap, and keyboard focus management.
 
-## Optional Companion Plugin (`senja-store-companion` v1.0.0)
+## Optional Companion Plugin (`Digitaluna-SEO-Commerce` / `senja-store-companion`)
 
-To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines, site-functionality features are packaged separately in the optional **Senja Store Companion** plugin (source on the [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) branch):
-
-- **Dashboard Content Example Uploader (`Appearance → Senja Store Importer`):** Upload custom `.json` content example files, download the bundled template, or import built-in starter pages, blog posts, WooCommerce products, and Liquid Glass presets in one click with duplicate protection.
-- **Technical SEO & Schema.org JSON-LD:** Meta descriptions, non-singular canonicals, `wp_robots` (`noindex, follow` on search & 404), Open Graph / Twitter Cards, Schema.org `@graph`, and WooCommerce `MerchantReturnPolicy` enrichment (automatically yields when Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework is active).
-- **Agentic Browsing & WebMCP:** Dynamic `/llms.txt` and `/.well-known/ard.json` manifests, `<link rel="ard">`, Declarative WebMCP attributes on search and comment forms, and progressive-enhancement Imperative WebMCP (`get_page_summary`).
-- **Head & Emoji Cleanup:** WordPress 6.4+ aware emoji (`wp_enqueue_emoji_styles`) and legacy `wp_head` cleanup.
+To keep the theme lightweight and 100% compliant with **WordPress.org Theme Directory** guidelines, plugin-territory SEO features live outside the theme:
+- **Product Structured Data & Merchant Feeds:** ProductGroup variants, `MerchantReturnPolicy`, `OfferShippingDetails`, GTIN/MPN/Brand, XML sitemaps, and crawl control (`Digitaluna-SEO-Commerce`).
+- **Starter Importer & Agentic Endpoints:** Available on the [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) branch.
 
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.4/senja-store.zip) from the [v1.2.4 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.2.4).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.0/senja-store.zip) from the [v1.3.0 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.0).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
-3. Open **Appearance → Customize → Home Sections** to configure your Liquid Glass palette, hero banner, and homepage sections.
-
-### 2. Install the Companion Plugin (Optional)
-1. Download [`senja-store-companion.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.2.2/senja-store-companion.zip).
-2. In WordPress Admin, go to **Plugins → Add New → Upload Plugin**, upload `senja-store-companion.zip`, and activate it.
-3. Visit **Appearance → Senja Store Importer** to upload a `.json` content example or import the built-in starter content.
+3. Open **Appearance → Customize → Home Sections → Colours, Corners & Liquid Glass** to configure your palette, corner roundness, and Liquid Glass toggle.
 
 ## Repository Branches
 
 | Branch | Contents |
 | --- | --- |
-| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.2.4`) |
+| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.3.0`) |
 | [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `senja-store-companion` plugin (`v1.0.0`) |
 | [`releases`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/releases) | Pre-packaged `.zip` downloads and `SHA256SUMS.txt` |
 | [`gh-pages`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/gh-pages) | Live static storefront demo and WordPress Playground blueprints |
@@ -81,4 +63,4 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 
 ## Short Description
 
-**Senja Store** is a sunset-inspired WordPress theme with Liquid Glass styling, a mobile-first storefront layout, and full WooCommerce support.
+**Senja Store** is a fast, editorial WordPress & WooCommerce theme with live Color Picker, Rounded Corner presets, optional Liquid Glass surfaces, and SEO-ready storefront patterns.
