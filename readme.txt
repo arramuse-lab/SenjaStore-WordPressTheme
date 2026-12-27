@@ -119,4 +119,4 @@ Senja Store is an original work by Komara, inspired by general storefront patter
 
 * Fraunces font (assets/fonts/fraunces-latin.woff2, license text in assets/fonts/fraunces-OFL.txt): Copyright 2018 The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1, https://github.com/undercasetype/Fraunces
 * Plus Jakarta Sans font (assets/fonts/plus-jakarta-sans-latin.woff2, license text in assets/fonts/plus-jakarta-sans-OFL.txt): Copyright 2020 The Plus Jakarta Sans Project Authors (Tokotype), SIL Open Font License 1.1, https://github.com/tokotype/PlusJakartaSans
-* Placeholder images (assets/images/placeholder.jpg, assets/images/placeholder.webp): Copyright 2026 Komara, original work bundled with the theme, GNU General Public License v2 or later.
+* Placeholder images (assets/images/placeholder.jpg, assets/images/placeholder.webp) and theme directory screenshot visuals (screenshot.png): Copyright 2026 Komara, original storefront artwork created for Senja Store, GNU General Public License v2 or later.
