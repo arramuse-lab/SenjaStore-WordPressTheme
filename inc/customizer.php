@@ -129,21 +129,46 @@ function senja_store_customize_register( $wp_customize ) {
 		)
 	);
 
-	// Colours & Liquid Glass.
+	// Colours, Corners & Liquid Glass.
 	$wp_customize->add_section(
 		'senja_colours_section',
 		array(
-			'title'      => esc_html__( 'Colours & Liquid Glass', 'senja-store' ),
+			'title'      => esc_html__( 'Colours, Corners & Liquid Glass', 'senja-store' ),
 			'panel'      => 'senja_store_home_panel',
 			'priority'   => 20,
 			'capability' => 'edit_theme_options',
 		)
 	);
+
+	$color_choices = array();
+	foreach ( senja_store_get_color_presets() as $preset_key => $preset_data ) {
+		$color_choices[ $preset_key ] = $preset_data['label'];
+	}
+	$wp_customize->add_setting(
+		'senja_color_preset',
+		array(
+			'default'           => 'senja',
+			'sanitize_callback' => 'senja_store_sanitize_color_preset',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_color_preset',
+		array(
+			'label'       => esc_html__( 'Colour theme preset', 'senja-store' ),
+			'description' => esc_html__( 'Pick a curated palette or select Custom Colours to use the colour pickers below.', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'select',
+			'choices'     => $color_choices,
+		)
+	);
+
 	$wp_customize->add_setting(
 		'senja_primary_color',
 		array(
 			'default'           => '#0F766E',
 			'sanitize_callback' => 'senja_store_sanitize_hex_color',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
@@ -157,6 +182,88 @@ function senja_store_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->add_setting(
+		'senja_accent_color',
+		array(
+			'default'           => '#B45309',
+			'sanitize_callback' => 'senja_store_sanitize_accent_color',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			'senja_accent_color',
+			array(
+				'label'       => esc_html__( 'Accent colour (CTA & highlights)', 'senja-store' ),
+				'description' => esc_html__( 'Used for primary hero CTA buttons, sale badges, and active highlights.', 'senja-store' ),
+				'section'     => 'senja_colours_section',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'senja_bg_color',
+		array(
+			'default'           => '#F8FAF9',
+			'sanitize_callback' => 'senja_store_sanitize_bg_color',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			'senja_bg_color',
+			array(
+				'label'   => esc_html__( 'Canvas background colour', 'senja-store' ),
+				'section' => 'senja_colours_section',
+			)
+		)
+	);
+
+	// Rounded theme picker.
+	$radius_choices = array();
+	foreach ( senja_store_get_radius_presets() as $radius_key => $radius_data ) {
+		$radius_choices[ $radius_key ] = $radius_data['label'];
+	}
+	$wp_customize->add_setting(
+		'senja_border_radius',
+		array(
+			'default'           => 'soft',
+			'sanitize_callback' => 'senja_store_sanitize_radius_preset',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_border_radius',
+		array(
+			'label'       => esc_html__( 'Rounded corner style', 'senja-store' ),
+			'description' => esc_html__( 'Adjust corner roundness across cards, hero panels, inputs, and buttons.', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'select',
+			'choices'     => $radius_choices,
+		)
+	);
+
+	// Liquid Glass master switch + presets & sliders.
+	$wp_customize->add_setting(
+		'senja_glass_enabled',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'senja_store_sanitize_checkbox',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		'senja_glass_enabled',
+		array(
+			'label'       => esc_html__( 'Enable Liquid Glass surfaces', 'senja-store' ),
+			'description' => esc_html__( 'Turn off for crisp solid editorial surfaces with zero backdrop blur overhead.', 'senja-store' ),
+			'section'     => 'senja_colours_section',
+			'type'        => 'checkbox',
+		)
+	);
+
 	$glass_choices = array();
 	foreach ( senja_store_get_glass_presets() as $preset_key => $preset_data ) {
 		$glass_choices[ $preset_key ] = $preset_data['label'];
@@ -166,6 +273,7 @@ function senja_store_customize_register( $wp_customize ) {
 		array(
 			'default'           => 'senja',
 			'sanitize_callback' => 'senja_store_sanitize_glass_preset',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
@@ -184,6 +292,7 @@ function senja_store_customize_register( $wp_customize ) {
 		array(
 			'default'           => '#FFFFFF',
 			'sanitize_callback' => 'senja_store_sanitize_glass_color',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
@@ -203,6 +312,7 @@ function senja_store_customize_register( $wp_customize ) {
 		array(
 			'default'           => '#0F766E',
 			'sanitize_callback' => 'senja_store_sanitize_hex_color',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
@@ -221,6 +331,7 @@ function senja_store_customize_register( $wp_customize ) {
 		array(
 			'default'           => '#F59E0B',
 			'sanitize_callback' => 'senja_store_sanitize_glass_secondary_color',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
@@ -239,6 +350,7 @@ function senja_store_customize_register( $wp_customize ) {
 		array(
 			'default'           => 74,
 			'sanitize_callback' => 'senja_store_sanitize_glass_opacity',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
@@ -260,6 +372,7 @@ function senja_store_customize_register( $wp_customize ) {
 		array(
 			'default'           => 14,
 			'sanitize_callback' => 'senja_store_sanitize_glass_blur',
+			'transport'         => 'postMessage',
 		)
 	);
 	$wp_customize->add_control(
