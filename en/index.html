@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Senja Store — Interactive WordPress &amp; WooCommerce Theme Demo (v1.3.0)</title>
+	<meta name="description" content="Interactive English live demo of Senja Store v1.3.0: fast, SEO-ready WordPress &amp; WooCommerce storefront theme with Color Picker, Rounded Corner Picker, Liquid Glass ON/OFF toggle, and product specification &amp; FAQ patterns.">
+	<link rel="canonical" href="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/">
+	<link rel="alternate" hreflang="en" href="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/">
+	<link rel="alternate" hreflang="id" href="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/">
+	<link rel="ard" href="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/ard.json">
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%23C2410C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='34' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Senja Store v1.3.0 — Live WordPress &amp; WooCommerce Theme Demo">
+	<meta property="og:description" content="Test the Color Picker, Rounded Corner Picker, Liquid Glass vs Solid Editorial mode, WooCommerce catalog, and SEO product patterns live.">
+	<meta property="og:url" content="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/">
+	<meta property="og:site_name" content="Senja Store">
+	<meta property="og:image" content="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/demo-images/hero.jpg">
+	<meta property="og:image:width" content="960">
+	<meta property="og:image:height" content="717">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Senja Store v1.3.0 — Live WordPress &amp; WooCommerce Theme Demo">
+	<meta name="twitter:description" content="Fast, SEO-ready WordPress &amp; WooCommerce theme with Color Picker, Rounded Picker, and optional Liquid Glass.">
+	<meta name="twitter:image" content="https://arramuse-lab.github.io/SenjaStore-WordPressTheme/demo-images/hero.jpg">
+	<link rel="preload" as="font" href="../assets/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2" crossorigin>
+	<link rel="preload" as="font" href="../assets/fonts/fraunces-latin.woff2" type="font/woff2" crossorigin>
+	<link rel="preload" as="image" href="../demo-images/hero.webp" imagesrcset="../demo-images/hero-480.webp 480w, ../demo-images/hero.webp 960w" imagesizes="(max-width: 768px) 100vw, 560px" type="image/webp" fetchpriority="high">
+	<link rel="stylesheet" href="../style.min.css?v=1.3.0">
+	<link rel="stylesheet" href="../demo.min.css?v=1.3.0">
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"OnlineStore","@id":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#organization","name":"Senja Store","url":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/","description":"Everyday essentials, thoughtfully made. Live English demo of Senja Store v1.3.0 WordPress & WooCommerce theme.","address":{"@type":"PostalAddress","streetAddress":"42 Sunset Market St","addressLocality":"Portland","addressRegion":"OR","postalCode":"97205","addressCountry":"US"}},{"@type":"WebSite","@id":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#website","url":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/","name":"Senja Store","inLanguage":"en-US","publisher":{"@id":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"ItemList","name":"Featured Products","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Amber & Sandalwood Soy Candle","sku":"SNJ-001","image":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/demo-images/candle.jpg","description":"Hand-poured natural soy wax candle in heavy amber glass with a solid teak lid.","brand":{"@type":"Brand","name":"Senja Store"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"431"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"19.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#senja-featured-products","shippingDetails":{"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"}}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Handwoven Natural Rattan Table Lamp","sku":"SNJ-002","image":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/demo-images/lamp.jpg","description":"Artisan table lamp woven from sustainably harvested natural rattan with warm ambient glow.","brand":{"@type":"Brand","name":"Senja Store"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"312"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"54.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#senja-featured-products","shippingDetails":{"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"}}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Wireless Active Noise-Cancelling Headphones","sku":"SNJ-003","image":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/demo-images/headphones.jpg","description":"Over-ear wireless headphones with Active Noise Cancellation and 40-hour battery life.","brand":{"@type":"Brand","name":"Senja Store"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"528"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"129.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#senja-featured-products","shippingDetails":{"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"}}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Espresso Full-Grain Leather Tote Bag","sku":"SNJ-006","image":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/demo-images/tote.jpg","description":"Everyday carryall crafted from full-grain espresso leather with a 14-inch laptop sleeve.","brand":{"@type":"Brand","name":"Senja Store"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"186"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"96.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/#senja-featured-products","shippingDetails":{"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"}}}}]}]}</script>
+</head>
+<body class="home woocommerce woocommerce-page no-sidebar senja-radius-soft">
+
+	<a class="skip-link screen-reader-text" href="#primary">Skip to content</a>
+
+	<!-- Live Demo Toolbar -->
+	<div class="demo-toolbar" role="region" aria-label="Theme Demo Controls">
+		<div class="demo-toolbar-inner">
+			<div class="demo-toolbar-brand">
+				<span>Senja Store</span>
+				<span class="demo-badge">v1.3.0 &middot; WP 7.1+</span>
+				<div class="demo-lang-switch" role="group" aria-label="Language switcher">
+					<a href="../" lang="id" hreflang="id">ID</a>
+					<a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+				</div>
+			</div>
+			<div class="demo-toolbar-actions">
+				<div class="demo-color-picker" role="group" aria-label="Test theme colour palette">
+					<span class="demo-ctrl-label">Color:</span>
+					<button type="button" class="demo-swatch is-active" style="background:#0F766E;" data-primary="#0F766E" data-accent="#B45309" data-bg="#F8FAF9" aria-label="Senja Teal &amp; Amber"></button>
+					<button type="button" class="demo-swatch" style="background:#9A3412;" data-primary="#9A3412" data-accent="#0F766E" data-bg="#FAF7F5" aria-label="Terracotta Clay"></button>
+					<button type="button" class="demo-swatch" style="background:#1E293B;" data-primary="#1E293B" data-accent="#B45309" data-bg="#F8FAFC" aria-label="Slate Editorial"></button>
+					<button type="button" class="demo-swatch" style="background:#3F6212;" data-primary="#3F6212" data-accent="#C2410C" data-bg="#F7F9F4" aria-label="Forest Olive"></button>
+					<button type="button" class="demo-swatch" style="background:#3730A3;" data-primary="#3730A3" data-accent="#B45309" data-bg="#F7F7FC" aria-label="Indigo Ink"></button>
+					<label class="demo-native-color" title="Pick custom primary colour">
+						<span class="screen-reader-text">Pick custom primary colour</span>
+						<input id="demo-custom-primary" type="color" value="#0F766E">
+					</label>
+				</div>
+				<div class="demo-color-picker" role="group" aria-label="Select corner roundness">
+					<label for="demo-radius-select" class="demo-ctrl-label">Radius:</label>
+					<select id="demo-radius-select" class="demo-mini-select">
+						<option value="sharp">Sharp (0px)</option>
+						<option value="subtle">Subtle (8px)</option>
+						<option value="balanced">Balanced (14px)</option>
+						<option value="soft" selected>Soft (20px)</option>
+						<option value="pill">Pill (28px)</option>
+					</select>
+				</div>
+				<div class="demo-color-picker" role="group" aria-label="Liquid Glass mode">
+					<button id="demo-glass-toggle" type="button" class="demo-toggle-btn is-on" aria-pressed="true">Glass: On</button>
+					<button type="button" class="demo-glass-swatch is-active" style="background:linear-gradient(135deg,#0F766E,#F59E0B);" data-glass="senja" aria-label="Liquid Glass Senja"></button>
+					<button type="button" class="demo-glass-swatch" style="background:linear-gradient(135deg,#0284C7,#06B6D4);" data-glass="ocean" aria-label="Liquid Glass Ocean Mist"></button>
+					<button type="button" class="demo-glass-swatch" style="background:linear-gradient(135deg,#E11D48,#FB923C);" data-glass="rose" aria-label="Liquid Glass Blossom Rose"></button>
+					<button type="button" class="demo-glass-swatch" style="background:linear-gradient(135deg,#7C3AED,#6366F1);" data-glass="lavender" aria-label="Liquid Glass Twilight Violet"></button>
+					<button type="button" class="demo-glass-swatch" style="background:linear-gradient(135deg,#059669,#14B8A6);" data-glass="emerald" aria-label="Liquid Glass Forest Dew"></button>
+				</div>
+				<a class="demo-chip demo-chip--primary" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">
+					WordPress Live
+				</a>
+				<a class="demo-chip demo-chip--amber" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">
+					WP + WooCommerce
+				</a>
+				<a class="demo-chip" href="https://github.com/arramuse-lab/SenjaStore-WordPressTheme" target="_blank" rel="noopener">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="senja-announcement">
+		<p>Free shipping on orders over $50 &mdash; Live English preview of <strong>Senja Store v1.3.0</strong></p>
+	</div>
+
+	<header id="masthead" class="site-header">
+		<div class="senja-header-inner">
+			<div class="site-branding">
+				<div class="site-branding-text">
+					<p class="site-title"><a href="#top" rel="home">Senja <span>Store</span></a></p>
+					<p class="site-description">Everyday essentials, thoughtfully made</p>
+				</div>
+			</div>
+
+			<div id="senja-header-search" class="senja-header-search">
+				<form id="demo-search-form" role="search" class="search-form" toolname="search_products" tooldescription="Search Senja Store demo products by keyword or category" toolautosubmit>
+					<label for="demo-search-input">
+						<span class="screen-reader-text">Search products:</span>
+						<input id="demo-search-input" name="s" type="search" class="search-field" placeholder="Search candles, rattan lamps, leather totes, vases&hellip;" autocomplete="off" toolparamtitle="query" toolparamdescription="Product name or category keyword to filter the catalog">
+					</label>
+					<input type="submit" class="search-submit" value="Search">
+				</form>
+			</div>
+
+			<div class="senja-header-actions">
+				<button class="senja-search-toggle" type="button" aria-controls="senja-header-search" aria-expanded="false">
+					<svg class="senja-icon-open" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+					<svg class="senja-icon-close" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+					<span class="screen-reader-text">Search products</span>
+				</button>
+				<button id="demo-open-account" class="senja-icon-btn" type="button" aria-label="Account and WordPress Admin">
+					<svg class="senja-svg-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+				</button>
+				<button id="demo-open-cart" class="senja-icon-btn" type="button">
+					<svg class="senja-svg-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+					<span class="screen-reader-text">Shopping cart, items: </span>
+					<span id="demo-cart-count" class="senja-cart-count">2</span>
+				</button>
+				<button class="senja-menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
+					<svg class="senja-icon-open" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+					<svg class="senja-icon-close" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+					<span class="screen-reader-text">Menu</span>
+				</button>
+			</div>
+		</div>
+
+		<nav id="site-navigation" class="main-navigation" aria-label="Primary Menu">
+			<div class="senja-container">
+				<ul id="primary-menu">
+					<li class="current-menu-item"><a href="#top">Home</a></li>
+					<li><a href="#senja-featured-products">Catalog</a></li>
+					<li><a href="#senja-promos">Seasonal Offers</a></li>
+					<li><a href="#senja-trust">Why Shop With Us</a></li>
+					<li><a href="#senja-store-info">Store &amp; FAQ</a></li>
+					<li><a href="#senja-blog">Journal</a></li>
+					<li><a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">Try WP Admin &rarr;</a></li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<nav class="senja-category-pills" aria-label="Product Categories">
+		<div class="senja-container">
+			<ul>
+				<li><a href="#senja-featured-products" data-cat="all" aria-current="page">All Products</a></li>
+				<li><a href="#senja-featured-products" data-cat="Home & Living">Home &amp; Living</a></li>
+				<li><a href="#senja-featured-products" data-cat="Decor">Decor</a></li>
+				<li><a href="#senja-featured-products" data-cat="Fashion">Fashion</a></li>
+				<li><a href="#senja-featured-products" data-cat="Electronics">Electronics</a></li>
+				<li><a href="#senja-featured-products" data-cat="Kitchen">Kitchen</a></li>
+				<li><a href="#senja-featured-products" data-cat="Beauty">Beauty</a></li>
+				<li><a href="#senja-featured-products" data-cat="sale">On Sale</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<main id="primary" class="site-main">
+		<div id="top" class="senja-container">
+
+			<section class="senja-hero" aria-label="Featured Collection">
+				<div class="senja-hero-inner">
+					<div>
+						<p class="senja-hero-eyebrow">New Collection &middot; Golden Hour Edit</p>
+						<h1 class="senja-hero-title">Everyday essentials, thoughtfully made</h1>
+						<p>Curated homeware, natural lighting, and daily carry goods &mdash; paired with live colour pickers, selectable corner radii, and an optional Liquid Glass or solid editorial finish.</p>
+						<div class="senja-hero-actions">
+							<a class="senja-btn senja-btn--amber" href="#senja-featured-products">Shop Collection</a>
+							<a class="senja-btn senja-btn--outline" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Try Live Customizer</a>
+						</div>
+					</div>
+					<div class="senja-hero-visual">
+						<picture>
+							<source type="image/webp" srcset="../demo-images/hero-480.webp 480w, ../demo-images/hero.webp 960w" sizes="(max-width: 768px) 100vw, 560px">
+							<img src="../demo-images/hero.jpg" alt="Curated ceramic vase, warm amber candle, and folded linen in evening sunlight" width="960" height="717" loading="eager" decoding="async" fetchpriority="high">
+						</picture>
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-featured-products" class="senja-section" aria-label="Featured Products">
+				<div class="senja-section-head">
+					<div>
+						<h2>Featured Products</h2>
+						<p id="demo-catalog-count" style="margin:0.25rem 0 0;color:var(--senja-muted);font-size:0.9rem;">8 products shown</p>
+					</div>
+					<div class="demo-catalog-controls">
+						<label for="demo-sort" class="screen-reader-text">Sort products</label>
+						<select id="demo-sort" class="demo-sort-select">
+							<option value="featured">Sort: Featured</option>
+							<option value="popular">Best Selling</option>
+							<option value="price-asc">Price: Low to High</option>
+							<option value="price-desc">Price: High to Low</option>
+						</select>
+					</div>
+				</div>
+				<div id="demo-product-grid" class="senja-product-grid"></div>
+			</section>
+
+			<section id="senja-promos" class="senja-section" aria-label="Promotions">
+				<h2 class="screen-reader-text">Seasonal Offers</h2>
+				<div class="senja-promos">
+					<div class="senja-promo senja-promo--teal">
+						<h3>Made for everyday living</h3>
+						<p>Functional silhouettes, honest natural materials, and transparent pricing built to outlast seasonal trends.</p>
+						<a href="#senja-featured-products" data-cat="Home & Living">Explore Home &amp; Living &rarr;</a>
+					</div>
+					<div class="senja-promo senja-promo--amber">
+						<h3>New this season</h3>
+						<p>Fresh small-batch releases and limited savings up to 32% off, refreshed every week.</p>
+						<a href="#senja-featured-products" data-cat="sale">Browse Sale Items &rarr;</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="senja-section" aria-label="Senja Sale Countdown">
+				<div class="demo-countdown">
+					<div>
+						<h2>Senja Sale &mdash; Up to 32% Off</h2>
+						<p>Valid on marked sale items while current workshop stock lasts.</p>
+					</div>
+					<div class="demo-timer" aria-label="Promotion countdown">
+						<div class="demo-timer-box"><strong id="t-days">04</strong><span>Days</span></div>
+						<div class="demo-timer-box"><strong id="t-hours">08</strong><span>Hours</span></div>
+						<div class="demo-timer-box"><strong id="t-mins">44</strong><span>Mins</span></div>
+						<div class="demo-timer-box"><strong id="t-secs">44</strong><span>Secs</span></div>
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-trust" class="senja-section" aria-label="Why Shop With Us">
+				<h2 class="screen-reader-text">Why Shop With Us</h2>
+				<div class="senja-trust">
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">
+							<svg class="senja-svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+						</span>
+						<h3>Fast Delivery</h3>
+						<p>Same-day dispatch for orders placed before 2 PM</p>
+					</div>
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">
+							<svg class="senja-svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+						</span>
+						<h3>Secure Payments</h3>
+						<p>Encrypted checkout with card, bank transfer &amp; wallet</p>
+					</div>
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">
+							<svg class="senja-svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+						</span>
+						<h3>30-Day Returns</h3>
+						<p>Straightforward exchanges and refunds within 30 days</p>
+					</div>
+					<div class="senja-trust-item">
+						<span class="senja-trust-icon" aria-hidden="true">
+							<svg class="senja-svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+						</span>
+						<h3>Responsive Support</h3>
+						<p>Direct help from our team, Monday to Saturday</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-store-info" class="senja-section" aria-label="Local Store Info and Product FAQ">
+				<div class="demo-seo-split">
+					<div class="is-style-senja-liquid-glass">
+						<h2>Visit Our Store &amp; Local Pickup</h2>
+						<p style="color:var(--senja-muted);margin-bottom:1rem;">Bundled <strong>Local Store Info</strong> block pattern designed to stay consistent with your Google Business Profile listing.</p>
+						<div class="demo-local-meta">
+							<p><strong>Store Address:</strong> 42 Sunset Market St, Portland, OR 97205</p>
+							<p><strong>Opening Hours:</strong> Mon &ndash; Fri 09:00 &ndash; 20:00 &middot; Sat &ndash; Sun 10:00 &ndash; 21:00</p>
+							<p><strong>In-Store Pickup:</strong> Ready for collection in 2 hours after order confirmation.</p>
+						</div>
+					</div>
+					<div class="is-style-senja-liquid-glass">
+						<h2>Frequently Asked Questions</h2>
+						<details class="wp-block-details">
+							<summary>How long does shipping take and how do I track my parcel?</summary>
+							<p>Orders confirmed before 2 PM dispatch the same business day. Delivery takes 1&ndash;3 business days domestically, with automatic tracking sent by email.</p>
+						</details>
+						<details class="wp-block-details">
+							<summary>Are product dimensions and materials accurate to what is listed?</summary>
+							<p>Every item is measured by hand and photographed in natural daylight. Exact dimensions, materials, weight, and care notes appear in each product's specification table.</p>
+						</details>
+						<details class="wp-block-details">
+							<summary>What is your return and exchange policy?</summary>
+							<p>Unused items in original packaging can be exchanged or refunded within 30 days of delivery. Contact support with your order number to receive a prepaid label.</p>
+						</details>
+					</div>
+				</div>
+			</section>
+
+			<section id="senja-blog" class="senja-section" aria-label="Senja Journal">
+				<div class="senja-section-head">
+					<h2>Senja Journal</h2>
+					<a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Explore blog in WordPress Playground &rarr;</a>
+				</div>
+				<div class="senja-post-grid">
+					<article class="demo-post-card">
+						<header class="entry-header">
+							<h3 class="entry-title"><button type="button" class="demo-article-title-btn" data-article="calm-space">Designing a Calm Evening Space with Warm Light</button></h3>
+							<div class="entry-meta">Nov 28, 2026 &middot; Senja Editorial Team</div>
+						</header>
+						<div class="entry-content">
+							<p>Pairing woven rattan lamps, amber glass candles, and breathable linen to bring soft golden-hour warmth into everyday rooms.</p>
+							<p><button type="button" class="senja-btn senja-btn--outline" data-article="calm-space">Read article<span class="screen-reader-text"> Designing a Calm Evening Space</span></button></p>
+						</div>
+					</article>
+					<article class="demo-post-card">
+						<header class="entry-header">
+							<h3 class="entry-title"><button type="button" class="demo-article-title-btn" data-article="rattan-craft">Inside Our Artisan Rattan Lamp Workshop</button></h3>
+							<div class="entry-meta">Nov 21, 2026 &middot; Komara</div>
+						</header>
+						<div class="entry-content">
+							<p>A closer look at hand-weaving sustainably harvested rattan into shade patterns that cast soft geometric light across bedroom walls.</p>
+							<p><button type="button" class="senja-btn senja-btn--outline" data-article="rattan-craft">Read article<span class="screen-reader-text"> Inside Our Artisan Rattan Lamp Workshop</span></button></p>
+						</div>
+					</article>
+					<article class="demo-post-card">
+						<header class="entry-header">
+							<h3 class="entry-title"><button type="button" class="demo-article-title-btn" data-article="leather-care">How to Care for Full-Grain Leather Goods</button></h3>
+							<div class="entry-meta">Nov 14, 2026 &middot; Senja Editorial Team</div>
+						</header>
+						<div class="entry-content">
+							<p>Simple daily habits that keep espresso full-grain leather supple while developing a rich, lasting patina over years of use.</p>
+							<p><button type="button" class="senja-btn senja-btn--outline" data-article="leather-care">Read article<span class="screen-reader-text"> How to Care for Full-Grain Leather Goods</span></button></p>
+						</div>
+					</article>
+				</div>
+			</section>
+
+		</div>
+	</main>
+
+	<footer id="colophon" class="site-footer">
+		<div class="senja-container">
+			<div class="senja-footer-widgets">
+				<section class="widget">
+					<h2 class="widget-title">Senja Store</h2>
+					<p>Standalone WordPress &amp; WooCommerce theme featuring live Color Pickers, Rounded Corner presets, and optional Liquid Glass surfaces. Zero jQuery, SEO-ready, and tested up to WordPress 7.1.</p>
+				</section>
+				<section class="widget">
+					<h2 class="widget-title">Live Links &amp; Resources</h2>
+					<ul>
+						<li><a href="https://www.digitaluna.co.id/senja-store/" target="_blank" rel="noopener">Official Theme Homepage</a></li>
+						<li><a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">WordPress Playground (Standard)</a></li>
+						<li><a href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">WordPress Playground + WooCommerce</a></li>
+						<li><a href="https://github.com/arramuse-lab/SenjaStore-WordPressTheme" target="_blank" rel="noopener">GitHub Repository</a></li>
+					</ul>
+				</section>
+				<section class="widget">
+					<h2 class="widget-title">Stay in the Loop</h2>
+					<p>Receive theme release notes and new seasonal storefront patterns.</p>
+					<form id="demo-newsletter-form" class="demo-newsletter" toolname="newsletter_signup" tooldescription="Subscribe an email address to Senja Store updates">
+						<label class="screen-reader-text" for="demo-email">Email</label>
+						<input id="demo-email" name="email" type="email" placeholder="you@example.com" required toolparamdescription="Subscriber email address">
+						<button type="submit" class="senja-btn senja-btn--amber">Join</button>
+					</form>
+				</section>
+			</div>
+
+			<div class="senja-footer-bottom">
+				<div class="site-info">Copyright 2026 Senja Store. All rights reserved. <span class="senja-footer-sep" aria-hidden="true">&middot;</span> <span class="senja-developer-credit">WordPress Theme by <a href="https://www.digitaluna.co.id/">Komara</a></span></div>
+				<nav class="footer-menu" aria-label="Footer Menu">
+					<ul>
+						<li><a href="#top">Home</a></li>
+						<li><a href="#senja-featured-products">Catalog</a></li>
+						<li><a href="#senja-store-info">Store &amp; FAQ</a></li>
+						<li><a href="#senja-blog">Journal</a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</footer>
+
+	<div id="demo-backdrop" class="demo-backdrop" aria-hidden="true"></div>
+
+	<aside id="demo-cart-drawer" class="demo-drawer" aria-label="Shopping Cart">
+		<div class="demo-drawer-head">
+			<h2>Shopping Cart</h2>
+			<button type="button" class="demo-close-btn" data-close-overlay aria-label="Close cart">&times;</button>
+		</div>
+		<div id="demo-cart-body" class="demo-drawer-body"></div>
+		<div class="demo-drawer-foot">
+			<div class="demo-subtotal-row">
+				<span>Subtotal</span>
+				<span id="demo-cart-total">$0.00</span>
+			</div>
+			<button id="demo-checkout-btn" type="button" class="senja-btn senja-btn--amber" style="width:100%;">Demo Checkout</button>
+		</div>
+	</aside>
+
+	<div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+		<div class="demo-modal-head">
+			<h2 id="demo-modal-title">Details</h2>
+			<button type="button" class="demo-close-btn" data-close-overlay aria-label="Close dialog">&times;</button>
+		</div>
+		<div id="demo-modal-body" class="demo-modal-body"></div>
+	</div>
+
+	<div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
+
+	<script src="../assets/js/senja-store.min.js?v=1.3.0" defer></script>
+	<script src="../demo-en.min.js?v=1.3.0" defer></script>
+</body>
+</html>
