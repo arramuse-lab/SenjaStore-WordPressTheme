@@ -7,7 +7,7 @@
 - 🇮🇩 **Live Demo (Bahasa Indonesia / IDR):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/id/
 - 🧪 **Live WordPress Playground (WP Admin + Customizer):** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json
 - 🛒 **Live WordPress + WooCommerce Playground:** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json
-- 📦 **Latest Release (`v1.3.1`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.1
+- 📦 **Latest Release (`v1.3.2`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.2
 
 <img alt="Senja WordPress theme" src="demo.png">
 
@@ -15,7 +15,7 @@
 
 **Senja Store** is a fast, lightweight, WordPress.org-compliant storefront theme crafted with warm editorial typography, live **Color Picker** & **Rounded Corner** theme settings, and an optional **Liquid Glass** surface mode. Built for both WooCommerce shops and editorial blogs, it pairs a compact mobile-first header, monochrome SVG icons, SEO-friendly storefront block patterns, and self-hosted variable typography with zero jQuery overhead.
 
-## What’s Included in v1.3.1
+## What’s Included in v1.3.2
 
 ### Color Picker, Rounded Corners & Liquid Glass Theme Settings
 Customize the entire storefront live (instant `postMessage` preview, zero jQuery) under **Appearance → Customize → Home Sections → Colours, Corners & Liquid Glass**:
@@ -43,7 +43,7 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 ## Installation
 
 ### 1. Install the Theme (`senja-store.zip`)
-1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.1/senja-store.zip) from the [v1.3.1 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.1).
+1. Download [`senja-store.zip`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/raw/releases/v1.3.2/senja-store.zip) from the [v1.3.2 Release](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.2).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**, select `senja-store.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → Customize → Home Sections → Colours, Corners & Liquid Glass** to configure your palette, corner roundness, and Liquid Glass toggle.
 
@@ -51,14 +51,14 @@ To keep the theme lightweight and 100% compliant with **WordPress.org Theme Dire
 
 | Branch | Contents |
 | --- | --- |
-| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.3.1`) |
+| [`main`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/main) | WordPress.org-compliant `senja-store` theme (`v1.3.2`) |
 | [`companion-plugin`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/companion-plugin) | Standalone `senja-store-companion` plugin (`v1.0.0`) |
 | [`releases`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/releases) | Pre-packaged `.zip` downloads and `SHA256SUMS.txt` |
 | [`gh-pages`](https://github.com/arramuse-lab/SenjaStore-WordPressTheme/tree/gh-pages) | Live static storefront demo and WordPress Playground blueprints |
 
 ## Compatibility & Standards
 
-- **WordPress:** 6.4 – 7.1+ (WordPress.org Theme Directory compliant)
+- **WordPress:** 6.4 – 7.2+ (WordPress.org Theme Directory compliant)
 - **PHP:** 7.4 – 8.3+
 - **WooCommerce:** Optional (full storefront & product schema compatibility)
 - **License:** [GNU General Public License v2 or later](LICENSE) (`GPLv2 or later`)

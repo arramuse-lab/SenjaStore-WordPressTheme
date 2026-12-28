@@ -1,9 +1,9 @@
 === Senja Store ===
 Contributors: arramuse
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
@@ -36,6 +36,10 @@ Yes. Without WooCommerce, visitors see a clean blog and editorial layout with re
 Go to Appearance > Customize > Home Sections. Under Colours, Corners & Liquid Glass you can pick a colour palette or custom primary/accent/canvas colours, choose corner roundness (Sharp, Subtle, Balanced, Soft, or Pill), and toggle Liquid Glass surfaces ON or OFF with instant live preview.
 
 == Changelog ==
+
+= 1.3.2 =
+* Compressed `screenshot.png` (`1200x900`, 4:3) from 809.7 KB down to ~286 KB to eliminate the WordPress.org Theme Check image file-size warning (> 500 KB) while keeping crisp visual quality.
+* Updated `Tested up to` compatibility header to WordPress `7.2`.
 
 = 1.3.1 =
 * Set the default storefront style to **Ocean Blue & Amber** (`#0B79DF` primary, `#0963B7` dark, `#063F74` header & footer, `#B45309` CTA accent, `#F8FAFC` canvas), **Subtle (`8px`)** retail corner roundness, and **Ocean Mist** Liquid Glass (while keeping *Senja Teal & Amber* and all other palettes available in the Customizer).
