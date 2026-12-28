@@ -3,11 +3,11 @@
     {
       "identifier": "urn:air:arramuse-lab.github.io:senja-store:storefront-webmcp",
       "displayName": "Senja Store Live Demo & WebMCP Tools",
-      "description": "Interactive storefront preview and WordPress theme demo for Senja Store v1.1.0 with declarative and imperative WebMCP browser tools for product search, catalog retrieval, and newsletter signup.",
+      "description": "Interactive English storefront preview and WordPress theme demo for Senja Store v1.3.0 with Color Picker, Rounded Corner Picker, Liquid Glass toggle, and WebMCP browser tools for product search, catalog retrieval, and newsletter signup.",
       "type": "application/agent-card+json",
       "data": {
         "name": "Senja Store",
-        "version": "1.1.0",
+        "version": "1.3.0",
         "url": "https://arramuse-lab.github.io/SenjaStore-WordPressTheme/",
         "repository": "https://github.com/arramuse-lab/SenjaStore-WordPressTheme",
         "llmsTxt": "https://arramuse-lab.github.io/SenjaStore-WordPressTheme/llms.txt",

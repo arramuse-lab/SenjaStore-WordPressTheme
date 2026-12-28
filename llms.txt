@@ -1,13 +1,14 @@
 # Senja Store — WordPress & WooCommerce Theme
 
-> Senja Store v1.2.4 is a clean, lightweight Liquid Glass WordPress & WooCommerce storefront theme (by Komara, https://www.digitaluna.co.id/) engineered for Core Web Vitals (local WOFF2 fonts with bundled SIL OFL 1.1 licenses), WCAG AA accessibility, cyclic mobile keyboard navigation, and optional SEO/Schema enrichment via Digitaluna SEO Commerce v1.2.0.
+> Senja Store v1.3.0 is a fast, SEO-ready WordPress & WooCommerce storefront theme (by Komara, https://www.digitaluna.co.id/) featuring live Color Picker palettes, Rounded Corner presets, an optional Liquid Glass / Solid Editorial toggle, monochrome inline SVG icons, local WOFF2 fonts (with bundled SIL OFL 1.1 licenses), WCAG AA accessibility, cyclic mobile keyboard navigation, and optional SEO/Schema enrichment via Digitaluna SEO Commerce v1.2.0.
 
 ## Live Previews
 
-- [Interactive Live Storefront Demo](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/): Instant storefront preview with Liquid Glass colour presets, category filtering, search, and cart drawer.
-- [WordPress Playground Sandbox](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json): Live WordPress instance in browser installing Senja Store v1.2.4 from `main` with auto-login WP Admin and Customizer.
-- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store installing Senja Store v1.2.4 (`main`) and Digitaluna SEO Commerce v1.2.0.
-- [Theme Check & Plugin Check Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-check.json): One-click WordPress.org compliance audit for Senja Store v1.2.4 (`releases/v1.2.4/senja-store.zip`) and Digitaluna SEO Commerce v1.2.0.
+- [Interactive Live Storefront Demo (English / USD)](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/): Instant storefront preview with Color Picker, Rounded Corner Picker, Liquid Glass ON/OFF toggle, category filtering, search, product specifications, FAQ, and cart drawer.
+- [Interactive Live Storefront Demo (Bahasa Indonesia / IDR)](https://arramuse-lab.github.io/SenjaStore-WordPressTheme/id/): Full Indonesian version with IDR pricing.
+- [WordPress Playground Sandbox](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json): Live WordPress instance in browser installing Senja Store v1.3.0 from `main` with auto-login WP Admin and Customizer.
+- [WordPress + WooCommerce Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json): Full WooCommerce store installing Senja Store v1.3.0 (`main`) and Digitaluna SEO Commerce v1.2.0.
+- [Theme Check & Plugin Check Playground](https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-check.json): One-click WordPress.org compliance audit for Senja Store v1.3.0 (`releases/v1.3.0/senja-store.zip`) and Digitaluna SEO Commerce v1.2.0.
 
 ## Source & Documentation
 
