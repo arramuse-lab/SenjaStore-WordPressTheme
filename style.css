@@ -4,9 +4,9 @@ Theme URI: https://www.digitaluna.co.id/senja-store/
 Author: Komara
 Author URI: https://www.digitaluna.co.id/
 Description: Senja Store is a fast, SEO-ready WooCommerce storefront theme with colour palette pickers, selectable corner radii, optional Liquid Glass surfaces, product spec & FAQ patterns, and full keyboard accessibility. Works seamlessly with or without WooCommerce.
-Version: 1.3.1
+Version: 1.3.2
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,7 +47,7 @@ Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, foo
 }
 
 /* ============================================================
-   Senja Store v1.3.1 — Editorial & Liquid Glass stylesheet
+   Senja Store v1.3.2 — Editorial & Liquid Glass stylesheet
    CWV & WCAG AA tuned. Supports Solid Surface or Liquid Glass,
    curated colour pickers, and global rounded corner presets.
    ============================================================ */

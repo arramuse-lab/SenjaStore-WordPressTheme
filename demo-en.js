@@ -63,7 +63,7 @@
 		'rattan-craft': {
 			title: 'Inside Our Artisan Rattan Lamp Workshop',
 			meta: 'Nov 21, 2026 • by Komara',
-			body: '<p>Every rattan shade in the Senja Store collection is hand-woven from sustainably harvested cane that has been air-dried in small batches. The lattice spacing is tuned so warm light filters evenly onto surrounding walls.</p><p>With full WooCommerce and block pattern support in Senja Store v1.3.1, makers can pair editorial stories directly with product specifications and clear pricing.</p>'
+			body: '<p>Every rattan shade in the Senja Store collection is hand-woven from sustainably harvested cane that has been air-dried in small batches. The lattice spacing is tuned so warm light filters evenly onto surrounding walls.</p><p>With full WooCommerce and block pattern support in Senja Store v1.3.2, makers can pair editorial stories directly with product specifications and clear pricing.</p>'
 		},
 		'leather-care': {
 			title: 'How to Care for Full-Grain Leather Goods',
@@ -479,7 +479,7 @@
 		openAccountBtn.addEventListener('click', function () {
 			closeAllOverlays(); openBackdrop();
 			modalTitle.textContent = 'Account & WordPress Admin';
-			modalBody.innerHTML = '<p>You are viewing the live static preview of <strong>Senja Store v1.3.1</strong> built with the theme\'s actual stylesheet and scripts.</p><p>Want to test <strong>WP Admin, the Customizer Color Picker, Rounded Corner Picker, Liquid Glass toggle, SEO block patterns, and full WooCommerce</strong> right in your browser?</p><div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;"><a class="senja-btn senja-btn--amber" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">Open WordPress + WooCommerce Live</a><a class="senja-btn senja-btn--outline" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Open WordPress Playground (Fast)</a></div>';
+			modalBody.innerHTML = '<p>You are viewing the live static preview of <strong>Senja Store v1.3.2</strong> built with the theme\'s actual stylesheet and scripts.</p><p>Want to test <strong>WP Admin, the Customizer Color Picker, Rounded Corner Picker, Liquid Glass toggle, SEO block patterns, and full WooCommerce</strong> right in your browser?</p><div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;"><a class="senja-btn senja-btn--amber" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json" target="_blank" rel="noopener">Open WordPress + WooCommerce Live</a><a class="senja-btn senja-btn--outline" href="https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json" target="_blank" rel="noopener">Open WordPress Playground (Fast)</a></div>';
 			modal.classList.add('is-open');
 		});
 	}

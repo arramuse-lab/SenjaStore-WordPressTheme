@@ -18,7 +18,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/arramuse-lab/SenjaStore-WordPressTheme/releases/v1.3.1/senja-store.zip"
+        "url": "https://raw.githubusercontent.com/arramuse-lab/SenjaStore-WordPressTheme/releases/v1.3.2/senja-store.zip"
       },
       "options": {
         "activate": true
