@@ -3,7 +3,7 @@ Contributors: arramuse
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, footer-widgets, custom-background, custom-colors, custom-header, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, sticky-post
@@ -37,8 +37,13 @@ Go to Appearance > Customize > Home Sections. Under Colours, Corners & Liquid Gl
 
 == Changelog ==
 
+= 1.3.1 =
+* Set the default storefront style to **Ocean Blue & Amber** (`#0B79DF` primary, `#0963B7` dark, `#063F74` header & footer, `#B45309` CTA accent, `#F8FAFC` canvas), **Subtle (`8px`)** retail corner roundness, and **Ocean Mist** Liquid Glass (while keeping *Senja Teal & Amber* and all other palettes available in the Customizer).
+* Synced `theme.json`, `assets/css/editor-style.css`, starter content, and Customizer live preview defaults with the Ocean Blue palette.
+* Refreshed `screenshot.png` (`1200x900`, 4:3) to reflect the default Ocean Blue storefront layout.
+
 = 1.3.0 =
-* Added **Colour Palette Presets** (Senja Teal & Amber, Terracotta Clay, Slate Editorial, Forest Olive, Indigo Ink, Custom) plus dedicated **Accent colour** and **Canvas background colour** pickers under `Appearance > Customize > Home Sections > Colours, Corners & Liquid Glass`.
+* Added **Colour Palette Presets** (Ocean Cobalt, Senja Teal & Amber, Terracotta Sunset, Olive Moss, Espresso Clay, Custom Colours) plus dedicated **Accent colour** and **Canvas background colour** pickers under `Appearance > Customize > Home Sections > Colours, Corners & Liquid Glass`.
 * Added **Rounded Theme Picker** (`Corner roundness`: Sharp `0px`, Subtle `8px`, Balanced `14px`, Soft `20px`, Pill `28px`) controlling cards, hero panels, buttons, inputs, pills, and thumbnails globally.
 * Added master **Enable Liquid Glass surfaces** toggle (`senja_glass_enabled`) so stores can switch cleanly between translucent Liquid Glass and crisp solid editorial surfaces (`body.senja-solid-surface`) with zero `backdrop-filter` overhead.
 * Added vanilla JavaScript Customizer live preview (`assets/js/customizer-preview.min.js`) with zero jQuery for instant colour, corner radius, and Liquid Glass previews.
