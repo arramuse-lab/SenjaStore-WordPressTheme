@@ -93,7 +93,7 @@
 		query: '',
 		sort: 'featured',
 		glassEnabled: true,
-		glassPreset: 'senja',
+		glassPreset: 'ocean',
 		cart: [{ id: 'candle', qty: 1 }, { id: 'lamp', qty: 1 }]
 	};
 
@@ -122,13 +122,13 @@
 	}
 
 	function hexToRgb(hex) {
-		var h = String(hex || '#0F766E').replace('#', '');
+		var h = String(hex || '#0B79DF').replace('#', '');
 		if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
 		return parseInt(h.slice(0, 2), 16) + ', ' + parseInt(h.slice(2, 4), 16) + ', ' + parseInt(h.slice(4, 6), 16);
 	}
 
 	function darkenHex(hex, factor) {
-		var h = String(hex || '#0F766E').replace('#', '');
+		var h = String(hex || '#0B79DF').replace('#', '');
 		if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
 		var r = Math.max(0, Math.min(255, Math.round(parseInt(h.slice(0, 2), 16) * factor)));
 		var g = Math.max(0, Math.min(255, Math.round(parseInt(h.slice(2, 4), 16) * factor)));

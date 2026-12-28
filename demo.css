@@ -84,7 +84,7 @@ html { scroll-behavior: smooth; }
 	text-decoration: none;
 }
 .demo-chip:hover { background: rgba(255, 255, 255, 0.22); color: #fff; text-decoration: none; }
-.demo-chip--primary { background: linear-gradient(135deg, #0f766e, #115e59); border-color: rgba(255, 255, 255, 0.35); }
+.demo-chip--primary { background: linear-gradient(135deg, #0b79df, #0963b7); border-color: rgba(255, 255, 255, 0.35); }
 .demo-chip--amber { background: linear-gradient(135deg, #b45309, #c2410c); border-color: rgba(255, 255, 255, 0.35); }
 .demo-color-picker {
 	display: inline-flex;
@@ -133,8 +133,8 @@ html { scroll-behavior: smooth; }
 	cursor: pointer;
 }
 .demo-toggle-btn.is-on {
-	background: rgba(15, 118, 110, 0.78);
-	border-color: rgba(204, 251, 241, 0.65);
+	background: rgba(11, 121, 223, 0.82);
+	border-color: rgba(224, 242, 254, 0.7);
 }
 /* >= 28x28px touch target for WCAG 2.2 target-size compliance */
 .demo-swatch,
