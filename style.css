@@ -52,46 +52,46 @@ Tags: blog, e-commerce, grid-layout, one-column, two-columns, right-sidebar, foo
    curated colour pickers, and global rounded corner presets.
    ============================================================ */
 :root {
-	--senja-primary: #0f766e;
-	--senja-primary-rgb: 15, 118, 110;
-	--senja-primary-dark: #115e59;
-	--senja-footer-bg: #0f4f4b;
-	--senja-primary-light: #ccfbf1;
+	--senja-primary: #0b79df;
+	--senja-primary-rgb: 11, 121, 223;
+	--senja-primary-dark: #0963b7;
+	--senja-footer-bg: #063f74;
+	--senja-primary-light: #e0f2fe;
 	--senja-accent: #b45309;
-	--senja-accent-2: #c2410c;
+	--senja-accent-2: #9e4908;
 	--senja-accent-rgb: 180, 83, 9;
 	--senja-ink: #1f2937;
 	--senja-muted: #4b5563;
-	--senja-bg: #f8faf9;
+	--senja-bg: #f8fafc;
 	--senja-surface: #ffffff;
 	--senja-border: #e5e7eb;
-	--senja-radius-sm: 14px;
-	--senja-radius: 20px;
-	--senja-radius-lg: 28px;
-	--senja-radius-btn: 999px;
-	--senja-radius-input: 14px;
+	--senja-radius-sm: 6px;
+	--senja-radius: 8px;
+	--senja-radius-lg: 12px;
+	--senja-radius-btn: 8px;
+	--senja-radius-input: 8px;
 	--senja-shadow: 0 4px 16px rgba(var(--senja-primary-rgb), 0.08);
 	--senja-shadow-lg: 0 12px 32px rgba(var(--senja-primary-rgb), 0.14);
 	--senja-font-body: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	--senja-font-heading: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
-	/* Liquid Glass tokens */
-	--senja-glass-bg: rgba(255, 255, 255, 0.62);
-	--senja-glass-bg-strong: rgba(255, 255, 255, 0.74);
-	--senja-glass-bg-soft: rgba(255, 255, 255, 0.48);
+	/* Liquid Glass tokens (Ocean Mist default) */
+	--senja-glass-bg: rgba(240, 249, 255, 0.62);
+	--senja-glass-bg-strong: rgba(240, 249, 255, 0.74);
+	--senja-glass-bg-soft: rgba(240, 249, 255, 0.48);
 	--senja-glass-border: rgba(255, 255, 255, 0.7);
 	--senja-glass-border-soft: rgba(255, 255, 255, 0.5);
 	--senja-glass-blur: blur(14px) saturate(150%);
-	--senja-glass-shadow: 0 8px 32px rgba(15, 118, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-	--senja-glass-shadow-lg: 0 20px 48px rgba(15, 118, 110, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
-	--senja-glass-teal: rgba(15, 118, 110, 0.16);
-	--senja-glass-amber: rgba(245, 158, 11, 0.18);
-	--senja-mesh-1: rgba(15, 118, 110, 0.38);
-	--senja-mesh-1-soft: rgba(13, 148, 136, 0.26);
-	--senja-mesh-2: rgba(245, 158, 11, 0.34);
-	--senja-mesh-2-soft: rgba(234, 88, 12, 0.22);
-	--senja-mesh-base-start: #eef6f3;
-	--senja-mesh-base-mid: #f8faf9;
-	--senja-mesh-base-end: #fdf6e8;
+	--senja-glass-shadow: 0 8px 32px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+	--senja-glass-shadow-lg: 0 20px 48px rgba(2, 132, 199, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+	--senja-glass-teal: rgba(2, 132, 199, 0.16);
+	--senja-glass-amber: rgba(6, 182, 212, 0.18);
+	--senja-mesh-1: rgba(2, 132, 199, 0.38);
+	--senja-mesh-1-soft: rgba(2, 132, 199, 0.24);
+	--senja-mesh-2: rgba(6, 182, 212, 0.34);
+	--senja-mesh-2-soft: rgba(6, 182, 212, 0.22);
+	--senja-mesh-base-start: #e0f2fe;
+	--senja-mesh-base-mid: #f8fafc;
+	--senja-mesh-base-end: #ecfeff;
 }
 
 /* ---------- Reset / base ---------- */

@@ -147,7 +147,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_color_preset',
 		array(
-			'default'           => 'senja',
+			'default'           => 'ocean',
 			'sanitize_callback' => 'senja_store_sanitize_color_preset',
 			'transport'         => 'postMessage',
 		)
@@ -166,7 +166,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_primary_color',
 		array(
-			'default'           => '#0F766E',
+			'default'           => '#0B79DF',
 			'sanitize_callback' => 'senja_store_sanitize_hex_color',
 			'transport'         => 'postMessage',
 		)
@@ -205,7 +205,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_bg_color',
 		array(
-			'default'           => '#F8FAF9',
+			'default'           => '#F8FAFC',
 			'sanitize_callback' => 'senja_store_sanitize_bg_color',
 			'transport'         => 'postMessage',
 		)
@@ -229,7 +229,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_border_radius',
 		array(
-			'default'           => 'soft',
+			'default'           => 'subtle',
 			'sanitize_callback' => 'senja_store_sanitize_radius_preset',
 			'transport'         => 'postMessage',
 		)
@@ -271,7 +271,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_preset',
 		array(
-			'default'           => 'senja',
+			'default'           => 'ocean',
 			'sanitize_callback' => 'senja_store_sanitize_glass_preset',
 			'transport'         => 'postMessage',
 		)
@@ -290,7 +290,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_tint_color',
 		array(
-			'default'           => '#FFFFFF',
+			'default'           => '#F0F9FF',
 			'sanitize_callback' => 'senja_store_sanitize_glass_color',
 			'transport'         => 'postMessage',
 		)
@@ -310,7 +310,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_glow_primary',
 		array(
-			'default'           => '#0F766E',
+			'default'           => '#0284C7',
 			'sanitize_callback' => 'senja_store_sanitize_hex_color',
 			'transport'         => 'postMessage',
 		)
@@ -329,7 +329,7 @@ function senja_store_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'senja_glass_glow_secondary',
 		array(
-			'default'           => '#F59E0B',
+			'default'           => '#06B6D4',
 			'sanitize_callback' => 'senja_store_sanitize_glass_secondary_color',
 			'transport'         => 'postMessage',
 		)

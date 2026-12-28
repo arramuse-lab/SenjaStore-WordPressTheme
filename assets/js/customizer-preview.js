@@ -43,25 +43,25 @@
 	}
 
 	function applyColors() {
-		var presetKey = api('senja_color_preset') ? api('senja_color_preset').get() : 'senja';
-		var primary = api('senja_primary_color') ? api('senja_primary_color').get() : '#0F766E';
+		var presetKey = api('senja_color_preset') ? api('senja_color_preset').get() : 'ocean';
+		var primary = api('senja_primary_color') ? api('senja_primary_color').get() : '#0B79DF';
 		var accent = api('senja_accent_color') ? api('senja_accent_color').get() : '#B45309';
-		var bg = api('senja_bg_color') ? api('senja_bg_color').get() : '#F8FAF9';
+		var bg = api('senja_bg_color') ? api('senja_bg_color').get() : '#F8FAFC';
 
-		if (presetKey !== 'senja' && presetKey !== 'custom' && colorPresets[presetKey]) {
+		if (presetKey !== 'ocean' && presetKey !== 'custom' && colorPresets[presetKey]) {
 			primary = colorPresets[presetKey].primary;
 			accent = colorPresets[presetKey].accent;
 			bg = colorPresets[presetKey].bg;
 		}
 
-		primary = cleanHex(primary, '#0F766E');
+		primary = cleanHex(primary, '#0B79DF');
 		accent = cleanHex(accent, '#B45309');
-		bg = cleanHex(bg, '#F8FAF9');
+		bg = cleanHex(bg, '#F8FAFC');
 
 		root.setProperty('--senja-primary', primary);
-		root.setProperty('--senja-primary-rgb', hexToRgb(primary, '#0F766E'));
-		root.setProperty('--senja-primary-dark', darkenHex(primary, 0.82, '#0F766E'));
-		root.setProperty('--senja-footer-bg', darkenHex(primary, 0.52, '#0F766E'));
+		root.setProperty('--senja-primary-rgb', hexToRgb(primary, '#0B79DF'));
+		root.setProperty('--senja-primary-dark', darkenHex(primary, 0.82, '#0B79DF'));
+		root.setProperty('--senja-footer-bg', darkenHex(primary, 0.52, '#0B79DF'));
 		root.setProperty('--senja-accent', accent);
 		root.setProperty('--senja-accent-2', darkenHex(accent, 0.88, '#B45309'));
 		root.setProperty('--senja-accent-rgb', hexToRgb(accent, '#B45309'));
@@ -69,8 +69,8 @@
 	}
 
 	function applyRadius() {
-		var key = api('senja_border_radius') ? api('senja_border_radius').get() : 'soft';
-		var preset = radiusPresets[key] || radiusPresets.soft;
+		var key = api('senja_border_radius') ? api('senja_border_radius').get() : 'subtle';
+		var preset = radiusPresets[key] || radiusPresets.subtle;
 		if (!preset) {
 			return;
 		}
@@ -98,15 +98,15 @@
 			return;
 		}
 
-		var presetKey = api('senja_glass_preset') ? api('senja_glass_preset').get() : 'senja';
+		var presetKey = api('senja_glass_preset') ? api('senja_glass_preset').get() : 'ocean';
 		var opacity = api('senja_glass_opacity') ? parseInt(api('senja_glass_opacity').get(), 10) : 74;
 		var blur = api('senja_glass_blur') ? parseInt(api('senja_glass_blur').get(), 10) : 14;
-		var tint = api('senja_glass_tint_color') ? api('senja_glass_tint_color').get() : '#FFFFFF';
-		var glow1 = api('senja_glass_glow_primary') ? api('senja_glass_glow_primary').get() : '#0F766E';
-		var glow2 = api('senja_glass_glow_secondary') ? api('senja_glass_glow_secondary').get() : '#F59E0B';
-		var baseGrad = (glassPresets.senja && glassPresets.senja.base) ? glassPresets.senja.base : ['#eef6f3', '#f8faf9', '#fdf6e8'];
+		var tint = api('senja_glass_tint_color') ? api('senja_glass_tint_color').get() : '#F0F9FF';
+		var glow1 = api('senja_glass_glow_primary') ? api('senja_glass_glow_primary').get() : '#0284C7';
+		var glow2 = api('senja_glass_glow_secondary') ? api('senja_glass_glow_secondary').get() : '#06B6D4';
+		var baseGrad = (glassPresets.ocean && glassPresets.ocean.base) ? glassPresets.ocean.base : ['#e0f2fe', '#f8fafc', '#ecfeff'];
 
-		if (presetKey !== 'senja' && presetKey !== 'custom' && glassPresets[presetKey]) {
+		if (presetKey !== 'ocean' && presetKey !== 'custom' && glassPresets[presetKey]) {
 			tint = glassPresets[presetKey].tint;
 			glow1 = glassPresets[presetKey].glow1;
 			glow2 = glassPresets[presetKey].glow2;
@@ -116,9 +116,9 @@
 		opacity = Math.max(45, Math.min(95, isNaN(opacity) ? 74 : opacity));
 		blur = Math.max(0, Math.min(28, isNaN(blur) ? 14 : blur));
 
-		var tintRgb = hexToRgb(tint, '#FFFFFF');
-		var g1Rgb = hexToRgb(glow1, '#0F766E');
-		var g2Rgb = hexToRgb(glow2, '#F59E0B');
+		var tintRgb = hexToRgb(tint, '#F0F9FF');
+		var g1Rgb = hexToRgb(glow1, '#0284C7');
+		var g2Rgb = hexToRgb(glow2, '#06B6D4');
 		var aStrong = (opacity / 100).toFixed(2);
 		var aBase = Math.max(0.35, (opacity - 12) / 100).toFixed(2);
 		var aSoft = Math.max(0.25, (opacity - 26) / 100).toFixed(2);

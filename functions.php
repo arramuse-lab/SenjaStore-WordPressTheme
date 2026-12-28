@@ -26,16 +26,16 @@ function senja_store_get_option( $key, $fallback = '' ) {
 		'senja_hero_button_text'     => '',
 		'senja_hero_button_url'      => '',
 		'senja_hero_image'           => 0,
-		'senja_color_preset'         => 'senja',
-		'senja_primary_color'        => '#0F766E',
+		'senja_color_preset'         => 'ocean',
+		'senja_primary_color'        => '#0B79DF',
 		'senja_accent_color'         => '#B45309',
-		'senja_bg_color'             => '#F8FAF9',
-		'senja_border_radius'        => 'soft',
+		'senja_bg_color'             => '#F8FAFC',
+		'senja_border_radius'        => 'subtle',
 		'senja_glass_enabled'        => true,
-		'senja_glass_preset'         => 'senja',
-		'senja_glass_tint_color'     => '#FFFFFF',
-		'senja_glass_glow_primary'   => '#0F766E',
-		'senja_glass_glow_secondary' => '#F59E0B',
+		'senja_glass_preset'         => 'ocean',
+		'senja_glass_tint_color'     => '#F0F9FF',
+		'senja_glass_glow_primary'   => '#0284C7',
+		'senja_glass_glow_secondary' => '#06B6D4',
 		'senja_glass_opacity'        => 74,
 		'senja_glass_blur'           => 14,
 		'senja_show_categories'      => true,
@@ -92,7 +92,7 @@ function senja_store_sanitize_checkbox( $checked ) {
  */
 function senja_store_sanitize_hex_color( $color ) {
 	$sanitized = sanitize_hex_color( $color );
-	return $sanitized ? $sanitized : '#0F766E';
+	return $sanitized ? $sanitized : '#0B79DF';
 }
 
 /**
@@ -114,7 +114,7 @@ function senja_store_sanitize_accent_color( $color ) {
  */
 function senja_store_sanitize_bg_color( $color ) {
 	$sanitized = sanitize_hex_color( $color );
-	return $sanitized ? $sanitized : '#F8FAF9';
+	return $sanitized ? $sanitized : '#F8FAFC';
 }
 
 /**
@@ -124,17 +124,17 @@ function senja_store_sanitize_bg_color( $color ) {
  */
 function senja_store_get_color_presets() {
 	return array(
+		'ocean'      => array(
+			'label'   => __( 'Ocean Blue & Amber (Default)', 'senja-store' ),
+			'primary' => '#0B79DF',
+			'accent'  => '#B45309',
+			'bg'      => '#F8FAFC',
+		),
 		'senja'      => array(
-			'label'   => __( 'Senja Teal & Amber (Default)', 'senja-store' ),
+			'label'   => __( 'Senja Teal & Amber', 'senja-store' ),
 			'primary' => '#0F766E',
 			'accent'  => '#B45309',
 			'bg'      => '#F8FAF9',
-		),
-		'ocean'      => array(
-			'label'   => __( 'Ocean Cobalt & Terracotta', 'senja-store' ),
-			'primary' => '#0369A1',
-			'accent'  => '#C2410C',
-			'bg'      => '#F8FAFC',
 		),
 		'terracotta' => array(
 			'label'   => __( 'Terracotta Sunset & Sage', 'senja-store' ),
@@ -156,9 +156,9 @@ function senja_store_get_color_presets() {
 		),
 		'custom'     => array(
 			'label'   => __( 'Custom Colours', 'senja-store' ),
-			'primary' => '#0F766E',
+			'primary' => '#0B79DF',
 			'accent'  => '#B45309',
-			'bg'      => '#F8FAF9',
+			'bg'      => '#F8FAFC',
 		),
 	);
 }
@@ -172,7 +172,7 @@ function senja_store_get_color_presets() {
 function senja_store_sanitize_color_preset( $preset ) {
 	$preset  = sanitize_key( (string) $preset );
 	$presets = senja_store_get_color_presets();
-	return isset( $presets[ $preset ] ) ? $preset : 'senja';
+	return isset( $presets[ $preset ] ) ? $preset : 'ocean';
 }
 
 /**
@@ -191,7 +191,7 @@ function senja_store_get_radius_presets() {
 			'input' => '0px',
 		),
 		'subtle'   => array(
-			'label' => __( 'Subtle (8px — Crisp Retail)', 'senja-store' ),
+			'label' => __( 'Subtle (8px — Crisp Retail, Default)', 'senja-store' ),
 			'sm'    => '6px',
 			'base'  => '8px',
 			'lg'    => '12px',
@@ -207,7 +207,7 @@ function senja_store_get_radius_presets() {
 			'input' => '10px',
 		),
 		'soft'     => array(
-			'label' => __( 'Soft (20px — Signature Default)', 'senja-store' ),
+			'label' => __( 'Soft (20px — Signature Rounded)', 'senja-store' ),
 			'sm'    => '14px',
 			'base'  => '20px',
 			'lg'    => '28px',
@@ -234,29 +234,29 @@ function senja_store_get_radius_presets() {
 function senja_store_sanitize_radius_preset( $preset ) {
 	$preset  = sanitize_key( (string) $preset );
 	$presets = senja_store_get_radius_presets();
-	return isset( $presets[ $preset ] ) ? $preset : 'soft';
+	return isset( $presets[ $preset ] ) ? $preset : 'subtle';
 }
 
 /**
- * Sanitize the Liquid Glass surface tint colour (defaults to white).
+ * Sanitize the Liquid Glass surface tint colour (defaults to cool frost).
  *
  * @param string $color Input colour.
  * @return string
  */
 function senja_store_sanitize_glass_color( $color ) {
 	$sanitized = sanitize_hex_color( $color );
-	return $sanitized ? $sanitized : '#FFFFFF';
+	return $sanitized ? $sanitized : '#F0F9FF';
 }
 
 /**
- * Sanitize the Liquid Glass secondary ambient glow colour (defaults to amber).
+ * Sanitize the Liquid Glass secondary ambient glow colour (defaults to cyan).
  *
  * @param string $color Input colour.
  * @return string
  */
 function senja_store_sanitize_glass_secondary_color( $color ) {
 	$sanitized = sanitize_hex_color( $color );
-	return $sanitized ? $sanitized : '#F59E0B';
+	return $sanitized ? $sanitized : '#06B6D4';
 }
 
 /**
@@ -266,19 +266,19 @@ function senja_store_sanitize_glass_secondary_color( $color ) {
  */
 function senja_store_get_glass_presets() {
 	return array(
+		'ocean'    => array(
+			'label' => __( 'Ocean Mist (Cobalt & Cyan — Default)', 'senja-store' ),
+			'tint'  => '#F0F9FF',
+			'glow1' => '#0284C7',
+			'glow2' => '#06B6D4',
+			'base'  => array( '#e0f2fe', '#f8fafc', '#ecfeff' ),
+		),
 		'senja'    => array(
 			'label' => __( 'Senja (Teal & Amber)', 'senja-store' ),
 			'tint'  => '#FFFFFF',
 			'glow1' => '#0F766E',
 			'glow2' => '#F59E0B',
 			'base'  => array( '#eef6f3', '#f8faf9', '#fdf6e8' ),
-		),
-		'ocean'    => array(
-			'label' => __( 'Ocean Mist (Cobalt & Cyan)', 'senja-store' ),
-			'tint'  => '#F0F9FF',
-			'glow1' => '#0284C7',
-			'glow2' => '#06B6D4',
-			'base'  => array( '#e0f2fe', '#f8fafc', '#ecfeff' ),
 		),
 		'rose'     => array(
 			'label' => __( 'Blossom Glass (Rose & Peach)', 'senja-store' ),
@@ -303,10 +303,10 @@ function senja_store_get_glass_presets() {
 		),
 		'custom'   => array(
 			'label' => __( 'Custom Liquid Glass', 'senja-store' ),
-			'tint'  => '#FFFFFF',
-			'glow1' => '#0F766E',
-			'glow2' => '#F59E0B',
-			'base'  => array( '#eef6f3', '#f8faf9', '#fdf6e8' ),
+			'tint'  => '#F0F9FF',
+			'glow1' => '#0284C7',
+			'glow2' => '#06B6D4',
+			'base'  => array( '#e0f2fe', '#f8fafc', '#ecfeff' ),
 		),
 	);
 }
@@ -320,7 +320,7 @@ function senja_store_get_glass_presets() {
 function senja_store_sanitize_glass_preset( $preset ) {
 	$preset  = sanitize_key( (string) $preset );
 	$presets = senja_store_get_glass_presets();
-	return isset( $presets[ $preset ] ) ? $preset : 'senja';
+	return isset( $presets[ $preset ] ) ? $preset : 'ocean';
 }
 
 /**
@@ -452,7 +452,9 @@ function senja_store_setup() {
 				'senja_hero_title'       => __( 'Everyday essentials, beautifully made', 'senja-store' ),
 				'senja_hero_subtitle'    => __( 'Shop quality products for your home, style and daily life — with fast delivery and easy returns.', 'senja-store' ),
 				'senja_hero_button_text' => __( 'Shop Now', 'senja-store' ),
-				'senja_glass_preset'     => 'senja',
+				'senja_color_preset'     => 'ocean',
+				'senja_border_radius'    => 'subtle',
+				'senja_glass_preset'     => 'ocean',
 			),
 			'nav_menus'  => array(
 				'primary' => array(
@@ -637,44 +639,44 @@ add_action( 'wp_enqueue_scripts', 'senja_store_scripts' );
  * Output colour, rounded corner, and Liquid Glass design tokens as inline CSS.
  */
 function senja_store_inline_css() {
-	$color_preset_key = senja_store_sanitize_color_preset( senja_store_get_option( 'senja_color_preset', 'senja' ) );
+	$color_preset_key = senja_store_sanitize_color_preset( senja_store_get_option( 'senja_color_preset', 'ocean' ) );
 	$color_presets    = senja_store_get_color_presets();
 
-	if ( 'senja' !== $color_preset_key && 'custom' !== $color_preset_key && isset( $color_presets[ $color_preset_key ] ) ) {
+	if ( 'ocean' !== $color_preset_key && 'custom' !== $color_preset_key && isset( $color_presets[ $color_preset_key ] ) ) {
 		$primary = $color_presets[ $color_preset_key ]['primary'];
 		$accent  = $color_presets[ $color_preset_key ]['accent'];
 		$bg_hex  = $color_presets[ $color_preset_key ]['bg'];
 	} else {
-		$primary = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_primary_color', '#0F766E' ) );
+		$primary = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_primary_color', '#0B79DF' ) );
 		$accent  = senja_store_sanitize_accent_color( senja_store_get_option( 'senja_accent_color', '#B45309' ) );
-		$bg_hex  = senja_store_sanitize_bg_color( senja_store_get_option( 'senja_bg_color', '#F8FAF9' ) );
+		$bg_hex  = senja_store_sanitize_bg_color( senja_store_get_option( 'senja_bg_color', '#F8FAFC' ) );
 	}
 
-	$radius_key     = senja_store_sanitize_radius_preset( senja_store_get_option( 'senja_border_radius', 'soft' ) );
+	$radius_key     = senja_store_sanitize_radius_preset( senja_store_get_option( 'senja_border_radius', 'subtle' ) );
 	$radius_presets = senja_store_get_radius_presets();
-	$radius         = isset( $radius_presets[ $radius_key ] ) ? $radius_presets[ $radius_key ] : $radius_presets['soft'];
+	$radius         = isset( $radius_presets[ $radius_key ] ) ? $radius_presets[ $radius_key ] : $radius_presets['subtle'];
 
 	$glass_enabled = (bool) senja_store_get_option( 'senja_glass_enabled', true );
-	$preset        = senja_store_sanitize_glass_preset( senja_store_get_option( 'senja_glass_preset', 'senja' ) );
+	$preset        = senja_store_sanitize_glass_preset( senja_store_get_option( 'senja_glass_preset', 'ocean' ) );
 	$presets       = senja_store_get_glass_presets();
 	$opacity       = senja_store_sanitize_glass_opacity( senja_store_get_option( 'senja_glass_opacity', 74 ) );
 	$blur          = senja_store_sanitize_glass_blur( senja_store_get_option( 'senja_glass_blur', 14 ) );
 
-	if ( 'senja' !== $preset && 'custom' !== $preset && isset( $presets[ $preset ] ) ) {
+	if ( 'ocean' !== $preset && 'custom' !== $preset && isset( $presets[ $preset ] ) ) {
 		$tint_hex  = $presets[ $preset ]['tint'];
 		$glow1_hex = $presets[ $preset ]['glow1'];
 		$glow2_hex = $presets[ $preset ]['glow2'];
 		$base_grad = $presets[ $preset ]['base'];
 	} else {
-		$tint_hex  = senja_store_sanitize_glass_color( senja_store_get_option( 'senja_glass_tint_color', '#FFFFFF' ) );
-		$glow1_hex = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_glass_glow_primary', '#0F766E' ) );
-		$glow2_hex = senja_store_sanitize_glass_secondary_color( senja_store_get_option( 'senja_glass_glow_secondary', '#F59E0B' ) );
-		$base_grad = $presets['senja']['base'];
+		$tint_hex  = senja_store_sanitize_glass_color( senja_store_get_option( 'senja_glass_tint_color', '#F0F9FF' ) );
+		$glow1_hex = senja_store_sanitize_hex_color( senja_store_get_option( 'senja_glass_glow_primary', '#0284C7' ) );
+		$glow2_hex = senja_store_sanitize_glass_secondary_color( senja_store_get_option( 'senja_glass_glow_secondary', '#06B6D4' ) );
+		$base_grad = $presets['ocean']['base'];
 	}
 
-	$tint_rgb  = senja_store_hex_to_rgb_string( $tint_hex, '#FFFFFF' );
-	$glow1_rgb = senja_store_hex_to_rgb_string( $glow1_hex, '#0F766E' );
-	$glow2_rgb = senja_store_hex_to_rgb_string( $glow2_hex, '#F59E0B' );
+	$tint_rgb  = senja_store_hex_to_rgb_string( $tint_hex, '#F0F9FF' );
+	$glow1_rgb = senja_store_hex_to_rgb_string( $glow1_hex, '#0284C7' );
+	$glow2_rgb = senja_store_hex_to_rgb_string( $glow2_hex, '#06B6D4' );
 
 	$alpha_strong = round( $opacity / 100, 2 );
 	$alpha_base   = round( max( 0.35, ( $opacity - 12 ) / 100 ), 2 );
@@ -682,9 +684,9 @@ function senja_store_inline_css() {
 
 	$vars = array(
 		'--senja-primary:' . $primary,
-		'--senja-primary-rgb:' . senja_store_hex_to_rgb_string( $primary, '#0F766E' ),
+		'--senja-primary-rgb:' . senja_store_hex_to_rgb_string( $primary, '#0B79DF' ),
 	);
-	if ( '#0f766e' !== strtolower( $primary ) ) {
+	if ( '#0b79df' !== strtolower( $primary ) ) {
 		$vars[] = '--senja-primary-dark:' . senja_store_darken_hex_color( $primary, 0.82 );
 		$vars[] = '--senja-footer-bg:' . senja_store_darken_hex_color( $primary, 0.52 );
 	}
@@ -693,11 +695,11 @@ function senja_store_inline_css() {
 		$vars[] = '--senja-accent-2:' . senja_store_darken_hex_color( $accent, 0.88 );
 		$vars[] = '--senja-accent-rgb:' . senja_store_hex_to_rgb_string( $accent, '#B45309' );
 	}
-	if ( '#f8faf9' !== strtolower( $bg_hex ) ) {
+	if ( '#f8fafc' !== strtolower( $bg_hex ) ) {
 		$vars[] = '--senja-bg:' . $bg_hex;
 	}
 
-	if ( 'soft' !== $radius_key ) {
+	if ( 'subtle' !== $radius_key ) {
 		$vars[] = '--senja-radius-sm:' . $radius['sm'];
 		$vars[] = '--senja-radius:' . $radius['base'];
 		$vars[] = '--senja-radius-lg:' . $radius['lg'];
@@ -716,10 +718,10 @@ function senja_store_inline_css() {
 		$vars[] = '--senja-glass-shadow-lg:0 10px 30px rgba(15,23,42,0.08),0 1px 2px rgba(15,23,42,0.04)';
 	} else {
 		$is_default_glass = (
-			'senja' === $preset
-			&& '#ffffff' === strtolower( $tint_hex )
-			&& '#0f766e' === strtolower( $glow1_hex )
-			&& '#f59e0b' === strtolower( $glow2_hex )
+			'ocean' === $preset
+			&& '#f0f9ff' === strtolower( $tint_hex )
+			&& '#0284c7' === strtolower( $glow1_hex )
+			&& '#06b6d4' === strtolower( $glow2_hex )
 			&& 74 === $opacity
 			&& 14 === $blur
 		);
@@ -839,7 +841,7 @@ function senja_store_body_classes( $classes ) {
 	if ( ! senja_store_get_option( 'senja_glass_enabled', true ) ) {
 		$classes[] = 'senja-solid-surface';
 	}
-	$radius_key = senja_store_sanitize_radius_preset( senja_store_get_option( 'senja_border_radius', 'soft' ) );
+	$radius_key = senja_store_sanitize_radius_preset( senja_store_get_option( 'senja_border_radius', 'subtle' ) );
 	$classes[]  = 'senja-radius-' . $radius_key;
 	return $classes;
 }
