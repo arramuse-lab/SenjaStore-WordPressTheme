@@ -1,1 +1,2 @@
 3e7443588103c92420cf7ed5a1150acb0e306e6ce751ea068ebd9ae914b363ac  v1.3.0/senja-store.zip
+b19451f6fd80aeaa363bd70fe48ef6df7abeca21be747c2e98b50dcd7bc3cc6a  v1.3.1/senja-store.zip
