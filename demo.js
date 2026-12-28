@@ -1,6 +1,8 @@
 (function () {
 	'use strict';
 
+	var ASSET_PREFIX = (document.documentElement && document.documentElement.getAttribute('data-asset-prefix')) || '';
+
 	var PRODUCTS = [
 		{
 			id: 'candle', sku: 'SNJ-001', name: 'Lilin Aromaterapi Amber & Sandalwood', category: 'Home & Living',
@@ -229,8 +231,8 @@
 
 	function pictureHtml(p) {
 		return '<picture>' +
-			'<source type="image/webp" srcset="' + p.imgBase + '-480.webp 480w, ' + p.imgBase + '.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 1024px) 50vw, 320px">' +
-			'<img src="' + p.imgBase + '.jpg" alt="' + p.name + '" width="800" height="597" loading="lazy" decoding="async">' +
+			'<source type="image/webp" srcset="' + ASSET_PREFIX + p.imgBase + '-480.webp 480w, ' + ASSET_PREFIX + p.imgBase + '.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 1024px) 50vw, 320px">' +
+			'<img src="' + ASSET_PREFIX + p.imgBase + '.jpg" alt="' + p.name + '" width="800" height="597" loading="lazy" decoding="async">' +
 		'</picture>';
 	}
 
@@ -320,7 +322,7 @@
 			var p = findProduct(entry.id);
 			if (!p) return '';
 			return '<div class="demo-cart-item">' +
-				'<img src="' + p.imgBase + '-480.webp" alt="' + p.name + '" width="68" height="51" loading="lazy" decoding="async">' +
+				'<img src="' + ASSET_PREFIX + p.imgBase + '-480.webp" alt="' + p.name + '" width="68" height="51" loading="lazy" decoding="async">' +
 				'<div class="demo-cart-info">' +
 					'<h3>' + p.name + '</h3>' +
 					'<p>' + formatPrice(p.price * entry.qty) + '</p>' +
@@ -352,7 +354,7 @@
 			return '<tr><th>' + k + '</th><td>' + p.specs[k] + '</td></tr>';
 		}).join('');
 		modalBody.innerHTML = '<div class="demo-qv-grid">' +
-			'<img src="' + p.imgBase + '.webp" alt="' + p.name + '" width="800" height="597">' +
+			'<img src="' + ASSET_PREFIX + p.imgBase + '.webp" alt="' + p.name + '" width="800" height="597">' +
 			'<div>' +
 				'<p class="demo-product-cat">' + p.category + ' &middot; SKU ' + p.sku + ' &middot; Tersedia</p>' +
 				'<p style="font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--senja-primary-dark);margin-bottom:0.5rem;">' + formatPrice(p.price) + (p.oldPrice ? ' <del style="color:var(--senja-muted);font-size:0.95rem;font-weight:400;">' + formatPrice(p.oldPrice) + '</del>' : '') + '</p>' +
