@@ -3,8 +3,8 @@
 **Showcase your best products in a storefront that feels like golden hour.**
 
 - 🌐 **Theme Homepage:** https://www.digitaluna.co.id/senja-store/
-- ✨ **Live Demo (English / USD):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/en/
-- 🇮🇩 **Live Demo (Bahasa Indonesia / IDR):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
+- ✨ **Live Demo (English / USD):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
+- 🇮🇩 **Live Demo (Bahasa Indonesia / IDR):** https://arramuse-lab.github.io/SenjaStore-WordPressTheme/id/
 - 🧪 **Live WordPress Playground (WP Admin + Customizer):** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint.json
 - 🛒 **Live WordPress + WooCommerce Playground:** https://playground.wordpress.net/?blueprint-url=https://arramuse-lab.github.io/SenjaStore-WordPressTheme/blueprint-woo.json
 - 📦 **Latest Release (`v1.3.0`):** https://github.com/arramuse-lab/SenjaStore-WordPressTheme/releases/tag/v1.3.0
